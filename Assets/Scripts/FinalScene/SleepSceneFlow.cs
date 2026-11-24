@@ -10,7 +10,8 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 ///  1. Trying to sleep: normal blinking for <see cref="tryingToSleepDuration"/> seconds (internal dialog goes here).
 ///  2. The notebook starts glowing. Picking it up opens the notes (NotebookInteraction, wired in the Inspector as in
 ///     BedroomScene1). Leave the notebook empty to skip this step.
-///  3. The headphones can now be picked up. Once they're on your head and music is playing, you start falling asleep:
+///  3. Headphones (pickable any time, unless Lock Headphones Until Ready is on). Once they're on your head and music
+///     is playing, you start falling asleep:
 ///     blinks get slower and longer (see <see cref="BlinkController"/>). Taking them off (or the music stopping) pauses it.
 ///  4. The eyes close for good while the song keeps playing. The player can't interact or move any more, and
 ///     <see cref="onFellAsleep"/> fires: start the credits there.
@@ -42,8 +43,9 @@ public class SleepSceneFlow : MonoBehaviour
     [Tooltip("Optional. When set (and Require Music Playing is on), falling asleep only moves on while this is playing.")]
     [SerializeField] CDPlayer cdPlayer;
     [SerializeField] bool requireMusicPlaying = true;
-    [Tooltip("Headphones can't be picked up until the notebook has been read (or the wait is over if there's no notebook).")]
-    [SerializeField] bool lockHeadphonesUntilReady = true;
+    [Tooltip("On: headphones can't be picked up until the notebook has been read (or the wait is over if there's no notebook). " +
+             "Off: they can be picked up any time, and wearing them with music on starts falling asleep straight away.")]
+    [SerializeField] bool lockHeadphonesUntilReady = false;
     public UnityEvent onMusicStarted = new UnityEvent();
 
     [Header("4. Asleep")]
@@ -92,6 +94,14 @@ public class SleepSceneFlow : MonoBehaviour
     {
         phaseTime += Time.deltaTime;
 
+        // Headphones not locked: putting them on with music starts falling asleep, whatever came before.
+        if (!lockHeadphonesUntilReady && CurrentPhase < Phase.FallingAsleep && MusicIsOn)
+        {
+            if (CurrentPhase == Phase.NotebookGlowing && notebookGlow != null) notebookGlow.StopGlow();
+            EnterPhase(Phase.FallingAsleep);
+            return;
+        }
+
         switch (CurrentPhase)
         {
             case Phase.TryingToSleep:
@@ -123,6 +133,9 @@ public class SleepSceneFlow : MonoBehaviour
 
             case Phase.NotebookGlowing:
                 notebook.enabled = true;
+                // NotebookInteraction only opens once it's been unlocked through StartGlowIfUnread.
+                var notes = notebook.GetComponent<NotebookInteraction>();
+                if (notes != null) notes.StartGlowIfUnread();
                 if (notebookGlow != null) notebookGlow.StartGlow();
                 onNotebookGlow.Invoke();
                 break;
