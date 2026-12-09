@@ -22,6 +22,22 @@ public class SnapPuzzleManager : MonoBehaviour
 
     bool busy;
 
+    [Header("Progress")]
+    public int roundsForNotebook = 2;
+    public int roundsForMouse = 4;
+    public int roundsForButton = 5;
+    public int roundsToStay = 4;   // from this round on, items stay in place
+    [SerializeField] GlowEffect notebookGlow;
+    [SerializeField] GlowEffect mouseGlow;
+    [SerializeField] GlowEffect buttonGlow;
+    [SerializeField] GazeTrigger gazeTrigger;   // fades away after the final round
+
+    [Header("Sound")]
+    [SerializeField] AudioSource[] trySounds;     // one per try: element 0 = 1st, element 1 = 2nd...
+    [SerializeField] AudioSource completeSound;   // plays only on the final round
+
+    public int RoundsCompleted { get; private set; }
+
     void OnEnable()
     {
         foreach (var s in slots) s.selectEntered.AddListener(OnSlotChanged);
@@ -44,7 +60,18 @@ public class SnapPuzzleManager : MonoBehaviour
     IEnumerator EjectAll()
     {
         busy = true;
+        RoundsCompleted++;
+        if (RoundsCompleted == roundsForNotebook && notebookGlow != null) notebookGlow.StartGlow();
+        if (RoundsCompleted == roundsForMouse && mouseGlow != null) mouseGlow.StartGlow();
+        if (RoundsCompleted == roundsForButton && buttonGlow != null) buttonGlow.StartGlow();
         onAllFilled?.Invoke();
+        int i = RoundsCompleted - 1;
+        if (i < trySounds.Length && trySounds[i] != null) trySounds[i].Play();
+        if (RoundsCompleted == roundsToStay && completeSound != null) completeSound.Play();
+        if (RoundsCompleted >= roundsToStay && gazeTrigger != null) gazeTrigger.FadeAway();
+
+        // Final round: no eject. busy stays true so no more rounds are counted.
+        if (RoundsCompleted >= roundsToStay) yield break;
 
         // Let the player see the finished state for a moment.
         yield return new WaitForSeconds(delayBeforeEject);

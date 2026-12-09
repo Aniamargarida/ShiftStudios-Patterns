@@ -1,15 +1,13 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 /// <summary>
-/// Put this on an object that has an XR Simple Interactable (or any XR interactable) and a collider.
-/// When the player's gaze starts hovering it, it plays several audios and fades in a post-processing volume.
+/// Put this on an object with a collider (trigger is fine).
+/// When the player's head looks at it, it plays several audios and fades in a post-processing volume.
 /// </summary>
-[RequireComponent(typeof(XRBaseInteractable))]
+[RequireComponent(typeof(Collider))]
 public class GazeTrigger : MonoBehaviour
 {
     [System.Serializable]
@@ -20,53 +18,61 @@ public class GazeTrigger : MonoBehaviour
         public float delay;
     }
 
-    [Header("Who can trigger it")]
-    [SerializeField] bool onlyGazeInteractor = true;
+    [Header("Gaze")]
+    [SerializeField] float maxDistance = 30f;
     [SerializeField] bool triggerOnlyOnce = false;
 
     [Header("Audio")]
     [SerializeField] AudioEntry[] audios;
     [SerializeField] bool stopAudioWhenLookingAway = false;
-    public float audioHoldTime = 5f;
-    public float audioFadeOutTime = 5f; 
-    
+    public float audioFadeOutTime = 5f;
 
     [Header("Post processing")]
     [Tooltip("A Volume (Global) whose Weight goes from 0 to 1 while looking.")]
     [SerializeField] Volume postProcessVolume;
     [SerializeField] float fadeInTime = 1f;
-    [Tooltip("How long the effect stays at full strength before it starts fading out.")]
-    [SerializeField] float holdTime = 5f;
     [SerializeField] float fadeOutTime = 1f;
 
-    XRBaseInteractable interactable;
+    Collider zone;
     Coroutine fadeRoutine;
-    readonly System.Collections.Generic.List<Coroutine> audioRoutines = new();
+    readonly List<Coroutine> audioRoutines = new();
     bool hasTriggered;
+    bool isLooking;
+    bool released;   // true after the notebook is touched or the puzzle is done
+
+    // Lets the effect and audio start fading out
+    public void FadeAway()
+    {
+        released = true;
+    }
 
     void Awake()
     {
-        interactable = GetComponent<XRBaseInteractable>();
+        zone = GetComponent<Collider>();
         if (postProcessVolume != null) postProcessVolume.weight = 0f;
     }
 
-    void OnEnable()
+    void Update()
     {
-        interactable.hoverEntered.AddListener(OnHoverEntered);
-        interactable.hoverExited.AddListener(OnHoverExited);
+        Camera head = Camera.main;
+        if (head == null) return;
+
+        // Is the centre of the view pointing at this collider?
+        Ray ray = new Ray(head.transform.position, head.transform.forward);
+        bool looking = zone.Raycast(ray, out _, maxDistance);
+
+        if (looking == isLooking) return;
+        isLooking = looking;
+
+        if (looking) OnLookStarted();
+        else OnLookEnded();
     }
 
-    void OnDisable()
+    void OnLookStarted()
     {
-        interactable.hoverEntered.RemoveListener(OnHoverEntered);
-        interactable.hoverExited.RemoveListener(OnHoverExited);
-    }
-
-    void OnHoverEntered(HoverEnterEventArgs args)
-    {
-        if (onlyGazeInteractor && args.interactorObject is not XRGazeInteractor) return;
         if (triggerOnlyOnce && hasTriggered) return;
         hasTriggered = true;
+        Debug.Log("Looking at " + name);
 
         // Audio
         foreach (var entry in audios)
@@ -83,17 +89,14 @@ public class GazeTrigger : MonoBehaviour
         }
     }
 
-    void OnHoverExited(HoverExitEventArgs args)
+    void OnLookEnded()
     {
-        if (onlyGazeInteractor && args.interactorObject is not XRGazeInteractor) return;
+        if (!stopAudioWhenLookingAway) return;
 
-        if (stopAudioWhenLookingAway)
-        {
-            foreach (var r in audioRoutines) if (r != null) StopCoroutine(r);
-            audioRoutines.Clear();
-            foreach (var entry in audios)
-                if (entry.source != null) entry.source.Stop();
-        }
+        foreach (var r in audioRoutines) if (r != null) StopCoroutine(r);
+        audioRoutines.Clear();
+        foreach (var entry in audios)
+            if (entry.source != null) entry.source.Stop();
     }
 
     IEnumerator PlayAfterDelay(AudioEntry entry)
@@ -103,9 +106,8 @@ public class GazeTrigger : MonoBehaviour
         entry.source.volume = 1f;
         entry.source.Play();
 
-        yield return new WaitForSeconds(audioHoldTime);
-        yield return FadeAudio( entry.source, 0f, audioFadeOutTime);
-        
+        yield return new WaitUntil(() => released);
+        yield return FadeAudio(entry.source, 0f, audioFadeOutTime);
     }
 
     IEnumerator FadeAudio(AudioSource source, float target, float duration)
@@ -119,17 +121,13 @@ public class GazeTrigger : MonoBehaviour
             yield return null;
         }
         source.volume = target;
-
-         
     }
 
     IEnumerator FadeInHoldOut()
     {
         yield return FadeVolume(1f, fadeInTime);
-        yield return new WaitForSeconds(holdTime);
+        yield return new WaitUntil(() => released);
         yield return FadeVolume(0f, fadeOutTime);
-
-        
     }
 
     IEnumerator FadeVolume(float target, float duration)
@@ -144,5 +142,4 @@ public class GazeTrigger : MonoBehaviour
         }
         postProcessVolume.weight = target;
     }
-   
 }
