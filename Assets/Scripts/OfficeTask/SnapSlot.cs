@@ -12,6 +12,7 @@ public class SnapSlot : XRSocketInteractor
     [SerializeField] string requiredId;
 
     public bool IsFilled => hasSelection;
+    public string RequiredId => requiredId;
 
     public override bool CanHover(IXRHoverInteractable interactable)
     {
