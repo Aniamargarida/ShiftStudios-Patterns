@@ -1326,6 +1326,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -4867,7 +4871,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6cae5f69468ff6a4e8a7561690f48d6c, type: 2}
+      objectReference: {fileID: 2100000, guid: d72ab2c4aab52d048a84dc9b16e2315d, type: 2}
     - target: {fileID: 919132149155446097, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
       propertyPath: m_Name
       value: floor
@@ -6600,7 +6604,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2177994179597363160, guid: 1ed15837df2a27b4191ca8b048b049d8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2177994179597363160, guid: 1ed15837df2a27b4191ca8b048b049d8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -6916,7 +6920,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 738184399721097668, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_ClearFlags
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 738184399721097668, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_BackGroundColor.b
@@ -6944,7 +6948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2155509391044915357, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.1
+      value: 0.72
       objectReference: {fileID: 0}
     - target: {fileID: 2155509391044915357, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.z
