@@ -4,8 +4,8 @@ using UnityEngine.Events;
 
 /// <summary>
 /// Fires <see cref="onStart"/> once the scene has started (optionally after a delay).
-/// Handy for hooking things up in the Inspector without writing a script, e.g. unlocking the notebook
-/// (NotebookInteraction.StartGlowIfUnread) a few seconds into a scene.
+/// Handy for hooking things up in the Inspector without writing a script, e.g. starting a glow
+/// (GlowEffect.StartGlow) a few seconds into a scene.
 /// </summary>
 public class InvokeOnStart : MonoBehaviour
 {

@@ -1,0 +1,1525 @@
+fileFormatVersion: 2
+guid: 3a7c3cd09d32b4920a80445347ca1be2
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Appliance_Black_Gloss
+    second: {fileID: 2100000, guid: da0ede96a90ef4fee9daf4d05dbb3afa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Appliance_Display
+    second: {fileID: 2100000, guid: 605f9d1580b8a4191b69cb52bf02cd46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Appliance_Enamel
+    second: {fileID: 2100000, guid: 9fa20c6021c404134bb4f1a68ef6b7bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Appliance_Glass_Clear
+    second: {fileID: 2100000, guid: a1aee363712c34336a41a735cac6e635, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Appliance_Glass_Smoked
+    second: {fileID: 2100000, guid: cc12cefc07c074450bfcdd80dd75fc42, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Appliance_Steel
+    second: {fileID: 2100000, guid: b2eb63bdf84b14b4ba27da9232b25a47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Back_Door_Frame
+    second: {fileID: 2100000, guid: 2c3d057c0409d4556910384ab520ef56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Back_Door_Leaf
+    second: {fileID: 2100000, guid: b552af897481147729983fd453e76c4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_L
+    second: {fileID: 2100000, guid: 28b14e8af80b74171baf4a17e501534d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_L.001
+    second: {fileID: 2100000, guid: 269554fa4989e483f9e3ecac99f3b531, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_L_Pull_Left
+    second: {fileID: 2100000, guid: 63e2dfbe529e7449487535a260ae1cd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_L_Pull_Left.001
+    second: {fileID: 2100000, guid: 77764d7925ae0438badee97a862b6538, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_L_Pull_Right
+    second: {fileID: 2100000, guid: 93d806df828024ef1bf1f5f57a99fe8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_L_Pull_Right.001
+    second: {fileID: 2100000, guid: ba6389b26b74046cb96e021711175c9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_R
+    second: {fileID: 2100000, guid: a53c8950f023c4397b8f8f236f6f942a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_R.001
+    second: {fileID: 2100000, guid: efc5e2da7f7ac4247b596fbeb3a10cc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_R_Pull_Right
+    second: {fileID: 2100000, guid: f480e1ba692de4eb0ae41d7b415c1c2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cabinet_Door_R_Pull_Right.001
+    second: {fileID: 2100000, guid: edaa4286fb9f44356b28aa4e99d168c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_1_Box
+    second: {fileID: 2100000, guid: 19020aa7c3cfc44969c1b5071505bbc5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_1_Front
+    second: {fileID: 2100000, guid: 1d9408f26c014433db8dd6c968b2c842, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_1_Grips
+    second: {fileID: 2100000, guid: 2108f42f65541491a91bac209da30de7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_2_Box
+    second: {fileID: 2100000, guid: 4196315fe93904f708ac28345d8705d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_2_Front
+    second: {fileID: 2100000, guid: 84f76087d7ae347e6a0080eee5672089, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_2_Grips
+    second: {fileID: 2100000, guid: 76b3e5abc477245658f766d10d59ae33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_3_Box
+    second: {fileID: 2100000, guid: 4c7d6c6d052c34d719e97412c4806702, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_3_Front
+    second: {fileID: 2100000, guid: 8a9f1246ba52142bd9cac32ec2934fed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Chest_Drawer_3_Grips
+    second: {fileID: 2100000, guid: ce2d047f85fcc42edbcc8f9412ded9e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Arm_L
+    second: {fileID: 2100000, guid: 3bd4036d0e7504fd4b6483ae7a8af713, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Arm_R
+    second: {fileID: 2100000, guid: 3106288591d744b378dcc404d9d1b4d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Back
+    second: {fileID: 2100000, guid: b4f0faac485054fc4950a4322a3f2d2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Chaise
+    second: {fileID: 2100000, guid: 4b43c1eef4c2c4abaadb8a061bb0e5cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Cushion_3
+    second: {fileID: 2100000, guid: 627c56ef0b8d14116b03070b03f1d3c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Cushion_3.001
+    second: {fileID: 2100000, guid: a559f9c1239f94cf089e1c81e331f9af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Cushion_3.002
+    second: {fileID: 2100000, guid: a4a2982817ba5414fa489869c6188729, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Seat_L
+    second: {fileID: 2100000, guid: 0cf5fe6e9e3a54236be7ce876cc108ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Corner_Sofa_Seat_M
+    second: {fileID: 2100000, guid: cab9972dcad234314ae50cd00dfb0f96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cube.002
+    second: {fileID: 2100000, guid: 05c164fa20d8e4adfb707c72e839469c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cube.003
+    second: {fileID: 2100000, guid: 975910c29b6bd499190df524024f2baa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cube.004
+    second: {fileID: 2100000, guid: bb193647780944b83a19cfad988c1a5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cube.005
+    second: {fileID: 2100000, guid: 197c7ba0ab3e144a5869e09476f5067a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cube.006
+    second: {fileID: 2100000, guid: 7bd3d664d61d14623be7e47135083e5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Cube.007
+    second: {fileID: 2100000, guid: 15db0adb042ad4d84ac1aa413713db6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Dining_Rug_1
+    second: {fileID: 2100000, guid: 7c104126d4892459bb2f6911c6e8937b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Dining_Rug_2
+    second: {fileID: 2100000, guid: 858e3c10e2457488ab718fffc1e61bbf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Dining_Rug_3
+    second: {fileID: 2100000, guid: b67eb566613b949658d031aeab0d490e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Drawer_Bottom
+    second: {fileID: 2100000, guid: 59b04f1ed46e2453ba3c82365ccc2821, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Drawer_Top
+    second: {fileID: 2100000, guid: 0a9cdd0949e6340748f5b8f1f1b96a1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Front_Door_Leaf
+    second: {fileID: 2100000, guid: ff0d2f6bb8725467cae091f58c925b48, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_01_Frame
+    second: {fileID: 2100000, guid: b78b6d2fbedc347278e64a254c02128f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_01_Leaf
+    second: {fileID: 2100000, guid: 2f5a11ae363434698a134984d345b0f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_02_Frame
+    second: {fileID: 2100000, guid: fc390375b1e5d4011bc84692ff7c3980, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_02_Leaf
+    second: {fileID: 2100000, guid: 5940a766095f14ce28cd7fa7659d1d9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_03_Frame
+    second: {fileID: 2100000, guid: a0ab08e51f21b4dfdb5b4de50645ed4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_03_Leaf
+    second: {fileID: 2100000, guid: 3ad32219230f54a25868b5da998176b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_04_Frame
+    second: {fileID: 2100000, guid: e70573a8873f2401ba0e1f380c6a4338, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_04_Leaf
+    second: {fileID: 2100000, guid: b18d4cc22b3734093975cf8a5b5be31f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_05_Frame
+    second: {fileID: 2100000, guid: e7e2fd7a1cfe4460ca77f20a051f70ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_05_Leaf
+    second: {fileID: 2100000, guid: c5448d4ca48764221a5b5ec1e9594bc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_06_Frame
+    second: {fileID: 2100000, guid: 287bbfe0b196a4dbbb35bde721ad75b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_06_Leaf
+    second: {fileID: 2100000, guid: 2c35a97a21dc04912bd3d64752065a57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_07_Frame
+    second: {fileID: 2100000, guid: dc15e97a089f24c299438646489803ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_07_Leaf
+    second: {fileID: 2100000, guid: 8292d9ab40e5f4b31a1514c1cf609fc4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_08_Frame
+    second: {fileID: 2100000, guid: 6f1a8f9e7b6a541f584f5df2015a2358, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_08_Leaf
+    second: {fileID: 2100000, guid: 1db70fd3b332f40da8b38ed0e675302d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_09_Frame
+    second: {fileID: 2100000, guid: cdcc421a5cd8c4648b1d2e10bbfb0942, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_09_Leaf
+    second: {fileID: 2100000, guid: 62c2980024b284dde9c4ef6cfceef398, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_10_Frame
+    second: {fileID: 2100000, guid: 7651c5721cd0a4577bb68cbe19ccbbf5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_10_Leaf
+    second: {fileID: 2100000, guid: e55272119003342e59f69df394d1a2de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_11_Frame
+    second: {fileID: 2100000, guid: dc2503a78b743459b89c5d1d5f4197b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_11_Leaf
+    second: {fileID: 2100000, guid: 58e88c764169d4fc98ed998f60f422dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_12_Frame
+    second: {fileID: 2100000, guid: 650414829097e42b9a7d1c74fe54afc7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Interior_Door_12_Leaf
+    second: {fileID: 2100000, guid: cb01ae0c9cf4343b9a5bc3c500f096c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Armrest_L
+    second: {fileID: 2100000, guid: bb555edc6097c429b8561da27a4ca8d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Armrest_L.001
+    second: {fileID: 2100000, guid: 20dd54d14f8104b04afeb1df5e90f185, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Back_Stretcher
+    second: {fileID: 2100000, guid: 4b31d5b32710d42f3a638cffa10d34ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Front_Stretcher
+    second: {fileID: 2100000, guid: 746b8a2ecee184bc6a3080e13ec902a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Leg_Back_L
+    second: {fileID: 2100000, guid: 519a26534f5764eb99992b57c669a93f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Leg_Back_L.001
+    second: {fileID: 2100000, guid: 50464f9b2e0694cb29416d73da2a2e54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Leg_Front_L
+    second: {fileID: 2100000, guid: 3240f58bf662c4adca03c28fb0445499, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Leg_Front_L.001
+    second: {fileID: 2100000, guid: c775497027dc6449b9cb90ff250e406a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Seat_Cushion
+    second: {fileID: 2100000, guid: 4df0e40d5322b4f05ab3cc551c7e5834, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Seat_Cushion.001
+    second: {fileID: 2100000, guid: 51471343d5bf44d419969332274fe2a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Seat_Front
+    second: {fileID: 2100000, guid: b6c55fe2dc8074531928aa6bb0fe42bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Side_Rail_L
+    second: {fileID: 2100000, guid: 65e29bdc0c9274cd290a050bc8a8bec7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Lounge_Chair_Side_Rail_L.001
+    second: {fileID: 2100000, guid: e1a0a4723a15e4b4fa81a638a072f6f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.006
+    second: {fileID: 2100000, guid: da36c1125808a4e26b113b06a6958959, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.011
+    second: {fileID: 2100000, guid: 7b1a0e2ebe8b3451caf0a09796e4f433, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.012
+    second: {fileID: 2100000, guid: 921143de4d60c4ec3a34190de374aa87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.020
+    second: {fileID: 2100000, guid: c018b4b0a716040aa8f94130a5420885, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.022
+    second: {fileID: 2100000, guid: 5d90cf1ab9d9f4712aa7bad959ad0c8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.023
+    second: {fileID: 2100000, guid: 5944e903cb0c14ee8bf9aef8fbd41b08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.024
+    second: {fileID: 2100000, guid: efe4457a3ee194d689f1192929c4af49, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.025
+    second: {fileID: 2100000, guid: 9e16029731ae346e485a1759acc8c162, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.026
+    second: {fileID: 2100000, guid: fcdbc0f4826e44279b1553680c0f96b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.027
+    second: {fileID: 2100000, guid: 71ddf3149628648248a48c28a3ec0534, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.031
+    second: {fileID: 2100000, guid: 5ea53910efbed49098527bff840ccaaf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.032
+    second: {fileID: 2100000, guid: f80041485d2654b5ebed98edaf0f03c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.033
+    second: {fileID: 2100000, guid: c579db353327242a297346b873c197ba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.034
+    second: {fileID: 2100000, guid: 343cb8d9501a64ee9b8c2a5fd61dd358, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.035
+    second: {fileID: 2100000, guid: bbb7765e498f441239fcd57e0fc1411f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.036
+    second: {fileID: 2100000, guid: 7edaccf3eb5394163847fac20f1a3495, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.037
+    second: {fileID: 2100000, guid: 36003ea6fcce740768543c0db7286fca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.038
+    second: {fileID: 2100000, guid: ac912efc6b82b47fd8d85c5250ef4bd8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.039
+    second: {fileID: 2100000, guid: 8d132b406d38e4fc9a0d8d77a3620edb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.040
+    second: {fileID: 2100000, guid: 5156fc8be1c9548d2923fb22d2819799, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.041
+    second: {fileID: 2100000, guid: 7f1d71e3d486c4872bce8aeb60dd11a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.042
+    second: {fileID: 2100000, guid: 986525435559140f4a72c22ba2f79f83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.043
+    second: {fileID: 2100000, guid: 511eb8c670def41318895f4bf77527c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.044
+    second: {fileID: 2100000, guid: 0d2a1283c45214153907d8e582590cae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.045
+    second: {fileID: 2100000, guid: fb24c98a174e741df9ba53ce89636c4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.046
+    second: {fileID: 2100000, guid: 731f38d7eac634c8e955a17a9d440095, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.047
+    second: {fileID: 2100000, guid: 0c1fae8fa9e3342998865cd4e1650948, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.048
+    second: {fileID: 2100000, guid: 5415c47b415ee42bcac539d0f5403086, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.049
+    second: {fileID: 2100000, guid: 7c995af8cdd624f1e809f0cf24735228, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.050
+    second: {fileID: 2100000, guid: 034833874b7714b6d8cbdc6d62ab6db2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.051
+    second: {fileID: 2100000, guid: 0524bd71f64724bc4a6e87ca699df697, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.052
+    second: {fileID: 2100000, guid: 8fe6d6cf8039940218b051d8ae844442, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.053
+    second: {fileID: 2100000, guid: 88868bd2c9eed4cbcabdcdebc1f12c0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.054
+    second: {fileID: 2100000, guid: 87cfcfe67bf524f1fbf2d808437ce64a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.055
+    second: {fileID: 2100000, guid: 3d955cc4ddef044f09ec09eae5d85f0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.056
+    second: {fileID: 2100000, guid: 87a3e02b0083a456dad967a3b877a82b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.057
+    second: {fileID: 2100000, guid: 80e66da7cdd574cbdad69a53ba98a315, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.058
+    second: {fileID: 2100000, guid: cdeea66f15d434aecaf01c7d0e4f352d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.059
+    second: {fileID: 2100000, guid: 8d4bcfe6b68ec4e5aa13d99f8eb17823, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.060
+    second: {fileID: 2100000, guid: d4083746f4a8d44bca6934a5607bd657, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.061
+    second: {fileID: 2100000, guid: 1c3bf1f17b80a45c9a6c81ad8ca59692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.062
+    second: {fileID: 2100000, guid: 88849dc4168274a27b80dd8596bf7b4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.063
+    second: {fileID: 2100000, guid: 42dffe0046c444d1fa870690573ac3d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.064
+    second: {fileID: 2100000, guid: 17b65f2d6043e4d0480016768c4b5b34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.065
+    second: {fileID: 2100000, guid: 98b9e805de97746f2be67f1b41426769, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.066
+    second: {fileID: 2100000, guid: 0bd40541319704db8bc856f942c6c2c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.067
+    second: {fileID: 2100000, guid: b6a7802d927e945ae86b859bd75524d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.068
+    second: {fileID: 2100000, guid: 501937c0ad158451693e20506dd31861, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.069
+    second: {fileID: 2100000, guid: 5593fd1d32d914dd2989ca079328108c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.070
+    second: {fileID: 2100000, guid: 19b9d984b407e432a8ebebdacc90c7cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.071
+    second: {fileID: 2100000, guid: 5f7d3b1ca0ca64a57874e4804138ecb8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.072
+    second: {fileID: 2100000, guid: e0587ac0bc3ef4a9499293b93085bebc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.073
+    second: {fileID: 2100000, guid: ff58c1b95dad845a3a363bb4157c156e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.074
+    second: {fileID: 2100000, guid: 888678865da1f4f70be8684ea7c7b755, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.075
+    second: {fileID: 2100000, guid: 1616eb3c480ad4a36a071b9eb3a44f43, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.076
+    second: {fileID: 2100000, guid: 19e6f9eb5db0e41d48b813d6fdb5c95b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.077
+    second: {fileID: 2100000, guid: 5e5561fce995f40e4a42e4bfe9adec0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.078
+    second: {fileID: 2100000, guid: 9253c5b409c4f464a899a784799ee018, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.079
+    second: {fileID: 2100000, guid: f3aa0cfad45194fd1aaaaf982ef55d9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.080
+    second: {fileID: 2100000, guid: c1720b62519b942c4b98d0dd25e2ecb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.081
+    second: {fileID: 2100000, guid: bebb8cc32f2f64877bc71d18f8a31864, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.082
+    second: {fileID: 2100000, guid: e6f33c4b7a0ff4c88a565449d9063905, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.083
+    second: {fileID: 2100000, guid: 46bc3fad7b3d941f1ae62328c7752121, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.084
+    second: {fileID: 2100000, guid: 4a89b0d2f935b43169bdb9aba9a6d5cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.085
+    second: {fileID: 2100000, guid: 0cbc4d89e85ed436db620b24173b98aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.086
+    second: {fileID: 2100000, guid: 68ab7830904b0456aa758f3400bdc902, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.087
+    second: {fileID: 2100000, guid: 54ff8c6c66766493fb6befaf62e1cfd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.088
+    second: {fileID: 2100000, guid: b1de6f3fd12e04f258ad0c2a69354448, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.089
+    second: {fileID: 2100000, guid: 27b8b5a57ea4a4a838bb0fb2986d25eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.090
+    second: {fileID: 2100000, guid: 85d8fef55858e400cb2ccd0509248f56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.091
+    second: {fileID: 2100000, guid: 53c8ad5eb73bc4f26abc73124479dddc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.092
+    second: {fileID: 2100000, guid: e8c343feb6f044c83950be121d994abf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.093
+    second: {fileID: 2100000, guid: 3af9f8ab3ea024ee4ae55639d29f20fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.094
+    second: {fileID: 2100000, guid: 5d194808abd0240219048907669441cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.095
+    second: {fileID: 2100000, guid: 13beb803ceb8d471aaad0cc8f65b576d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.096
+    second: {fileID: 2100000, guid: 740ea4607b67942059918d3bc32eece8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.097
+    second: {fileID: 2100000, guid: c25b128603e6f4384ad3911e442fabf8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.098
+    second: {fileID: 2100000, guid: c26c4b3dca8094dd58d93e9d144e0fbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.099
+    second: {fileID: 2100000, guid: 52d9803c36ca2415a9244adc44dd58f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Mesh.100
+    second: {fileID: 2100000, guid: b6bce1b38bcef4a06bb16f6ce6b78fb6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Nightstand_Carcass
+    second: {fileID: 2100000, guid: d6e14b5518fbd4ebf98baaf79ea70a99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Nightstand_Top
+    second: {fileID: 2100000, guid: a98d798cc09d44f789e650cbc572287a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Painting_Portrait_Frame
+    second: {fileID: 2100000, guid: 37d838a939ded4ee79a188e9b1521307, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Painting_Rocket_Easel
+    second: {fileID: 2100000, guid: 08a22e00e64e646e0b1783bdea38f2d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Painting_Rocket_Frame
+    second: {fileID: 2100000, guid: dda86f4b86a01427197f70dfb6e77539, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Plane.029
+    second: {fileID: 2100000, guid: d3581728ed4eb4631858e336296439e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Plant_Stool_Top
+    second: {fileID: 2100000, guid: 0b8086a8d6f834a15a2ea984279d415a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Speaker_L_Cabinet
+    second: {fileID: 2100000, guid: 38e6f71d4246c429295aa99668d04cb9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Cabinet_Carcass
+    second: {fileID: 2100000, guid: 95c5b78b348ff428aa26c03dec2c7b94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Cabinet_Carcass.001
+    second: {fileID: 2100000, guid: c0b093b1536174b47a51ad72731afcae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Cabinet_Legs
+    second: {fileID: 2100000, guid: 1ef2b3b2aaeb94d9b9048a960bfcfd62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Cabinet_Legs.001
+    second: {fileID: 2100000, guid: ced33148fd73547139921453f90d57dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Cabinet_Top
+    second: {fileID: 2100000, guid: a9f849fe862f04bf0804de043e65c601, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Cabinet_Top.001
+    second: {fileID: 2100000, guid: 9a2e961083b2e422eaf3bab119f652a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Chest_Carcass
+    second: {fileID: 2100000, guid: e77442518f9cd4af7a39dacf736745ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Chest_Legs
+    second: {fileID: 2100000, guid: f167c5a153745484e9ca00880f7431dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Baked_Teak_Chest_Top
+    second: {fileID: 2100000, guid: 40f46f63952dd42498945b7eecba882a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bedding_Duvet_Sage
+    second: {fileID: 2100000, guid: d2a8fbd16e1114d9086f15efa437d565, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bedding_Mattress_White
+    second: {fileID: 2100000, guid: f3cf34d00f34443bd9c70a788aa1ded9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bedding_Pillow_White
+    second: {fileID: 2100000, guid: bf119a8956e3f4f4cacba2ddce727069, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bedding_Sheet_Linen
+    second: {fileID: 2100000, guid: 8f5fb5397f3394ba2bc653341046b14e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black Bricks
+    second: {fileID: 2100000, guid: 07cede1f2cc76404693e1dc25327f6d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black_Stone_Slab
+    second: {fileID: 2100000, guid: 0dd13a1e8a9f14117906710d45226070, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Blue
+    second: {fileID: 2100000, guid: 5e23a09352ed44acc8560b67c2949cd4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Canvas_Back_Linen
+    second: {fileID: 2100000, guid: 23e5a8cb835c140d4b4a8325c1c5bf3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Canvas_Blue
+    second: {fileID: 2100000, guid: 4d22ea341f4f449d692d7f48c425b153, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Canvas_Red
+    second: {fileID: 2100000, guid: 6fb1648c37ab54959a86118dedf8ec81, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Canvas_Violet
+    second: {fileID: 2100000, guid: 336e8e66c4ced43698e120cbbed99e94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CeilingFloorPlanks
+    second: {fileID: 2100000, guid: a74fcabf44ea84cad9ce03c86476a62a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ceiling_Light_Diffuser
+    second: {fileID: 2100000, guid: 96a6a1cbda8d949e8979c75f1288b98f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ceiling_Light_Trim
+    second: {fileID: 2100000, guid: 29e49c6bbdc5d48bb9676df7ab6f7217, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ceramic_Glaze
+    second: {fileID: 2100000, guid: 28f423d45dbba44bba9a8f7df5c11001, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Chrome_Tube
+    second: {fileID: 2100000, guid: 802d9b1945b95462498ef5db8fb7af59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Beige
+    second: {fileID: 2100000, guid: 9dee781ee18a845f6a80212a68b54ed5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Blue
+    second: {fileID: 2100000, guid: 3af17269942c444a99fcb71cc4af5803, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Button
+    second: {fileID: 2100000, guid: 6e6199ee08c6b46eea240d4f66d99db8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Copper
+    second: {fileID: 2100000, guid: 36c5af81935814d1890435800c35494a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Dark
+    second: {fileID: 2100000, guid: 4d5ca1eed3ed14f5aa0b06de6927c7b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Graphite
+    second: {fileID: 2100000, guid: de2346590b665464e9b12ee244edb116, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Orange
+    second: {fileID: 2100000, guid: 7015fb26c1af243c194ad3c21368f2d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Orange_Dark
+    second: {fileID: 2100000, guid: 5a5eb6ebe5f6c4915b7982d030252b3f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Salmon
+    second: {fileID: 2100000, guid: a8ff3c3a73e9c49e09a064ddc952a158, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Tank_Glass
+    second: {fileID: 2100000, guid: 05f4dbc69cfc64258be4d9bc5b8691cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Tank_Red
+    second: {fileID: 2100000, guid: 5060c79739d914871be3a76b98d0b674, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Water
+    second: {fileID: 2100000, guid: a563c2803d1444a0595fdc61991f3660, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Yellow
+    second: {fileID: 2100000, guid: 20ecac0d6288f498dbb7cff96f8e1f44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Yellow_Dark
+    second: {fileID: 2100000, guid: cdd332d1ea5e04c4da0260d4e0bc264f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coffee_Yellow_Top
+    second: {fileID: 2100000, guid: 2250af90f2bd24db4b570674430fa48e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cooking Plate
+    second: {fileID: 2100000, guid: b62159733a42f450f8080ce6debe90d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cooking Plate On
+    second: {fileID: 2100000, guid: 1e88dec39d03d4389ab2fc9132abe189, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dining_Rug_1_Crochet
+    second: {fileID: 2100000, guid: 4fc4d6e857509404684bc0042700d2c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dining_Rug_2_Crochet
+    second: {fileID: 2100000, guid: c0b6d2f1fed1d4729b5b7507a9cb56d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dining_Rug_3_Crochet
+    second: {fileID: 2100000, guid: 544df2dc64ca440a78fcd660fd6ed2aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_Black_Metal
+    second: {fileID: 2100000, guid: 26ca95a4115eb4055b05b28633d0a216, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_Black_Wood
+    second: {fileID: 2100000, guid: ffb2f8b09cde440738bf793206ec64a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_Brass
+    second: {fileID: 2100000, guid: 014f1861bb5a6449e9d95ff3ae7ff1de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_Keyhole_Black
+    second: {fileID: 2100000, guid: cd9422cf7234c4dc38de4df6fc484d5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_Oak
+    second: {fileID: 2100000, guid: 757e28845904e468993ed0109c91bbae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Formica Pale Gold
+    second: {fileID: 2100000, guid: 3891d3d3fe32940eaa86492fadca4116, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Frame_Backing
+    second: {fileID: 2100000, guid: 1a9e5be68dc254440a7d01e69ca2c1c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Front_Door_Black_Disc
+    second: {fileID: 2100000, guid: 0a2e83859d44c406292e0ea790409f99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Frosted_Glass
+    second: {fileID: 2100000, guid: c9405aef83260425b85111da4365b5d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_Bulb_Opal
+    second: {fileID: 2100000, guid: 674117bfacb054fa89b951ad7dc01e32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_Clear_PETG
+    second: {fileID: 2100000, guid: 4b449b87e03d24ab8aaa7ec424172e59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_Lavender
+    second: {fileID: 2100000, guid: 7bf1f379777824d38b181aec1676aac5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_Orange
+    second: {fileID: 2100000, guid: 5d3dab498f04149478f55541d4951f32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_Pastel_Yellow
+    second: {fileID: 2100000, guid: d70afe0d609044cd0a2e07f3afdf8b02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_Terracotta
+    second: {fileID: 2100000, guid: 27c85e96f0ada47dd87a07ec1ce880a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gigi_White_Opal
+    second: {fileID: 2100000, guid: aaf1dc9d61ff84881b3b1267f6949cbf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass_Block
+    second: {fileID: 2100000, guid: a4685ccde601647f78ac418e63d3b2b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass_Block_Mortar
+    second: {fileID: 2100000, guid: d05fd3255d3384e94a068d4142e77512, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glaze_Mustard
+    second: {fileID: 2100000, guid: 53ff6f10df3d5497f941af5322dc558c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glaze_Navy
+    second: {fileID: 2100000, guid: fb9be1b241b2a426b9a6442de27cddbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glaze_Olive
+    second: {fileID: 2100000, guid: 477708f3fd36d45a49f734c9b46d3eef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glaze_Pink
+    second: {fileID: 2100000, guid: e48d8af272bdd47558afc8e1f5dea7b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glaze_Terracotta
+    second: {fileID: 2100000, guid: 6399df97adaca45388b0da4dd046ae0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Inox
+    second: {fileID: 2100000, guid: 60c6f0b4880cb43368af8e6430c9f1ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KitchenCabinet
+    second: {fileID: 2100000, guid: bbd0adc8cfe834e20ba411ffb32d46b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KitchenTap
+    second: {fileID: 2100000, guid: 655f192143e1f4a1087e95723cc216aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lamp_Chrome
+    second: {fileID: 2100000, guid: d208323f018d24e738293e14b6960729, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lamp_Opal_Glass_Cream
+    second: {fileID: 2100000, guid: ccb3c2138f40d4407810aa3074bfec88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge_Chair_Tweed
+    second: {fileID: 2100000, guid: 1cdc565c64ffd4d97af52cf8a1e46361, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 3e1aca5804d954269843dbdce682a93d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Monstera_Moss_Pole
+    second: {fileID: 2100000, guid: 24fbe1623aeab4628a8430d2ef9f52bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nightstand_Birch
+    second: {fileID: 2100000, guid: cc4ddc60a80ff44a89d728f7127a20df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nightstand_Chrome
+    second: {fileID: 2100000, guid: 5a2e11b11376940229c0c02bfbab19a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nightstand_Knob_Black
+    second: {fileID: 2100000, guid: af227d3cf97b148148e773771ba62528, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NormalCeiling
+    second: {fileID: 2100000, guid: ba73fd92ad2c34af1ae8f83d9325bd79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Oak_Light
+    second: {fileID: 2100000, guid: b356d3314f6424b318d343a459b4f128, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Painting_Portrait
+    second: {fileID: 2100000, guid: f9f3584d5ab824caaaacde7e7fb3d6eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Painting_Rocket
+    second: {fileID: 2100000, guid: b2360cbf4dc1a417aa6951a1f983f6f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paper_Back_White
+    second: {fileID: 2100000, guid: 93ef99057806745e8b3d5244c4e04af0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Passe_Partout_White
+    second: {fileID: 2100000, guid: 84315b4328be443f0a58bd3eb478e343, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Poster_Murder_Weapon
+    second: {fileID: 2100000, guid: 11fe897a6025843bb9feaca2613b7462, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Scallop_Pot_Yellow_Plastic
+    second: {fileID: 2100000, guid: 1304cebd21494426c8d30132adfaa263, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SimplygonCastMaterial
+    second: {fileID: 2100000, guid: 97b7825f2b7b74a08b9d0387636a15ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Smoked_Bronze_Glass
+    second: {fileID: 2100000, guid: c638ede04dd764a46aa9edb689893a2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sofa_Corduroy_Grey
+    second: {fileID: 2100000, guid: 06f7395f510f249ff8da120b599c295d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sofa_Wood_Feet
+    second: {fileID: 2100000, guid: 8172980a8126b46ae87ca837668dc0fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Speaker_Badge_Gold
+    second: {fileID: 2100000, guid: d068d427b599a4f55a8f1c569a65db7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Speaker_Bezel_Black
+    second: {fileID: 2100000, guid: 8d23ad8bfeb8045eb8325e3ceda32bef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Speaker_Grille_Cloth
+    second: {fileID: 2100000, guid: d33f6aa25c61d41119abec8bec3a10fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Speaker_Rosewood
+    second: {fileID: 2100000, guid: 7bad5f70fc7fa41938e301011e54802f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spot_Blue
+    second: {fileID: 2100000, guid: f331bac8ef60a4e258f8dd9cd5ae9b4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spot_Lens
+    second: {fileID: 2100000, guid: 73ad9bead47294b7bae89a3ba6f7a947, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stool_Black_Metal
+    second: {fileID: 2100000, guid: 4e6c49ab59b5f4167905bac6520e7caa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stool_Blue_Grey
+    second: {fileID: 2100000, guid: 4b000fe3a398b43ab968b6e37090293d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tap
+    second: {fileID: 2100000, guid: 5f438bae6cb854761a8a6adddc1d8d06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Teak_Grain_Horizontal
+    second: {fileID: 2100000, guid: b334b69fbf00f4e5fbc1d31ce47b2929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Teak_Grain_Vertical
+    second: {fileID: 2100000, guid: d6c09dd7a2a834d4881eb9e7b3d1238f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WindowFrame
+    second: {fileID: 2100000, guid: 2081587efcd1c448eb198ec890b2fb60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: herringbone
+    second: {fileID: 2100000, guid: c695582dcc3f645e6b57883e1b27ed96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: leaf
+    second: {fileID: 2100000, guid: 88e1739cd8f3641018198243daad6c75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: leaf green
+    second: {fileID: 2100000, guid: c6a78aed3328f4f2c961d3ed3255a929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: normalwall
+    second: {fileID: 2100000, guid: 6b6375b0c3eed40048f0398609a4e0ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pot
+    second: {fileID: 2100000, guid: 55a0d5f25df8c432ea5811dd1e335ceb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: red
+    second: {fileID: 2100000, guid: 1a84e9906c5ed4d72bb61ad4d0390159, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: soil
+    second: {fileID: 2100000, guid: cd7f2839bf55942f6a7ddc1b37269624, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 1
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 70
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 20
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

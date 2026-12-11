@@ -133,9 +133,7 @@ public class SleepSceneFlow : MonoBehaviour
 
             case Phase.NotebookGlowing:
                 notebook.enabled = true;
-                // NotebookInteraction only opens once it's been unlocked through StartGlowIfUnread.
-                var notes = notebook.GetComponent<NotebookInteraction>();
-                if (notes != null) notes.StartGlowIfUnread();
+                // NotebookInteraction can be opened at any time now, so it only needs to start glowing here.
                 if (notebookGlow != null) notebookGlow.StartGlow();
                 onNotebookGlow.Invoke();
                 break;
