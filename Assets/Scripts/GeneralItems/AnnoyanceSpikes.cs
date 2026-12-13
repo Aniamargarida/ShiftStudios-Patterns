@@ -8,9 +8,16 @@ using UnityEngine;
 /// a little like an animated marker drawing.
 /// It's centred on the object and drawn like any other object, so a table it stands on hides the bottom of the ring.
 /// Put it on the object (it uses all its renderers to size the ring). It draws into a child object it makes itself.
+/// <see cref="Show"/> / <see cref="Hide"/> (or <see cref="SetShown"/>) grow the spikes in and shrink them away;
+/// <see cref="AnnoyedUntilInPlace"/> does that for objects that belong in a slot.
 /// </summary>
 public class AnnoyanceSpikes : MonoBehaviour
 {
+    [Tooltip("Show the spikes as soon as the scene starts.")]
+    [SerializeField] bool showOnStart = true;
+    [Tooltip("Seconds for the spikes to grow in or shrink away.")]
+    [SerializeField, Min(0.01f)] float fadeTime = 0.35f;
+
     [Header("Look")]
     [Tooltip("Unlit, double-sided material for the stroke (its colour is used).")]
     [SerializeField] Material material;
@@ -47,10 +54,26 @@ public class AnnoyanceSpikes : MonoBehaviour
     float[] length, target, velocity, nextTwitch, valleyJitter, tipJitter;
     Vector2[] valleyBoil, tipBoil;
     float nextBoil;
+    bool visible;
+    float shown;   // 0..1, eases towards visible
+
+    /// <summary>True while the spikes are showing (or growing in).</summary>
+    public bool IsShown => visible;
+
+    public void Show() => visible = true;
+    public void Hide() => visible = false;
+    public void SetShown(bool on) => visible = on;
 
     readonly List<Vector3> verts = new List<Vector3>();
     readonly List<int> tris = new List<int>();
     readonly List<Vector3> outline = new List<Vector3>();
+
+    void Awake() => visible = showOnStart;
+
+    void OnDisable()
+    {
+        if (strokeRenderer != null) strokeRenderer.enabled = false;
+    }
 
     void Start()
     {
@@ -91,6 +114,11 @@ public class AnnoyanceSpikes : MonoBehaviour
         if (viewer == null && Camera.main != null) viewer = Camera.main.transform;
         if (viewer == null) return;
 
+        shown = Mathf.MoveTowards(shown, visible ? 1f : 0f, Time.deltaTime / fadeTime);
+        strokeRenderer.enabled = shown > 0f;
+        if (shown <= 0f) return;
+        float grow = shown * shown * (3f - 2f * shown);
+
         // Where the object is and how big it looks, in a plane facing the player.
         var bounds = targets[0].bounds;
         for (int i = 1; i < targets.Length; i++) bounds.Encapsulate(targets[i].bounds);
@@ -110,7 +138,8 @@ public class AnnoyanceSpikes : MonoBehaviour
             halfWidth = Mathf.Max(halfWidth, Mathf.Abs(Vector3.Dot(corner, right)));
             halfHeight = Mathf.Max(halfHeight, Mathf.Abs(Vector3.Dot(corner, up)));
         }
-        float rx = halfWidth * ringPadding, ry = halfHeight * ringPadding;
+        float ring = Mathf.Lerp(0.85f, 1f, grow);
+        float rx = halfWidth * ringPadding * ring, ry = halfHeight * ringPadding * ring;
         float size = (rx + ry) * 0.5f;
 
         Twitch();
@@ -125,10 +154,10 @@ public class AnnoyanceSpikes : MonoBehaviour
             float valleyAngle = (i + valleyJitter[i] * 0.5f) * step;
             float tipAngle = (i + 0.5f + tipJitter[i] * 0.5f) * step;
             outline.Add(OnRing(centre, right, up, rx, ry, valleyAngle, 0f, valleyBoil[i] * size));
-            outline.Add(OnRing(centre, right, up, rx, ry, tipAngle, length[i] * size, tipBoil[i] * size));
+            outline.Add(OnRing(centre, right, up, rx, ry, tipAngle, length[i] * size * grow, tipBoil[i] * size));
         }
 
-        BuildStroke(outline, forward, strokeWidth * size);
+        BuildStroke(outline, forward, strokeWidth * size * Mathf.Lerp(0.3f, 1f, grow));
         props.SetColor("_BaseColor", color);
         props.SetColor("_Color", color);
         strokeRenderer.SetPropertyBlock(props);

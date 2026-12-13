@@ -19,6 +19,10 @@ public class HandWashingZone : MonoBehaviour
     [SerializeField] private Material cleanMaterial;
     [SerializeField] private Material dirtyMaterial;
 
+    [Header("Annoyance")]
+    [Tooltip("Spikes around the sink: they show until the hands are washed, and come back when the hands get dirty again.")]
+    [SerializeField] private AnnoyanceSpikes sinkAnnoyance;
+
     [Header("Dialogue (For Later)")]
     [SerializeField] private UnityEvent onIntrusiveThought;
 
@@ -54,6 +58,9 @@ public class HandWashingZone : MonoBehaviour
 
     void Update()
     {
+        if (sinkAnnoyance != null)
+            sinkAnnoyance.SetShown(!washingCompleted || isBecomingDirty);
+
         // Gradually make hands dirty again.
         if (isBecomingDirty)
         {

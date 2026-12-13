@@ -3960,6 +3960,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1690718150433878, guid: 99d4c8645da7e43e8ac08906d7ec2948, type: 3}
       insertIndex: -1
       addedObject: {fileID: 291747271}
+    - targetCorrespondingSourceObject: {fileID: 1690718150433878, guid: 99d4c8645da7e43e8ac08906d7ec2948, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 291747273}
+    - targetCorrespondingSourceObject: {fileID: 1690718150433878, guid: 99d4c8645da7e43e8ac08906d7ec2948, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 291747272}
   m_SourcePrefab: {fileID: 100100000, guid: 99d4c8645da7e43e8ac08906d7ec2948, type: 3}
 --- !u!4 &291747264 stripped
 Transform:
@@ -4200,6 +4206,44 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &291747272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291747265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7115124231a024cb0800b16a5cac65cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyedUntilInPlace
+  interactable: {fileID: 0}
+--- !u!114 &291747273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291747265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
+  showOnStart: 1
+  fadeTime: 0.35
+  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
+  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
+  spikeCount: 22
+  ringPadding: 1.2
+  strokeWidth: 0.035
+  minLength: 0.18
+  maxLength: 0.75
+  twitchInterval: {x: 0.08, y: 0.45}
+  snappiness: 18
+  boilPerSecond: 10
+  boilAmount: 0.025
 --- !u!1 &297438981
 GameObject:
   m_ObjectHideFlags: 0
@@ -8994,6 +9038,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1102889181992154, guid: 4f79713dbf78d4b868f908ddef942c1a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 641467614}
+    - targetCorrespondingSourceObject: {fileID: 1102889181992154, guid: 4f79713dbf78d4b868f908ddef942c1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 641467616}
+    - targetCorrespondingSourceObject: {fileID: 1102889181992154, guid: 4f79713dbf78d4b868f908ddef942c1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 641467615}
   m_SourcePrefab: {fileID: 100100000, guid: 4f79713dbf78d4b868f908ddef942c1a, type: 3}
 --- !u!4 &641467604 stripped
 Transform:
@@ -9239,6 +9289,44 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 2c2a53f9e92bf4669b5594d6a962585f, type: 3}
+--- !u!114 &641467615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641467605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7115124231a024cb0800b16a5cac65cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyedUntilInPlace
+  interactable: {fileID: 0}
+--- !u!114 &641467616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641467605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
+  showOnStart: 1
+  fadeTime: 0.35
+  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
+  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
+  spikeCount: 22
+  ringPadding: 1.2
+  strokeWidth: 0.035
+  minLength: 0.18
+  maxLength: 0.75
+  twitchInterval: {x: 0.08, y: 0.45}
+  snappiness: 18
+  boilPerSecond: 10
+  boilAmount: 0.025
 --- !u!1 &641893117
 GameObject:
   m_ObjectHideFlags: 0
@@ -19469,6 +19557,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1445205348632852, guid: 9390ad148e2dd4245ad2dc9d3629e319, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1297206943}
+    - targetCorrespondingSourceObject: {fileID: 1445205348632852, guid: 9390ad148e2dd4245ad2dc9d3629e319, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1297206945}
+    - targetCorrespondingSourceObject: {fileID: 1445205348632852, guid: 9390ad148e2dd4245ad2dc9d3629e319, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1297206944}
   m_SourcePrefab: {fileID: 100100000, guid: 9390ad148e2dd4245ad2dc9d3629e319, type: 3}
 --- !u!4 &1297206933 stripped
 Transform:
@@ -19714,6 +19808,44 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 25da534d6cf414527ab08bb7c090d56a, type: 3}
+--- !u!114 &1297206944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297206934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7115124231a024cb0800b16a5cac65cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyedUntilInPlace
+  interactable: {fileID: 0}
+--- !u!114 &1297206945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297206934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
+  showOnStart: 1
+  fadeTime: 0.35
+  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
+  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
+  spikeCount: 22
+  ringPadding: 1.2
+  strokeWidth: 0.035
+  minLength: 0.18
+  maxLength: 0.75
+  twitchInterval: {x: 0.08, y: 0.45}
+  snappiness: 18
+  boilPerSecond: 10
+  boilAmount: 0.025
 --- !u!1 &1319891223 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7581313573095522807, guid: fbd983d89c3f249439c6d72435a51be3, type: 3}
@@ -28660,6 +28792,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1274613429753140, guid: 8ed98682b80ff42ab98f07d7972ad00f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1986849845}
+    - targetCorrespondingSourceObject: {fileID: 1274613429753140, guid: 8ed98682b80ff42ab98f07d7972ad00f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1986849847}
+    - targetCorrespondingSourceObject: {fileID: 1274613429753140, guid: 8ed98682b80ff42ab98f07d7972ad00f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1986849846}
   m_SourcePrefab: {fileID: 100100000, guid: 8ed98682b80ff42ab98f07d7972ad00f, type: 3}
 --- !u!4 &1986849835 stripped
 Transform:
@@ -28905,6 +29043,44 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 6f47f88f02593430fb76e5ac71e29eb9, type: 3}
+--- !u!114 &1986849846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986849836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7115124231a024cb0800b16a5cac65cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyedUntilInPlace
+  interactable: {fileID: 0}
+--- !u!114 &1986849847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986849836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
+  showOnStart: 1
+  fadeTime: 0.35
+  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
+  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
+  spikeCount: 22
+  ringPadding: 1.2
+  strokeWidth: 0.035
+  minLength: 0.18
+  maxLength: 0.75
+  twitchInterval: {x: 0.08, y: 0.45}
+  snappiness: 18
+  boilPerSecond: 10
+  boilAmount: 0.025
 --- !u!1 &1988569315
 GameObject:
   m_ObjectHideFlags: 0
@@ -30192,6 +30368,8 @@ GameObject:
   - component: {fileID: 2096125244}
   - component: {fileID: 2096125245}
   - component: {fileID: 2096125246}
+  - component: {fileID: 2096125248}
+  - component: {fileID: 2096125247}
   m_Layer: 0
   m_Name: Mug
   m_TagString: Untagged
@@ -30620,6 +30798,44 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2096125247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096125235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7115124231a024cb0800b16a5cac65cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyedUntilInPlace
+  interactable: {fileID: 0}
+--- !u!114 &2096125248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096125235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
+  showOnStart: 1
+  fadeTime: 0.35
+  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
+  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
+  spikeCount: 22
+  ringPadding: 1.2
+  strokeWidth: 0.035
+  minLength: 0.18
+  maxLength: 0.75
+  twitchInterval: {x: 0.08, y: 0.45}
+  snappiness: 18
+  boilPerSecond: 10
+  boilAmount: 0.025
 --- !u!1 &2096860944
 GameObject:
   m_ObjectHideFlags: 0

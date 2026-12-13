@@ -104,6 +104,14 @@ public class JellyZone : MonoBehaviour
         FitZoneParticles();
     }
 
+    // Rigs can carry a switched-off move provider next to the one in use, so prefer the one that's running.
+    static ContinuousMoveProvider FindActiveMoveProvider()
+    {
+        foreach (var provider in FindObjectsByType<ContinuousMoveProvider>(FindObjectsSortMode.None))
+            if (provider.isActiveAndEnabled) return provider;
+        return null;
+    }
+
     // Makes the zone particles fill the box, however big it's made in the scene.
     void FitZoneParticles()
     {
@@ -137,7 +145,7 @@ public class JellyZone : MonoBehaviour
             if (data != null) data.renderPostProcessing = true;
         }
 
-        if (moveProvider == null) moveProvider = FindAnyObjectByType<ContinuousMoveProvider>();
+        if (moveProvider == null || !moveProvider.isActiveAndEnabled) moveProvider = FindActiveMoveProvider() ?? moveProvider;
         if (spikeVignetteMaterial != null) spikeVignette = SpikeVignette.For(head, spikeVignetteMaterial);
 
         if (headParticles != null)
