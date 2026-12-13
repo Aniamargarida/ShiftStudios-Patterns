@@ -21,9 +21,10 @@ public class SnapPuzzleManager : MonoBehaviour
     public UnityEvent onAllFilled;
 
     bool busy;
+    bool notebookStarted;   // the notebook glows once, after the first item is placed
 
     [Header("Progress")]
-    public int roundsForNotebook = 2;
+    public int roundsForNotebook = 2;   // not used anymore: the notebook starts glowing after the first item is placed
     public int roundsForMouse = 4;
     public int roundsForButton = 5;
     public int roundsToStay = 4;   // from this round on, items stay in place
@@ -33,6 +34,7 @@ public class SnapPuzzleManager : MonoBehaviour
     [SerializeField] GazeTrigger gazeTrigger;   // fades away after the final round
 
     [Header("Sound")]
+    [SerializeField] AudioSource placeSound;      // plays every time an item is placed
     [SerializeField] AudioSource[] trySounds;     // one per try: element 0 = 1st, element 1 = 2nd...
     [SerializeField] AudioSource completeSound;   // plays only on the final round
 
@@ -50,6 +52,15 @@ public class SnapPuzzleManager : MonoBehaviour
 
     void OnSlotChanged(UnityEngine.XR.Interaction.Toolkit.SelectEnterEventArgs _)
     {
+        if (placeSound != null) placeSound.Play();
+
+        // first time the player places an item: the notebook starts glowing
+        if (!notebookStarted)
+        {
+            notebookStarted = true;
+            if (notebookGlow != null) notebookGlow.StartGlow();
+        }
+
         if (busy) return;
         foreach (var s in slots)
             if (!s.IsFilled) return;
@@ -61,7 +72,12 @@ public class SnapPuzzleManager : MonoBehaviour
     {
         busy = true;
         RoundsCompleted++;
-        if (RoundsCompleted == roundsForNotebook && notebookGlow != null) notebookGlow.StartGlow();
+        if (RoundsCompleted >= roundsToStay)
+        {
+            // last try: the puzzle items stop glowing
+            var zone = FindFirstObjectByType<GazeUnlockZone>();
+            if (zone != null) zone.StopPuzzleGlows();
+        }
         if (RoundsCompleted == roundsForMouse && mouseGlow != null) mouseGlow.StartGlow();
         if (RoundsCompleted == roundsForButton && buttonGlow != null) buttonGlow.StartGlow();
         onAllFilled?.Invoke();
