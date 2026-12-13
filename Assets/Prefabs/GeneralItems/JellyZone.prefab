@@ -73,8 +73,11 @@ MonoBehaviour:
   speedMultiplier: 0.15
   fadeInTime: 1.2
   fadeOutTime: 0.8
+  spikeVignetteMaterial: {fileID: 2100000, guid: 67625f8a58cd74add8193c0af7d143a4, type: 2}
+  annoyanceBuildUpTime: 6
+  annoyanceDrainTime: 2
+  startingAnnoyance: 0.1
   jellyVolume: {fileID: 6409428706775937515}
-  vignetteIntensity: 0.45
   heartbeatStrength: 0.15
   heartbeatBpm: 72
   enableCameraPostProcessing: 1
