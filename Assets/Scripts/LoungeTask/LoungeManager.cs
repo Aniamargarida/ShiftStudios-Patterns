@@ -13,10 +13,14 @@ public class LoungeManager : MonoBehaviour
     [Header("Voices")]
     public AudioSource internalVoice;
     public AudioSource coworkerVoice;
-    public AudioClip coworkerDialogue;
-    public AudioClip monologue; //the one at scene start
+    public AudioClip coworkerInvite;
+    public AudioClip coworkerLine1;
+    public AudioClip playerReply;
+    public AudioClip coworkerLine2;
+    public AudioClip coworkerLine3;
     public AudioClip thoughtsBFork;
     public AudioClip thoughtsAFork;
+    public AudioClip coworkerBye;
     
     [Header("Chair/Seating")]
     public XRBaseInteractable chair;
@@ -27,14 +31,14 @@ public class LoungeManager : MonoBehaviour
     [Header("Fork")]
     public XRBaseInteractable fork;
     public GlowEffect forkGlow;
+    public float forkDelaySecs = 5f;
     
     [Header("Notebook")]
     public XRBaseInteractable notebook;
     public GlowEffect notebookGlow;
     public NotebookInteraction notebookUI;
     public GameObject notebookCanvas;
-    public InputActionReference confirmButton;
-
+    
     [Header("Jelly")]
     public Volume jelly;
     public float jellyRampSeconds = 6f;
@@ -43,18 +47,20 @@ public class LoungeManager : MonoBehaviour
     public float lowerAfterSeconds = 5f;
     [SerializeField, Range(0f, 1f)] private float loweredVolume = 0.25f; 
     public float lowerFadeSeconds = 2f;
+    
+    float coworkerNormalVolume;
 
     [SerializeField] private BreathingExercise breathing;
     IEnumerator Start()
     {
+        coworkerNormalVolume = coworkerVoice.volume;
         fork.enabled = false;
         notebook.enabled = false;
         jelly.weight = 0f;
-        confirmButton.action.Enable();
         SetBodyMovement(false);
         Debug.Log("Monologue Playing");
 
-        yield return Say(monologue); //starts dialogue
+        yield return Say(coworkerInvite); //starts dialogue
         Debug.Log("Monologue done. walk, chair");
 // after dialogue ends, unlock movement and trigger chair glow
         SetBodyMovement(true);
@@ -70,22 +76,26 @@ public class LoungeManager : MonoBehaviour
         
         yield return screenFader.FadeIn();
         Debug.Log("Fade done. Coworker dialogue start");
-        coworkerVoice.clip = coworkerDialogue;
-        coworkerVoice.Play();
+        yield return PlayClip(coworkerVoice, coworkerLine1);
+        yield return PlayClip(internalVoice, playerReply);
+
+        StartCoroutine(CoworkerLastLines());
         
         yield return new WaitForSeconds(lowerAfterSeconds);
         Debug.Log("Lowering coworker vol. Internal thoughts playing");
         StartCoroutine(Ramp(coworkerVoice.volume, loweredVolume, lowerFadeSeconds, v => coworkerVoice.volume = v));
+        internalVoice.clip = thoughtsBFork;
+        internalVoice.Play();
+        
        //after internal thoughts end
-       yield return Say(thoughtsBFork);
+       yield return new WaitForSeconds(forkDelaySecs);
         fork.enabled = true;
         forkGlow.StartGlow();
 
         yield return new WaitUntil(() => fork.isSelected);
         forkGlow.StopGlow();
-        StartCoroutine(Ramp(0f, 1f, jellyRampSeconds, v => jelly.weight = v));
+        yield return HoldFork(ForkThoughts());
         
-        yield return Say(thoughtsAFork);
         notebook.enabled = true;
         notebookGlow.StartGlow();
 
@@ -101,7 +111,47 @@ public class LoungeManager : MonoBehaviour
         breathing.Begin();
         Debug.Log("Breathing started");
 
+        coworkerVoice.volume = coworkerNormalVolume;
+        yield return PlayClip(coworkerVoice, coworkerBye);
+
+        SetBodyMovement(true);
+
     }
+
+    IEnumerator CoworkerLastLines()
+    {
+        yield return PlayClip(coworkerVoice, coworkerLine2);
+        yield return PlayClip(coworkerVoice, coworkerLine3);
+    }
+
+    IEnumerator ForkThoughts()
+    {
+        yield return new WaitUntil(() => !internalVoice.isPlaying);
+        StartCoroutine(Ramp(0f, 1f, jellyRampSeconds, v => jelly.weight = v));
+        yield return Say(thoughtsAFork);
+    }
+
+    IEnumerator HoldFork(IEnumerator duringThis)
+    {
+        var hand = fork.firstInteractorSelecting;
+        Transform attach = hand.GetAttachTransform(fork);
+        Transform oldParent = fork.transform.parent;
+        Rigidbody body = fork.GetComponent<Rigidbody>();
+        bool wasKinematic = body.isKinematic;
+        
+        fork.enabled = false;
+        body.isKinematic = true;
+        fork.transform.SetParent(attach, true);
+
+        yield return duringThis;
+        
+        fork.transform.SetParent(oldParent, true);
+        body.isKinematic = wasKinematic;
+        fork.enabled = true;
+        yield return null;
+        fork.interactionManager.SelectEnter(hand, fork);
+    }
+    
 
     void SetBodyMovement(bool on)
     {
@@ -113,8 +163,13 @@ public class LoungeManager : MonoBehaviour
 
     IEnumerator Say(AudioClip clip)
     {
-        internalVoice.clip = clip;
-        internalVoice.Play();
+        return PlayClip(internalVoice, clip);
+    }
+
+    IEnumerator PlayClip(AudioSource source, AudioClip clip)
+    {
+        source.clip = clip;
+        source.Play();
         yield return new WaitForSeconds(clip.length);
     }
 
@@ -128,12 +183,7 @@ public class LoungeManager : MonoBehaviour
 
         apply(to);
     }
-
-    void OnDestroy()
-    {
-        confirmButton.action.Disable();
-    }
-
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     
@@ -149,9 +199,5 @@ public class LoungeManager : MonoBehaviour
     //after thoughts stop --> notebook glow; jelly is still in effect
     //pick up notebook --> read clue (wait for button confirmation that player is done) --> breathing game instructions
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+  
 }

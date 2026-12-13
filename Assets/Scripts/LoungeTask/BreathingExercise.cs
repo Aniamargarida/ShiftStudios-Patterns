@@ -18,6 +18,12 @@ public class BreathingExercise : MonoBehaviour
     public float holdSeconds = 5f;
     public float startScale = 1f;
     public float endScale = 2f;
+    public float exhaleSeconds = 4f;
+    
+    [Header("Breathing Audio")]
+    public AudioSource breathAudio;
+    public AudioClip breatheIn;
+    public AudioClip breatheOut;
 
     [Header("Overwhelm")] 
     public Volume jelly;
@@ -26,8 +32,7 @@ public class BreathingExercise : MonoBehaviour
     [Header("Ending")]
     public AudioSource voice;
     public AudioClip closingDialogue;
-    public Behaviour[] bodyMovement;
-    public UnityEvent onFinished; //hook the door/end of lvl here
+   
 
     public void Begin()
     {
@@ -52,13 +57,7 @@ public class BreathingExercise : MonoBehaviour
         voice.clip = closingDialogue;
         voice.Play();
         yield return new WaitForSeconds(closingDialogue.length);
-
-        foreach (Behaviour b in bodyMovement)
-        {
-            b.enabled = true;
-        }
         
-        onFinished?.Invoke();
     }
 
     IEnumerator Breathe()
@@ -69,6 +68,7 @@ public class BreathingExercise : MonoBehaviour
         circle.gameObject.SetActive(true);
 
         yield return new WaitUntil(() => breatheButton.action.IsPressed());
+        PlaySound(breatheIn);
 
         float held = 0f;
         while (held < holdSeconds)
@@ -84,7 +84,18 @@ public class BreathingExercise : MonoBehaviour
         }
 
         yield return new WaitUntil(() => !breatheButton.action.IsPressed());
+        PlaySound(breatheOut);
+
+        yield return Ramp(circle.localScale.x, startScale, exhaleSeconds, s => circle.localScale = Vector3.one * s);
         circle.gameObject.SetActive(false);
+    }
+
+    void PlaySound(AudioClip clip)
+    {
+        if (breathAudio != null && clip != null)
+        {
+            breathAudio.PlayOneShot(clip);
+        }
     }
 
     IEnumerator Ramp(float from, float to, float seconds, Action<float> apply)
