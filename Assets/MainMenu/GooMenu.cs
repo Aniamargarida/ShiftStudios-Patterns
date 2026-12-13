@@ -138,7 +138,7 @@ public class GooMenu : MonoBehaviour
     [SerializeField] float creditsWait = 1.5f;
 
     [Header("Volume sliders (local units)")]
-    [SerializeField] float sliderHeight = 0.44f;
+    [SerializeField] float sliderHeight = 0.4f;
     [SerializeField] float trackRadius = 0.022f;
     [SerializeField] float knobRadius = 0.055f;
     [SerializeField] float sliderFontSize = 96f;
@@ -177,7 +177,8 @@ public class GooMenu : MonoBehaviour
     [SerializeField] float selectDelay = 0.5f;
 
     const int MaxBoxes = 10, MaxBalls = 4, MaxBridges = 16, MaxInks = 16;
-    static readonly string[] SliderNames = { "Master volume", "Music", "Voice lines", "Ambient sounds" };
+    // Master, then one per AudioChannel in its order.
+    static readonly string[] SliderNames = { "Master volume", "Music", "Voice lines", "Ambient sounds", "Sound effects" };
 
     readonly Vector4[] boxes = new Vector4[MaxBoxes];
     readonly Vector4[] boxInfo = new Vector4[MaxBoxes];
@@ -210,6 +211,7 @@ public class GooMenu : MonoBehaviour
     float ballAppear, ballVelocity;
     bool hiding;
     float fade = 1f;
+    float fireAt = -1f;    // when the selected option does its thing (real time; -1 = nothing pending)
 
     /// <summary>True once the menu has finished hiding.</summary>
     public bool IsHidden => hiding && fade <= 0f;
@@ -264,7 +266,7 @@ public class GooMenu : MonoBehaviour
         if (hitAreaTemplate != null) hitAreaTemplate.gameObject.SetActive(false);
         ShowPage(0);
 
-        startedAt = Time.time;
+        startedAt = Time.unscaledTime;
         if (logoVideo != null)
         {
             logoVideo.isLooping = false;
@@ -274,6 +276,20 @@ public class GooMenu : MonoBehaviour
     }
 
     void OnDisable() => PatternsAudio.Save();
+
+    // Shown again (the pause menu): start over on the first page, growing in.
+    void OnEnable()
+    {
+        if (pageRows == null) return;   // not built yet (Start does that)
+        hiding = false;
+        fade = 1f;
+        flyIn = false;
+        menuTime = 0f;
+        fireAt = -1f;
+        ballAppear = ballVelocity = 0f;
+        history.Clear();
+        ShowPage(0);
+    }
 
     // ---------- Making the parts ----------
 
@@ -448,6 +464,7 @@ public class GooMenu : MonoBehaviour
             hand.transform.localRotation = Quaternion.Euler(i == 0 ? leftHandRotation : rightHandRotation);
             hands[i] = hand.transform;
             handAnimators[i] = hand.GetComponentInChildren<Animator>();
+            if (handAnimators[i] != null) handAnimators[i].updateMode = AnimatorUpdateMode.UnscaledTime;
             hand.SetActive(false);
         }
         caption = MakeText("Controls Caption", TextParent);
@@ -583,8 +600,7 @@ public class GooMenu : MonoBehaviour
         if (row == null || row.option == null || menuTime < 0f || hiding || state != State.In) return;
         selected = index;
         ApplyTexts();
-        CancelInvoke(nameof(FireSelected));
-        Invoke(nameof(FireSelected), selectDelay);
+        fireAt = Time.unscaledTime + selectDelay;
     }
 
     void FireSelected()
@@ -655,13 +671,13 @@ public class GooMenu : MonoBehaviour
     void Update()
     {
         if (pageRows == null) return;
-        float dt = Time.deltaTime;
+        float dt = Time.unscaledDeltaTime;   // real time, so it also works in the pause menu
 
         // Wait for the logo's letters to come together, then grow the menu in.
         if (menuTime < 0f)
         {
             bool videoThere = logoVideo != null && logoVideo.isPlaying && logoVideo.time >= menuAppearsAt;
-            bool videoMissing = logoVideo == null || (!logoVideo.isPlaying && Time.time - startedAt > menuAppearsAt + 2f);
+            bool videoMissing = logoVideo == null || (!logoVideo.isPlaying && Time.unscaledTime - startedAt > menuAppearsAt + 2f);
             if (videoThere || videoMissing) { menuTime = 0f; clock = 0f; }
         }
         else
@@ -670,6 +686,11 @@ public class GooMenu : MonoBehaviour
             clock += dt;
         }
         if (hiding) fade = Mathf.MoveTowards(fade, 0f, dt * 2.5f);
+        if (fireAt >= 0f && Time.unscaledTime >= fireAt)
+        {
+            fireAt = -1f;
+            FireSelected();
+        }
 
         // The page has flown away: the next one comes in.
         if (state == State.Out && clock > (pageRows[page].Count - 1) * flyStagger + flyTime)

@@ -1,5 +1,34 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9143393453073480069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a1f07dc5afe854f9f12a4194aca3fb, type: 3}
+  m_Name: WebGL
+  m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
+  features:
+  - {fileID: -7465982336940779292}
+  customLoaderName: 
+  m_renderMode: 1
+  m_latencyOptimization: 0
+  m_autoColorSubmissionMode: 1
+  m_colorSubmissionModes:
+    m_List: 00000000
+  m_depthSubmissionMode: 0
+  m_spacewarpMotionVectorTextureFormat: 0
+  m_optimizeBufferDiscards: 0
+  m_symmetricProjection: 0
+  m_optimizeMultiviewRenderRegions: 0
+  m_multiviewRenderRegionsOptimizationMode: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
+  m_foveatedRenderingApi: 1
+  m_useOpenXRPredictedTime: 1
 --- !u!114 &-9118191335405904640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,8 +211,8 @@ MonoBehaviour:
   - {fileID: -4082817953674873704}
   - {fileID: 3886559063000875145}
   - {fileID: -5570621727585115233}
-  - {fileID: 7438356664568295702}
-  - {fileID: 7413345320381354210}
+  - {fileID: 7967739012121598922}
+  - {fileID: 4131974590290851097}
   - {fileID: 4667771240780351479}
   - {fileID: 5326396417576077670}
   - {fileID: -2306314968167780623}
@@ -194,7 +223,7 @@ MonoBehaviour:
   - {fileID: 2365172876440039398}
   - {fileID: 5740942959152301173}
   - {fileID: -8426871708606478220}
-  - {fileID: 4722782798982178178}
+  - {fileID: 7163400705368931582}
   - {fileID: 6611324622071627012}
   - {fileID: -7486630832322176884}
   - {fileID: 3037298907875745303}
@@ -223,7 +252,7 @@ MonoBehaviour:
   - {fileID: 3555343613411181522}
   - {fileID: 6754082526918798564}
   - {fileID: -1479924809299009988}
-  - {fileID: -2075925882865581108}
+  - {fileID: 7281164820953369322}
   - {fileID: -498690952481375753}
   - {fileID: 717045047815285291}
   - {fileID: 8804438800241345440}
@@ -404,6 +433,28 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   m_UseRightHandedNDC: 0
+--- !u!114 &-7465982336940779292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b213d3e3c7f3109449eb46a4c8ee42f0, type: 3}
+  m_Name: XrPerformanceSettingsFeature WebGL
+  m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Extensions.PerformanceSettings.XrPerformanceSettingsFeature
+  m_enabled: 0
+  nameUi: XR Performance Settings
+  version: 1.0.0
+  featureIdInternal: com.unity.openxr.feature.extension.performance_settings
+  openxrExtensionStrings: XR_EXT_performance_settings
+  company: Unity
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-7223504077352843778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -736,7 +787,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables
+  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -1447,10 +1498,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f0ebc320a151d3408ea1e9fce54d40e, type: 3}
   m_Name: OpenXR Package Settings
   m_EditorClassIdentifier: Unity.XR.OpenXR.Editor::UnityEditor.XR.OpenXR.OpenXRPackageSettings
-  Keys: 0100000007000000
+  Keys: 01000000070000000d000000
   Values:
   - {fileID: 7398834294518612507}
   - {fileID: -8533770740534592106}
+  - {fileID: -9143393453073480069}
 --- !u!114 &4867453853389005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2219,7 +2271,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables
+  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -2814,18 +2866,8 @@ MonoBehaviour:
   features:
   - {fileID: 8690041989637404104}
   - {fileID: 1026364050307871710}
-  - {fileID: 6540538421839606333}
-  - {fileID: -8588432966332725665}
   - {fileID: -4699593127470380049}
-  - {fileID: -1734359686637032990}
-  - {fileID: -3427433175849605622}
-  - {fileID: -4707864234760236627}
   - {fileID: -2052711335491431797}
-  - {fileID: -2208025739990877164}
-  - {fileID: -8301225556341397981}
-  - {fileID: -2377113002138460160}
-  - {fileID: -6792940800319007326}
-  - {fileID: 4874931740213427649}
   - {fileID: 3260241706034415307}
   - {fileID: -2848115585422639888}
   - {fileID: 1804574795092242640}

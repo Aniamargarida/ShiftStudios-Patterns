@@ -21,6 +21,13 @@ public class MainMenuFlow : MonoBehaviour
 
     bool started;
 
+    /// <summary>True while the main menu is up (from scene start until the player is in the room).
+    /// The pause menu can't be opened then.</summary>
+    public static bool IsShowingMenu { get; private set; }
+
+    void Awake() => IsShowingMenu = true;
+    void OnDestroy() => IsShowingMenu = false;
+
     void Start()
     {
         if (lockedWhileMenu == null || lockedWhileMenu.Length == 0)
@@ -46,6 +53,7 @@ public class MainMenuFlow : MonoBehaviour
         yield return new WaitForSeconds(tunnelDelay);
         if (window != null) yield return window.EnterRoom();
         SetLocked(false);
+        IsShowingMenu = false;
         onExperienceStarted.Invoke();
         // The menu's parts aren't needed any more.
         foreach (Transform child in transform) child.gameObject.SetActive(false);
