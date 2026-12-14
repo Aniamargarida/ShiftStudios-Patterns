@@ -311,6 +311,83 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1001 &125845940
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.14
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3.14
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.14
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.85347
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.550001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 15.679234
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6127217
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7902988
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -104.427
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_Name
+      value: Therapist
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 406f306a0af2158499b16ec0917298a0, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
 --- !u!1 &257596286
 GameObject:
   m_ObjectHideFlags: 0
@@ -4018,8 +4095,8 @@ MonoBehaviour:
   material: {fileID: 2100000, guid: 58d010dd9700845b29cfe6911e1eae22, type: 2}
   openingCentre: {x: 1.25, y: -0.3}
   openingHalfSize: {x: 3.2, y: 2}
-  cornerRadius: 0.2
   border: 0.2
+  cornerRadius: 0.2
   cornerBlob: 0.13
   gooeyness: 0.1
   frameColor: {r: 0.075, g: 0.19, b: 0.22, a: 1}
@@ -5401,3 +5478,4 @@ SceneRoots:
   - {fileID: 1354142904}
   - {fileID: 1128738696}
   - {fileID: 1092589594}
+  - {fileID: 125845940}
