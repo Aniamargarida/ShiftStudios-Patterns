@@ -117,7 +117,7 @@ PrefabInstance:
       addedObject: {fileID: 8452945339784087106}
     - targetCorrespondingSourceObject: {fileID: 5589149117041159037, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5531543836151852173}
+      addedObject: {fileID: 8643396155413583494}
     - targetCorrespondingSourceObject: {fileID: -7702594765686259406, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3962027091735808477}
@@ -129,7 +129,7 @@ PrefabInstance:
       addedObject: {fileID: 1811624070704329062}
     - targetCorrespondingSourceObject: {fileID: -7702594765686259406, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7445874994535083032}
+      addedObject: {fileID: 1281016907150738326}
     - targetCorrespondingSourceObject: {fileID: -3222332256093040725, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5791542481514441356}
@@ -141,7 +141,7 @@ PrefabInstance:
       addedObject: {fileID: 6515235233212864231}
     - targetCorrespondingSourceObject: {fileID: -3222332256093040725, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 34224053875512577}
+      addedObject: {fileID: 7961585379544171415}
     - targetCorrespondingSourceObject: {fileID: 456213094509234037, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8250807247741086371}
@@ -153,7 +153,7 @@ PrefabInstance:
       addedObject: {fileID: 1794768038630964169}
     - targetCorrespondingSourceObject: {fileID: 456213094509234037, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7139062140216370180}
+      addedObject: {fileID: 5040187396520168800}
     - targetCorrespondingSourceObject: {fileID: -2804996873347250947, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6806323959748783951}
@@ -165,7 +165,7 @@ PrefabInstance:
       addedObject: {fileID: 6407281337414927400}
     - targetCorrespondingSourceObject: {fileID: -2804996873347250947, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5030392571329414843}
+      addedObject: {fileID: 3304238583344500075}
     - targetCorrespondingSourceObject: {fileID: 6179359910066733109, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1497946885363478718}
@@ -180,7 +180,7 @@ PrefabInstance:
       addedObject: {fileID: 7741378396501696178}
     - targetCorrespondingSourceObject: {fileID: -4476640211915247436, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4465112690451743016}
+      addedObject: {fileID: 8285297250626997633}
   m_SourcePrefab: {fileID: 100100000, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
 --- !u!4 &841476471978347613 stripped
 Transform:
@@ -314,7 +314,7 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
---- !u!114 &7445874994535083032
+--- !u!114 &1281016907150738326
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -323,11 +323,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2762382108832936672}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 867961440f3744268897fc21f241ddf8, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b97e1c818574452a8e7605f0297fea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDPlayerButton
+  m_EditorClassIdentifier: Assembly-CSharp::PokeButton
+  cap: {fileID: 0}
   pressDepth: 0.0025
-  pressSpeed: 30
+  hapticAmplitude: 0.4
+  localPressDirection: {x: -0.00000005960465, y: -1.0658143e-14, z: -1}
   pressed:
     m_PersistentCalls:
       m_Calls:
@@ -343,11 +345,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!4 &3448046802874953678 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -7163259469829956580, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
-  m_PrefabInstance: {fileID: 3697192762259370962}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3826892409879901351 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 456213094509234037, guid: dce06571ba4f44dc387b64e968dc90e1, type: 3}
@@ -470,7 +467,7 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
---- !u!114 &7139062140216370180
+--- !u!114 &5040187396520168800
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -479,11 +476,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 3826892409879901351}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 867961440f3744268897fc21f241ddf8, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b97e1c818574452a8e7605f0297fea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDPlayerButton
+  m_EditorClassIdentifier: Assembly-CSharp::PokeButton
+  cap: {fileID: 0}
   pressDepth: 0.0025
-  pressSpeed: 30
+  hapticAmplitude: 0.4
+  localPressDirection: {x: 0, y: -0.00000005960465, z: -1}
   pressed:
     m_PersistentCalls:
       m_Calls:
@@ -518,56 +517,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CDPlayer
   lid: {fileID: 5237221923218171885}
   discSlot: {fileID: 2332017535083682755}
-  lidClosedRotation: {x: 0, y: 0, z: 0, w: 1}
-  lidOpenRotation: {x: -8.6594944e-17, y: 0.70986503, z: 8.6594944e-17, w: 0.7043377}
-  lidDuration: 0.7
   powerLight: {fileID: 1150219246310035933}
+  headphones: {fileID: 0}
+  music: {fileID: 0}
+  lidSound: {fileID: 7871398076433861759}
+  lidOpenSound: {fileID: 8300000, guid: b55b0dba6dcec4f74a366151766cb8db, type: 3}
+  lidCloseSound: {fileID: 8300000, guid: 632b92703bec84081868b91118abff08, type: 3}
+  lidOpenAngle: 90
+  lidDuration: 0.7
   powerOnColor: {r: 0.25, g: 1, b: 0.4, a: 1}
   spinSpeed: 540
   spinAcceleration: 900
-  audioSource: {fileID: 7871398076433861759}
-  headphones: {fileID: 0}
-  headphoneJack: {fileID: 3448046802874953678}
   volume: 0.5
-  onVolumeChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  onTrackChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  onPowerOn:
-    m_PersistentCalls:
-      m_Calls: []
-  onPowerOff:
-    m_PersistentCalls:
-      m_Calls: []
-  onPlay:
-    m_PersistentCalls:
-      m_Calls: []
-  onPause:
-    m_PersistentCalls:
-      m_Calls: []
-  onStop:
-    m_PersistentCalls:
-      m_Calls: []
-  onFastForward:
-    m_PersistentCalls:
-      m_Calls: []
-  onRewind:
-    m_PersistentCalls:
-      m_Calls: []
-  onDiscInserted:
-    m_PersistentCalls:
-      m_Calls: []
-  onDiscRemoved:
-    m_PersistentCalls:
-      m_Calls: []
-  onLidOpened:
-    m_PersistentCalls:
-      m_Calls: []
-  onLidClosed:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!82 &7871398076433861759
 AudioSource:
   m_ObjectHideFlags: 0
@@ -792,7 +753,7 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
---- !u!114 &34224053875512577
+--- !u!114 &7961585379544171415
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -801,11 +762,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 6920036842735139961}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 867961440f3744268897fc21f241ddf8, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b97e1c818574452a8e7605f0297fea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDPlayerButton
+  m_EditorClassIdentifier: Assembly-CSharp::PokeButton
+  cap: {fileID: 0}
   pressDepth: 0.0025
-  pressSpeed: 30
+  hapticAmplitude: 0.4
+  localPressDirection: {x: -0.00000005960465, y: -1.0658143e-14, z: -1}
   pressed:
     m_PersistentCalls:
       m_Calls:
@@ -871,7 +834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 4294967295
+    m_Bits: 2
   m_Handedness: 0
   m_AttachTransform: {fileID: 0}
   m_KeepSelectedTargetValid: 1
@@ -1027,7 +990,7 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
---- !u!114 &5030392571329414843
+--- !u!114 &3304238583344500075
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1036,11 +999,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 7664483411688634159}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 867961440f3744268897fc21f241ddf8, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b97e1c818574452a8e7605f0297fea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDPlayerButton
+  m_EditorClassIdentifier: Assembly-CSharp::PokeButton
+  cap: {fileID: 0}
   pressDepth: 0.0025
-  pressSpeed: 30
+  hapticAmplitude: 0.4
+  localPressDirection: {x: -0.00000005960465, y: -1.0658143e-14, z: -1}
   pressed:
     m_PersistentCalls:
       m_Calls:
@@ -1082,7 +1047,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.019999998, y: 0.01052132, z: 0.026690686}
   m_Center: {x: -4.6566126e-10, y: -0.000016395232, z: 0.0010135018}
---- !u!114 &4465112690451743016
+--- !u!114 &8285297250626997633
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1091,9 +1056,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8255333723861582694}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92d2f7c744b984fefa0bd59ab22a4c95, type: 3}
+  m_Script: {fileID: 11500000, guid: cb6495b8f2c85461d8f5d2aa4456c6cc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDVolumeSlider
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeSlider
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
@@ -1159,7 +1124,6 @@ MonoBehaviour:
   knob: {fileID: 7306945966667684146}
   low: {fileID: 6966242569517755835}
   high: {fileID: 841476471978347613}
-  knobOffset: {x: -0.000007913681, y: 0.00002385769, z: 0.0003228325}
   value: 0.5
   valueChanged:
     m_PersistentCalls:
@@ -1324,7 +1288,7 @@ MonoBehaviour:
       m_EnablePokeAngleThreshold: 1
       m_PokeAngleThreshold: 60
     m_Variable: {fileID: 0}
---- !u!114 &5531543836151852173
+--- !u!114 &8643396155413583494
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1333,11 +1297,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 9142224474868832431}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 867961440f3744268897fc21f241ddf8, type: 3}
+  m_Script: {fileID: 11500000, guid: f3b97e1c818574452a8e7605f0297fea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDPlayerButton
+  m_EditorClassIdentifier: Assembly-CSharp::PokeButton
+  cap: {fileID: 0}
   pressDepth: 0.0025
-  pressSpeed: 30
+  hapticAmplitude: 0.4
+  localPressDirection: {x: -0.00000005960465, y: -1.0658143e-14, z: -1}
   pressed:
     m_PersistentCalls:
       m_Calls:

@@ -40,9 +40,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 302284973632964280}
-  - component: {fileID: 1690277007986940501}
-  - component: {fileID: 3628853112596412248}
-  - component: {fileID: 5882855218207469877}
+  - component: {fileID: 6602510875099935065}
+  - component: {fileID: 7387575959548264461}
   m_Layer: 0
   m_Name: Cable
   m_TagString: Untagged
@@ -65,16 +64,9 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3313752683474008053}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1690277007986940501
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3037938040921886800}
-  m_Mesh: {fileID: 0}
---- !u!23 &3628853112596412248
-MeshRenderer:
+--- !u!120 &6602510875099935065
+LineRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -85,10 +77,10 @@ MeshRenderer:
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
@@ -121,8 +113,68 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5882855218207469877
+  m_Positions:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 1
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 2
+    numCapVertices: 2
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 1
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
+--- !u!114 &7387575959548264461
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -131,13 +183,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3037938040921886800}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abd7d1a5039874c8f8253241bae35015, type: 3}
+  m_Script: {fileID: 11500000, guid: a408838daca7f431ebef9779bd6eb61b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeadphoneCable
-  leftEar: {fileID: 3628738769849285321}
-  rightEar: {fileID: 6367235670704518600}
-  jack: {fileID: 0}
-  headphonesFrame: {fileID: 3290852463603051401}
+  m_EditorClassIdentifier: Assembly-CSharp::Rope
+  start: {fileID: 0}
+  end: {fileID: 3628738769849285321}
   ignoreColliders:
   - {fileID: 7251295947937429327}
   - {fileID: 4445160874389760223}
@@ -146,26 +196,10 @@ MonoBehaviour:
   - {fileID: 20879134253162157}
   - {fileID: 6876174143850808791}
   - {fileID: 4512734256102020819}
-  earWireLength: 0.4
-  minCableLength: 0.5
   slack: 1.2
-  segmentLength: 0.035
-  maxCablePoints: 240
-  cableRadius: 0.0018
-  earWireRadius: 0.0013
-  plugLength: 0.035
-  plugRadius: 0.0035
-  splitterLength: 0.025
-  splitterRadius: 0.0045
-  strainReliefLength: 0.015
-  sides: 6
-  iterations: 16
-  damping: 0.985
-  friction: 0.6
-  stiffness: 0.5
-  collisionLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+  points: 28
+  radius: 0.002
+  stiffness: 0.35
 --- !u!1001 &3059749542079123486
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -279,7 +313,10 @@ PrefabInstance:
       addedObject: {fileID: 2184681757868105813}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7998642173393789770}
+      addedObject: {fileID: 1642084777122162235}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4908000654819734865}
     - targetCorrespondingSourceObject: {fileID: -4841695797154171690, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7251295947937429327}
@@ -356,11 +393,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1568016432510859342, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
---- !u!23 &2759472566912913243 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 882129737928793925, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2789698694587837775 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
@@ -408,7 +440,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 5
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -580,7 +612,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -620,7 +652,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &7998642173393789770
+--- !u!114 &1642084777122162235
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -629,34 +661,38 @@ MonoBehaviour:
   m_GameObject: {fileID: 2789698694587837775}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9eaa5595f93504caa83ede9cfed26c17, type: 3}
+  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDHeadphones
-  audioSource: {fileID: 2184681757868105813}
-  headAttach: {fileID: 3290852463603051401}
-  headOffset: {x: 0, y: -0.04, z: -0.015}
-  snapRadius: 0.2
-  hideWhenWorn: 0
-  modelRenderers:
-  - {fileID: 4186270666936431169}
-  - {fileID: 4065067918048342724}
-  - {fileID: 2759472566912913243}
-  - {fileID: 5741187755199503674}
-  - {fileID: 2989172664888755143}
-  - {fileID: 5400833659056384339}
-  - {fileID: 6870366025543395986}
-  leakVolume: 0
-  onPutOn:
-    m_PersistentCalls:
-      m_Calls: []
-  onTakenOff:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!23 &2989172664888755143 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -9003323146575883303, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
+  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
+  showOnStart: 1
+  fadeTime: 0.35
+  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
+  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
+  spikeCount: 22
+  ringPadding: 1.2
+  strokeWidth: 0.035
+  minLength: 0.18
+  maxLength: 0.75
+  twitchInterval: {x: 0.08, y: 0.45}
+  snappiness: 18
+  boilPerSecond: 10
+  boilAmount: 0.025
+--- !u!114 &4908000654819734865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2789698694587837775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b68076742e75475c8be129cc3ddf34b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Headphones
+  spikes: {fileID: 1642084777122162235}
+  onHead: {x: 0, y: -0.04, z: -0.015}
+  snapDistance: 0.2
+  worn: 0
 --- !u!1 &3081087371580797744 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 50754954277266222, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
@@ -721,21 +757,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -462981019419857548, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
---- !u!23 &4065067918048342724 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7918335002988649766, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4186270666936431169 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -8039216694009765281, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5400833659056384339 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -2268138116939433651, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5498872569016041194 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1857309847194865932, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
@@ -763,21 +784,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6349497404779363362, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
---- !u!23 &5741187755199503674 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7339356831882890532, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &6367235670704518600 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8226562374870738390, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &6870366025543395986 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8443713291819645580, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}
-  m_PrefabInstance: {fileID: 3059749542079123486}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7854889080655278857 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5148817236446094103, guid: 9b6c68ad478bf40e5a85ef5157f5317a, type: 3}

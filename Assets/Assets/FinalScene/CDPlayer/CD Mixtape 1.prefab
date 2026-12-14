@@ -12,6 +12,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: CD Mixtape 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5123209695615849730, guid: 38896fd316e5e4ad5998ef2aa404ec79, type: 3}
+      propertyPath: title
+      value: Mixtape 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5123209695615849730, guid: 38896fd316e5e4ad5998ef2aa404ec79, type: 3}
+      propertyPath: songs.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5123209695615849730, guid: 38896fd316e5e4ad5998ef2aa404ec79, type: 3}
+      propertyPath: 'songs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: de4127eb1cd664cbbac4e2d21eaee57a, type: 3}
+    - target: {fileID: 5123209695615849730, guid: 38896fd316e5e4ad5998ef2aa404ec79, type: 3}
+      propertyPath: 'songs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 160a0d6fc8cea4e2eb8ce1d337daba1b, type: 3}
     - target: {fileID: 7155430394774482512, guid: 38896fd316e5e4ad5998ef2aa404ec79, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

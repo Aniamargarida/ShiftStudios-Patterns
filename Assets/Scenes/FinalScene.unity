@@ -802,6 +802,10 @@ PrefabInstance:
       propertyPath: jack
       value: 
       objectReference: {fileID: 2043025733}
+    - target: {fileID: 7387575959548264461, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
+      propertyPath: start
+      value: 
+      objectReference: {fileID: 2043025733}
     - target: {fileID: 7998642173393789770, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
       propertyPath: leakVolume
       value: 0.171
@@ -809,68 +813,24 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2789698694587837775, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1305381054}
-    - targetCorrespondingSourceObject: {fileID: 2789698694587837775, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1305381053}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
 --- !u!114 &1305381051 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7998642173393789770, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4908000654819734865, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
   m_PrefabInstance: {fileID: 1305381050}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1305381052}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9eaa5595f93504caa83ede9cfed26c17, type: 3}
+  m_Script: {fileID: 11500000, guid: 8b68076742e75475c8be129cc3ddf34b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDHeadphones
---- !u!1 &1305381052 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2789698694587837775, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::Headphones
+--- !u!82 &1305381056 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2184681757868105813, guid: e14facdd40ac342589fa1b9b070de0a3, type: 3}
   m_PrefabInstance: {fileID: 1305381050}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1305381053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1305381052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbee0b19543094babbf23a9e8616ac07, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnnoyedUntilWorn
-  headphones: {fileID: 0}
---- !u!114 &1305381054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1305381052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2be6fd47e5d44558a12a9e3edeb1da7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnnoyanceSpikes
-  showOnStart: 1
-  fadeTime: 0.35
-  material: {fileID: 2100000, guid: 2f6b67dcc8093415ab8b2fce2350a793, type: 2}
-  color: {r: 0.9, g: 0.05, b: 0.08, a: 1}
-  spikeCount: 22
-  ringPadding: 1.2
-  strokeWidth: 0.035
-  minLength: 0.18
-  maxLength: 0.75
-  twitchInterval: {x: 0.08, y: 0.45}
-  snappiness: 18
-  boilPerSecond: 10
-  boilAmount: 0.025
 --- !u!1 &1451160496
 GameObject:
   m_ObjectHideFlags: 0
@@ -1868,6 +1828,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2103303597517860480, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 1305381056}
     - target: {fileID: 2103303597517860480, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
       propertyPath: headphones
       value: 

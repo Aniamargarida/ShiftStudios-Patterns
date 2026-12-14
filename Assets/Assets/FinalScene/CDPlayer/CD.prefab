@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5727925098955519890}
   - component: {fileID: 8698948993071903524}
   - component: {fileID: 682702574416470469}
-  - component: {fileID: 7805243251262146079}
+  - component: {fileID: 5123209695615849730}
   m_Layer: 0
   m_Name: CD
   m_TagString: Untagged
@@ -158,7 +158,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 3
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -273,7 +273,7 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
---- !u!114 &7805243251262146079
+--- !u!114 &5123209695615849730
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -282,13 +282,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2289438652536856206}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c8673cf58661496cabb33d57f6ce5ad, type: 3}
+  m_Script: {fileID: 11500000, guid: ab55650efa2394080b7b361bd74bd84d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CDDisc
+  m_EditorClassIdentifier: Assembly-CSharp::CD
   title: Mixtape
-  tracks:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  songs: []
+  song: 0
+  time: 0

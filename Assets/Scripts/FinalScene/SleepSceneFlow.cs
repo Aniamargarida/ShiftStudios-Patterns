@@ -39,7 +39,7 @@ public class SleepSceneFlow : MonoBehaviour
     public UnityEvent onNotebookRead = new UnityEvent();
 
     [Header("3. Headphones")]
-    [SerializeField] CDHeadphones headphones;
+    [SerializeField] Headphones headphones;
     [Tooltip("Optional. When set (and Require Music Playing is on), falling asleep only moves on while this is playing.")]
     [SerializeField] CDPlayer cdPlayer;
     [SerializeField] bool requireMusicPlaying = true;
@@ -61,8 +61,8 @@ public class SleepSceneFlow : MonoBehaviour
     XRGrabInteractable headphonesGrab;
 
     bool MusicIsOn =>
-        headphones != null && headphones.IsWorn &&
-        (!requireMusicPlaying || cdPlayer == null || cdPlayer.IsPlaying);
+        headphones != null && headphones.worn &&
+        (!requireMusicPlaying || cdPlayer == null || cdPlayer.IsPlaying());
 
     void Awake()
     {
