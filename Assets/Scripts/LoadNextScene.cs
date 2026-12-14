@@ -1,6 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Put on a trigger (a door): when the player walks in, the game goes through the loading screen to
+/// <see cref="sceneName"/> (see <see cref="LoadScreen"/>). Empty = the next scene in the Build Profiles list,
+/// skipping the loading screen itself.
+/// </summary>
 public class LoadNextScene : MonoBehaviour
 {
     public string sceneName;
@@ -17,16 +22,17 @@ public class LoadNextScene : MonoBehaviour
         if (loading) return;
         loading = true;
 
-        if (string.IsNullOrEmpty(sceneName))
+        LoadScreen.Load(string.IsNullOrEmpty(sceneName) ? NextInBuild() : sceneName);
+    }
+
+    // The scene after this one in the build list, skipping the loading screen.
+    static string NextInBuild()
+    {
+        for (int i = SceneManager.GetActiveScene().buildIndex + 1; i < SceneManager.sceneCountInBuildSettings; i++)
         {
-            //load the next scene in the Build Settings list
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            string name = System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
+            if (name != LoadScreen.LoadingSceneName) return name;
         }
-        else
-        {
-            SceneManager.LoadScene(sceneName);
-        }
+        return SceneManager.GetActiveScene().name;
     }
 }
-
-    

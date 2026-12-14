@@ -648,7 +648,8 @@ public class GooMenu : MonoBehaviour
     public void Hide()
     {
         hiding = true;
-        foreach (var list in pageRows) DisableInput(list);
+        if (pageRows != null)   // not built yet when hidden in the same frame it was shown
+            foreach (var list in pageRows) DisableInput(list);
         PatternsAudio.Save();
     }
 

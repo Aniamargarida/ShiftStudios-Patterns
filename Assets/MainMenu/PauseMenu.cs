@@ -87,7 +87,7 @@ public class PauseMenu : MonoBehaviour
     /// <summary>Stops the game and shows the menu in front of the player.</summary>
     public void Pause()
     {
-        if (IsPaused || MainMenuFlow.IsShowingMenu || menu == null) return;
+        if (IsPaused || MainMenuFlow.IsShowingMenu || LoadScreen.IsLoading || menu == null) return;
         var cam = Camera.main;
         if (cam == null) return;
         IsPaused = true;
@@ -127,7 +127,7 @@ public class PauseMenu : MonoBehaviour
         if (IsPaused) { IsPaused = false; Unfreeze(); }
         closing = false;
         menu.gameObject.SetActive(false);
-        SceneManager.LoadScene(mainMenuScene);
+        LoadScreen.Load(mainMenuScene);
     }
 
     void Update()

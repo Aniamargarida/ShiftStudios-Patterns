@@ -3,37 +3,137 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// The loading screen between scenes. Doors (<see cref="LoadNextScene"/>) and the pause menu call
+/// <see cref="Load(string)"/>: that opens the LoadingScreen scene, and this component (in that scene) then loads the
+/// real next scene in the background while the bar fills up.
+///  - The panel is placed in front of the player's view when the scene opens, so it works in VR.
+///  - It stays up for at least <see cref="minimumSeconds"/>, so it doesn't just flash.
+///  - <see cref="LoadScene(int)"/> still works for loading by build index from a button.
+/// </summary>
 public class LoadScreen : MonoBehaviour
 {
+    /// <summary>Name of the loading scene in the Build Profiles scene list.</summary>
+    public const string LoadingSceneName = "LoadingScreen";
+
+    /// <summary>The scene to load after the loading screen (set by <see cref="Load(string)"/>).</summary>
+    public static string NextScene { get; private set; }
+
+    /// <summary>True from the moment a load starts until the next scene is shown.</summary>
+    public static bool IsLoading { get; private set; }
+
     public GameObject LoadingScreen;
+    [Tooltip("The bar that fills up. Filled images use Fill Amount; any other image is stretched from the left.")]
     public Image LoadingBarFill;
+
+    [Header("In VR")]
+    [Tooltip("Keep the panel in front of the player's eyes (it's placed once, when the scene opens).")]
+    [SerializeField] bool placeInFrontOfPlayer = true;
+    [SerializeField, Min(0.3f)] float distance = 1.6f;
+    [Tooltip("Seconds the loading screen stays up at least.")]
+    [SerializeField, Min(0f)] float minimumSeconds = 1.5f;
+
+    /// <summary>Goes to <paramref name="sceneName"/> through the loading screen (or straight there if the loading
+    /// scene isn't in the build).</summary>
+    public static void Load(string sceneName)
+    {
+        if (IsLoading) return;
+        if (!Application.CanStreamedLevelBeLoaded(LoadingSceneName) || sceneName == LoadingSceneName)
+        {
+            SceneManager.LoadScene(sceneName);
+            return;
+        }
+        IsLoading = true;
+        NextScene = sceneName;
+        SceneManager.LoadScene(LoadingSceneName);
+    }
+
+    // This component is destroyed with the loading scene before the load quite finishes, so the flags are reset
+    // here, when any other scene has loaded (also after a direct load or entering Play mode in the editor).
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnSceneLoaded()
+    {
+        IsLoading = false;
+        NextScene = null;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == LoadingSceneName) return;
+        IsLoading = false;
+        NextScene = null;
+    }
 
     public void LoadScene(int sceneId)
     {
-        StartCoroutine(LoadSceneAsync(sceneId));
+        StartCoroutine(LoadSceneAsync(SceneManager.LoadSceneAsync(sceneId)));
     }
 
-    IEnumerator LoadSceneAsync(int sceneId)
+    void Start()
     {
-        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneId);
+        if (LoadingScreen != null) LoadingScreen.SetActive(true);
+        SetProgress(0f);
+        if (placeInFrontOfPlayer) PlaceInFrontOfPlayer();
 
-        while (!operation.isDone)
+        if (!string.IsNullOrEmpty(NextScene))
         {
-            float progressValue = Mathf.Clamp01(operation.progress / 0.9f);
-            LoadingBarFill.fillAmount = progressValue;
-            yield return null;
+            IsLoading = true;
+            StartCoroutine(LoadSceneAsync(SceneManager.LoadSceneAsync(NextScene)));
+        }
+        else
+        {
+            IsLoading = false;   // opened on its own (in the editor): nothing to load
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    IEnumerator LoadSceneAsync(AsyncOperation operation)
     {
-        
+        if (operation == null) { IsLoading = false; yield break; }
+        operation.allowSceneActivation = false;
+        float shownFor = 0f;
+        // Unity stops at 0.9 until the scene is allowed to switch on.
+        while (operation.progress < 0.9f || shownFor < minimumSeconds)
+        {
+            shownFor += Time.unscaledDeltaTime;
+            float loaded = Mathf.Clamp01(operation.progress / 0.9f);
+            float timed = minimumSeconds > 0f ? Mathf.Clamp01(shownFor / minimumSeconds) : 1f;
+            SetProgress(Mathf.Min(loaded, timed));
+            yield return null;
+        }
+        SetProgress(1f);
+        yield return null;
+        NextScene = null;
+        operation.allowSceneActivation = true;
     }
 
-    // Update is called once per frame
-    void Update()
+    void SetProgress(float value)
     {
-        
+        if (LoadingBarFill == null) return;
+        if (LoadingBarFill.type == Image.Type.Filled)
+        {
+            LoadingBarFill.fillAmount = value;
+        }
+        else
+        {
+            var rect = LoadingBarFill.rectTransform;
+            rect.anchorMin = new Vector2(0f, rect.anchorMin.y);
+            rect.anchorMax = new Vector2(value, rect.anchorMax.y);
+        }
+    }
+
+    // Turns the panel to face the player, at eye height, in the direction they look.
+    void PlaceInFrontOfPlayer()
+    {
+        var cam = Camera.main;
+        var panel = LoadingScreen != null ? LoadingScreen.transform : transform;
+        if (cam == null) return;
+        var forward = cam.transform.forward;
+        forward.y = 0f;
+        if (forward.sqrMagnitude < 1e-4f) forward = Vector3.forward;
+        forward.Normalize();
+        panel.position = cam.transform.position + forward * distance;
+        panel.rotation = Quaternion.LookRotation(forward, Vector3.up);
     }
 }
