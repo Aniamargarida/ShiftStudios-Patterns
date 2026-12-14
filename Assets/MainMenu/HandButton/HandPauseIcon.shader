@@ -84,20 +84,25 @@ Shader "ShiftStudio/HandPauseIcon"
 
             half4 frag(Varyings input) : SV_Target
             {
-                float2 p = input.p * 0.8;   // the signs fill most of the tile
+                float2 p = input.p * 0.8;   // the sign fills most of the tile
                 float t = _Morph;           // can go a little past 0 and 1 (the wobble)
 
-                // Four blobs, each sliding to its own place so they pass each other instead of all meeting in the middle.
+                // Four blobs, each sliding to its own place.
                 // Pause: a ball on top of a long pill (left), and a long pill on top of a ball (right).
-                // Play: two thick arms from the left corners to the tip, a ball at the tip, and a ball on the left.
-                float a = Pill(p, lerp(float2(-0.28, -0.40), float2(-0.30, -0.44), t), lerp(float2(-0.28, -0.02), float2(0.40, 0), t), lerp(0.2, 0.22, t));
-                float b = Pill(p, lerp(float2(-0.28,  0.42), float2(-0.46,  0.00), t), lerp(float2(-0.28, 0.42), float2(-0.46, 0), t), lerp(0.2, 0.17, t));
-                float c = Pill(p, lerp(float2( 0.28,  0.40), float2(-0.30,  0.44), t), lerp(float2( 0.28, 0.02), float2(0.40, 0), t), lerp(0.2, 0.22, t));
-                float d = Pill(p, lerp(float2( 0.28, -0.42), float2( 0.40,  0.00), t), lerp(float2( 0.28, -0.42), float2(0.40, 0), t), lerp(0.2, 0.26, t));
+                // Play: balls in the top-left and bottom-left corners melted into a big ball at the tip,
+                // and a loose ball tucked into the notch on the left.
+                float a = Pill(p, lerp(float2(-0.28, -0.40), float2(-0.16, -0.44), t), lerp(float2(-0.28, -0.02), float2(-0.16, -0.44), t), lerp(0.2, 0.19, t));
+                float b = Pill(p, lerp(float2(-0.28,  0.42), float2(-0.25,  0.00), t), lerp(float2(-0.28,  0.42), float2(-0.25,  0.00), t), lerp(0.2, 0.19, t));
+                float c = Pill(p, lerp(float2( 0.28,  0.40), float2(-0.16,  0.44), t), lerp(float2( 0.28,  0.02), float2(-0.16,  0.44), t), lerp(0.2, 0.19, t));
+                float d = Pill(p, lerp(float2( 0.28, -0.42), float2( 0.26,  0.00), t), lerp(float2( 0.28, -0.42), float2( 0.26,  0.00), t), lerp(0.2, 0.22, t));
 
-                float k = _Goo * (1 + 0.8 * sin(3.14159 * saturate(t)));   // a bit gloopier halfway
-                float sign = GooUnion(GooUnion(a, b, k), GooUnion(c, d, k), k);
-                float tile = RoundedSquare(p, 0.95, 0.32);
+                float wobble = 1 + 0.8 * sin(3.14159 * saturate(t));   // a bit gloopier halfway
+                float bodyGoo = lerp(_Goo, 0.5, saturate(t) * saturate(t)) * wobble;   // play: wide bridges from the corners to the tip
+                float neckGoo = max(_Goo * (1 - saturate(t)) * wobble, 0.001);   // pause: the thin necks between ball and pill
+                float body = min(GooUnion(a, d, bodyGoo), GooUnion(c, d, bodyGoo));   // a and c only melt into d, not into each other
+                body = lerp(body, max(body, 0.05 - b), saturate(t));   // play: keep a thin gap around the loose ball
+                float sign = GooUnion(body, b, neckGoo);
+                float tile = RoundedSquare(input.p, 0.96, 0.4);   // the tile itself fills the quad (not scaled)
 
                 float edge = fwidth(p.x) * 1.5;
                 float inTile = 1 - smoothstep(-edge, edge, tile);
