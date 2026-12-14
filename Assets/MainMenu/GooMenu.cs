@@ -1,27 +1,19 @@
 using System.Collections.Generic;
-using System.Text;
-using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-/// <summary>
-/// The goopy main menu under the Patterns logo. The logo video plays first; once its letters have come together the
-/// options grow in, stacked under each other, joined by goo like the logo animation.
-///  - Each row hangs from the one above by two goo bridges, at its start and its end; the top one hangs from a ball
-///    by one bridge. Bridges stay attached at both ends, so when a row moves they stretch (and snap when pulled too far).
-///  - Hovering an option swings it once to the right; it stays there while hovered and swings back after.
-///  - Selecting an option inverts its colours (cream pill, teal text, underline) and keeps it swung out, then fires
-///    its event and/or opens another page.
-///  - Pages: the current rows fly away to the left, then the new ones fly in from the left. "Back" options return to
-///    the page before. Besides options, a page can show the credits (from a Markdown file), a text card, the volume
-///    sliders, or the controls (a text card plus the two VR hands showing grab and drop).
-/// The goo is drawn by the ShiftStudio/GooMenu shader on the "Goo" quad; texts and clickable areas are made at start
-/// on the world-space canvas, copied from the template text and click area. Positions are in this object's local units.
-/// </summary>
+// The goopy menu under the Patterns logo (also used by the pause menu).
+// The logo video plays first; when its letters have come together the options grow in, stacked under each other
+// and hanging from each other by goo strings. Point at an option and it swings out to the right; pick it and it
+// turns cream, then does what it says: run its event, open another page or go back.
+// Pages are filled in in the Inspector. Next to its options, a page can show the credits, a text, the volume sliders
+// or the controls (a text and two VR hands that grab and let go).
+// The goo itself is drawn by the GooMenu shader on the "Goo" quad: every frame this script sends it the shapes
+// (boxes, the ball, the strings and the lines). The texts and click areas are copies of the two templates on the canvas.
+// All positions are in this object's own units.
 public class GooMenu : MonoBehaviour
 {
     public enum PageContent { None, Credits, Text, Audio, Controls }
@@ -30,206 +22,168 @@ public class GooMenu : MonoBehaviour
     public class Option
     {
         public string label = "Option";
-        [Tooltip("Name of the page this option opens (empty = none).")]
-        public string opensPage = "";
-        [Tooltip("Goes back to the page before.")]
-        public bool goesBack;
+        public string opensPage = "";   // the name of the page it opens (empty = none)
+        public bool goesBack;           // goes back to the page before
         public UnityEvent onSelected = new UnityEvent();
-        [System.NonSerialized] public TMP_Text text;
-        [System.NonSerialized] public RectTransform hitArea;
-        [System.NonSerialized] public float textWidth, shift, shiftVelocity;
-        [System.NonSerialized] public bool hovered;
     }
 
     [System.Serializable]
     public class Page
     {
         public string name = "Main";
-        [Tooltip("What the page shows above its options.")]
-        public PageContent content;
-        [Tooltip("For Text and Controls pages. \"## Heading\" lines become small headings; empty lines add space.")]
-        [TextArea(3, 12)] public string text;
+        public PageContent content;     // what the page shows above its options
+        [TextArea(3, 12)] public string text;   // for Text and Controls pages: "## Heading" lines become small headings
         public Option[] options;
     }
 
-    enum RowKind { Pill, Card, Slider }
-
-    // One row of a page: an option's pill, a card (credits, text) or a volume slider.
+    // One row on a page: an option, a text card (text, credits or controls) or a volume slider.
     class Row
     {
-        public RowKind kind;
-        public Option option;
-        public int slider = -1;           // 0 = master, then the AudioChannels
-        public bool credits;
-        public float appear, appearVelocity, fly;
-        public float restX, hw, hh, cy, corner;
-        public Vector4 shape;             // drawn this frame: centre and half size
-        public TMP_Text text;             // card text or slider label
-        public RectTransform hitArea;     // sliders
-        public bool hovered;
-        public PointerEventData dragger;
-        public float knob, knobVelocity;
+        public Option option;              // set for options
+        public int slider = -1;            // set for sliders: 0 = master volume, 1 and up = an AudioChannel + 1
+        public TMP_Text text;              // the option's label, the card's text or the slider's name
+        public float textWidth;            // options: how wide the label is
+        public MenuHitArea area;           // options and sliders: where you point at it
+        public float halfWidth, halfHeight, corner;
+        public float x, y;                 // the middle, when it's not moving
+        public float fly;                  // how far it has flown to the left
+        public float size, sizeSpeed;      // 0 = not there, 1 = fully grown
+        public float swing, swingSpeed;    // options: how far it's swung out to the right
+        public float knob, knobSpeed;      // sliders: the knob grows a bit while you point at it
+        public Vector4 shape;              // what's drawn this frame: middle and half size
     }
-
-    enum State { In, Out }
 
     [Header("Pages")]
     [SerializeField] Page[] pages;
-    [Tooltip("Text that the option texts are copied from (hidden itself).")]
-    [SerializeField] TMP_Text textTemplate;
-    [Tooltip("Invisible click area that the options' click areas are copied from (hidden itself).")]
-    [SerializeField] RectTransform hitAreaTemplate;
-    [Tooltip("Markdown file with the credits (## sections, \"- Role: Name\" lines).")]
-    [SerializeField] TextAsset creditsFile;
-    [Tooltip("The window this menu sits in: whatever flies out of it is cut off at its frame.")]
-    [SerializeField] MenuWindow window;
+    [SerializeField] TMP_Text textTemplate;           // all texts are copies of this one
+    [SerializeField] RectTransform hitAreaTemplate;   // all click areas are copies of this one
+    [SerializeField] TextAsset creditsFile;           // "## Section" and "- Role: Name" lines
+    [SerializeField] MenuWindow window;               // things that fly out of the window are cut off at its frame
 
     [Header("Parts")]
-    [Tooltip("Quad with the ShiftStudio/GooMenu material that draws the goo.")]
-    [SerializeField] MeshRenderer goo;
-    [Tooltip("Plays first; the menu comes in once it reaches Menu Appears At.")]
+    [SerializeField] MeshRenderer goo;                // the quad with the GooMenu shader
     [SerializeField] VideoPlayer logoVideo;
-    [Tooltip("The logo's screen, faded out when the menu hides.")]
-    [SerializeField] MeshRenderer logo;
-    [Tooltip("Seconds into the logo video when the menu starts growing in (the letters have come together by then).")]
-    [SerializeField] float menuAppearsAt = 4f;
+    [SerializeField] MeshRenderer logo;               // the logo's screen (faded out when the menu hides)
+    [SerializeField] float menuAppearsAt = 4f;        // seconds into the logo video when the options grow in
 
     [Header("Colours (from the logo video)")]
-    [SerializeField] Color teal = new Color(0.157f, 0.627f, 0.596f);    // #28A098
-    [SerializeField] Color cream = new Color(0.988f, 0.918f, 0.8f);     // #FCEACC
+    [SerializeField] Color teal = new Color(0.157f, 0.627f, 0.596f);
+    [SerializeField] Color cream = new Color(0.988f, 0.918f, 0.8f);
 
-    [Header("Layout (local units)")]
-    [Tooltip("Left edge of the rows (lined up with the logo's first letter).")]
-    [SerializeField] float left = -1.5f;
-    [Tooltip("Height of the middle of the top option.")]
-    [SerializeField] float top = 0.05f;
+    [Header("Layout")]
+    [SerializeField] float left = -1.5f;              // left edge of the rows (under the logo's first letter)
+    [SerializeField] float top = 0.05f;               // middle of the top row
     [SerializeField] float pillHeight = 0.24f;
-    [Tooltip("Distance between option rows (a hair more than the pill height leaves a thin line between them).")]
-    [SerializeField] float rowSpacing = 0.262f;
-    [Tooltip("Room between the text and the left end of its pill (and at least that much on the right).")]
-    [SerializeField] float padding = 0.17f;
-    [Tooltip("Shortest pill, so short words still get a decent pill.")]
+    [SerializeField] float rowSpacing = 0.262f;       // a hair more than the pill height leaves a thin line between rows
+    [SerializeField] float padding = 0.17f;           // room between a text and the end of its pill
     [SerializeField] float minWidth = 0.9f;
-    [Tooltip("How far an option swings to the right when hovered or selected.")]
-    [SerializeField] float swing = 0.21f;
-    [Tooltip("The ball the top row hangs from, relative to the top row's left end.")]
-    [SerializeField] Vector2 ballOffset = new Vector2(0.1f, 0.24f);
+    [SerializeField] float swing = 0.21f;             // how far an option swings out
+    [SerializeField] Vector2 ballOffset = new Vector2(0.1f, 0.24f);   // the ball the top row hangs from
     [SerializeField] float ballRadius = 0.1f;
-    [Tooltip("Thickness of the goo bridges (they get thinner when stretched, and snap when stretched too far).")]
-    [SerializeField] float bridgeRadius = 0.04f;
-    [Tooltip("How far in from a row's ends its bridges attach.")]
-    [SerializeField] float bridgeInset = 0.07f;
-    [Tooltip("How goopy the necks are where bridges and the ball join a row.")]
+    [SerializeField] float bridgeRadius = 0.04f;      // thickness of the goo strings
+    [SerializeField] float bridgeInset = 0.07f;       // how far in from a row's ends the strings are attached
     [SerializeField, Range(0.01f, 0.3f)] float gooeyness = 0.04f;
-    [Tooltip("How much rows melt into each other directly (keep it below the gap between rows, so a thin line stays).")]
     [SerializeField, Range(0.0005f, 0.05f)] float pillGooeyness = 0.006f;
 
-    [Header("Cards (local units)")]
+    [Header("Cards")]
     [SerializeField] float cardWidth = 2.7f;
-    [Tooltip("Height of the credits card (its text rolls inside it).")]
     [SerializeField] float creditsHeight = 1.75f;
     [SerializeField] float cardCorner = 0.16f;
     [SerializeField] float cardPadding = 0.14f;
-    [Tooltip("Font size of text cards (canvas units; the options are 110).")]
     [SerializeField] float cardFontSize = 84f;
-    [Tooltip("How fast the credits roll up (local units per second).")]
-    [SerializeField] float creditsSpeed = 0.13f;
-    [Tooltip("Seconds before the credits start rolling.")]
-    [SerializeField] float creditsWait = 1.5f;
+    [SerializeField] float creditsSpeed = 0.13f;      // how fast the credits roll up
+    [SerializeField] float creditsWait = 1.5f;        // seconds before they start rolling
 
-    [Header("Volume sliders (local units)")]
+    [Header("Volume sliders")]
     [SerializeField] float sliderHeight = 0.4f;
     [SerializeField] float trackRadius = 0.022f;
     [SerializeField] float knobRadius = 0.055f;
     [SerializeField] float sliderFontSize = 96f;
 
     [Header("Controls page")]
-    [Tooltip("The blue VR hands (the Animated Hands models), shown grabbing and letting go.")]
     [SerializeField] GameObject leftHandModel;
     [SerializeField] GameObject rightHandModel;
-    [Tooltip("Middle of the two hands, in local units (right of the menu).")]
     [SerializeField] Vector2 handsCentre = new Vector2(2.85f, -0.45f);
     [SerializeField] float handsApart = 1.35f;
-    [Tooltip("Size of a hand (its longest side, wrist to fingertips), in local units.")]
     [SerializeField] float handSize = 1.5f;
-    [Tooltip("Turns the hand models so the player sees the backs of their hands, fingers up.")]
     [SerializeField] Vector3 leftHandRotation = new Vector3(-90f, 0f, 0f);
     [SerializeField] Vector3 rightHandRotation = new Vector3(-90f, 0f, 0f);
-    [Tooltip("Seconds for one grab-and-drop.")]
-    [SerializeField] float gripCycle = 3f;
+    [SerializeField] float gripCycle = 3f;            // seconds for one grab and let go
     [SerializeField] string grabCaption = "Squeeze the grip to grab";
     [SerializeField] string dropCaption = "Let go to drop";
 
     [Header("Motion")]
-    [Tooltip("How fast an option swings (higher is snappier).")]
     [SerializeField] float swingSpeed = 11f;
-    [Tooltip("Below 1 the swing overshoots a little, like goo.")]
-    [SerializeField, Range(0.2f, 1f)] float swingDamping = 0.45f;
-    [Tooltip("Seconds between options growing in, the first time.")]
-    [SerializeField] float appearStagger = 0.2f;
-    [Tooltip("How far rows fly to the left when changing page, how long one row takes, and the time between rows.")]
-    [SerializeField] float flyDistance = 2.4f;
+    [SerializeField, Range(0.2f, 1f)] float swingDamping = 0.45f;   // below 1 it overshoots a little, like goo
+    [SerializeField] float appearStagger = 0.2f;      // seconds between rows growing in the first time
+    [SerializeField] float flyDistance = 2.4f;        // how far rows fly when the page changes
     [SerializeField] float flyTime = 0.55f;
     [SerializeField] float flyStagger = 0.07f;
+    [SerializeField] float selectDelay = 0.5f;        // seconds between picking an option and what it does
 
-    [Header("Selecting")]
-    [Tooltip("Seconds between picking an option and what it does, so the change is seen.")]
-    [SerializeField] float selectDelay = 0.5f;
+    static readonly string[] sliderNames = { "Master volume", "Music", "Voice lines", "Ambient sounds", "Sound effects" };
 
-    const int MaxBoxes = 10, MaxBalls = 4, MaxBridges = 16, MaxInks = 16;
-    // Master, then one per AudioChannel in its order.
-    static readonly string[] SliderNames = { "Master volume", "Music", "Voice lines", "Ambient sounds", "Sound effects" };
-
-    readonly Vector4[] boxes = new Vector4[MaxBoxes];
-    readonly Vector4[] boxInfo = new Vector4[MaxBoxes];
-    readonly Vector4[] balls = new Vector4[MaxBalls];
-    readonly Vector4[] bridges = new Vector4[MaxBridges];
-    readonly Vector4[] bridgeInfo = new Vector4[MaxBridges];
-    readonly Vector4[] inks = new Vector4[MaxInks];
-    readonly Vector4[] inkInfo = new Vector4[MaxInks];
+    // The shapes for the shader (these sizes are fixed in the shader).
+    Vector4[] boxes = new Vector4[10];
+    Vector4[] boxInfo = new Vector4[10];
+    Vector4[] balls = new Vector4[4];
+    Vector4[] bridges = new Vector4[16];
+    Vector4[] bridgeInfo = new Vector4[16];
+    Vector4[] inks = new Vector4[16];
+    Vector4[] inkInfo = new Vector4[16];
     int boxCount, bridgeCount, inkCount;
-    List<Row>[] pageRows;
-    readonly Stack<int> history = new Stack<int>();
-    MaterialPropertyBlock block, logoBlock;
-    float canvasScale = 1000f;   // canvas units per local unit
+    MaterialPropertyBlock gooBlock, logoBlock;
+
+    List<Row>[] pageRows;                // the rows of every page
+    Stack<int> history = new Stack<int>();   // the pages to go back to
+    int page;
+    int nextPage;
+    int selected = -1;                   // the picked option's row (-1 = none)
+    float doSelectedAt = -1f;            // when the picked option does its thing (-1 = nothing waiting)
+
+    bool started;                        // the logo is done and the menu has started growing in
+    bool leaving;                        // the rows are flying away to the left
+    bool flyIn;                          // the first page grows in where it is; later pages fly in
+    bool hiding;
+    float timer;                         // seconds since the page started coming in (or flying away)
+    float fade = 1f;                     // 1 = visible, 0 = hidden
+    float videoStartedAt;
+    float ball, ballSpeed;
+
     Transform canvas;
-    RectTransform clip, creditsViewport, creditsContent;
-    TMP_Text creditsText, caption;
-    Vector2 clipCentre, clipHalf = new Vector2(100f, 100f);
+    float canvasScale;                   // canvas units per menu unit
+    RectTransform clip;                  // texts outside this area are cut off
+    Vector2 clipCentre;
+    Vector2 clipHalf = new Vector2(100f, 100f);
+
+    RectTransform creditsViewport;
+    TMP_Text creditsText;
+    float creditsTime;
 
     Transform[] hands;
     Animator[] handAnimators;
-    Vector3[] handScales, handCentres;
+    Vector3[] handScales;
+    Vector3[] handMiddles;
+    TMP_Text caption;
     float handsTime;
 
-    int page, nextPage = -1, selected = -1;
-    State state = State.In;
-    bool flyIn;            // the first page grows in where it is; later pages fly in
-    float clock;           // seconds since the current page started coming in or going out
-    float menuTime = -1f;  // seconds since the menu started appearing (-1 = not yet)
-    float startedAt, creditsTime;
-    float ballAppear, ballVelocity;
-    bool hiding;
-    float fade = 1f;
-    float fireAt = -1f;    // when the selected option does its thing (real time; -1 = nothing pending)
-
-    /// <summary>True once the menu has finished hiding.</summary>
-    public bool IsHidden => hiding && fade <= 0f;
+    public bool IsHidden()
+    {
+        return hiding && fade <= 0f;
+    }
 
     void Start()
     {
-        block = new MaterialPropertyBlock();
+        gooBlock = new MaterialPropertyBlock();
         logoBlock = new MaterialPropertyBlock();
-        if (textTemplate != null) canvas = textTemplate.canvas.transform;
-        if (canvas != null) canvasScale = 1f / Mathf.Max(1e-6f, canvas.localScale.x);
+        canvas = textTemplate.canvas.transform;
+        canvasScale = 1f / canvas.localScale.x;
+
+        // In the main menu the goo can be drawn anywhere inside the window.
         if (window != null)
         {
-            clipCentre = window.OpeningCentre;
-            clipHalf = window.OpeningHalfSize + Vector2.one * window.Border * 0.5f;
-        }
-        // The goo can be drawn anywhere inside the window.
-        if (goo != null && window != null)
-        {
+            clipCentre = window.openingCentre;
+            clipHalf = window.openingHalfSize + Vector2.one * window.border * 0.5f;
             goo.transform.localPosition = new Vector3(clipCentre.x, clipCentre.y, goo.transform.localPosition.z);
             goo.transform.localScale = new Vector3(clipHalf.x * 2f, clipHalf.y * 2f, 1f);
         }
@@ -238,236 +192,268 @@ public class GooMenu : MonoBehaviour
         pageRows = new List<Row>[pages.Length];
         for (int p = 0; p < pages.Length; p++)
         {
-            var page = pages[p];
-            var list = new List<Row>();
-            switch (page.content)
+            List<Row> rows = new List<Row>();
+            PageContent content = pages[p].content;
+            if (content == PageContent.Credits) rows.Add(MakeCredits());
+            if (content == PageContent.Text) rows.Add(MakeTextCard(pages[p].text));
+            if (content == PageContent.Controls)
             {
-                case PageContent.Credits:
-                    MakeCredits();
-                    list.Add(new Row { kind = RowKind.Card, credits = true, hw = cardWidth * 0.5f, hh = creditsHeight * 0.5f, corner = cardCorner });
-                    break;
-                case PageContent.Text:
-                case PageContent.Controls:
-                    list.Add(MakeTextCard(page.text));
-                    if (page.content == PageContent.Controls) MakeHands();
-                    break;
-                case PageContent.Audio:
-                    for (int s = 0; s < SliderNames.Length; s++) list.Add(MakeSlider(s, list.Count));
-                    break;
+                rows.Add(MakeTextCard(pages[p].text));
+                MakeHands();
             }
-            foreach (var o in page.options)
-            {
-                MakeOption(o, list.Count);
-                list.Add(new Row { kind = RowKind.Pill, option = o, hh = pillHeight * 0.5f, corner = pillHeight * 0.5f });
-            }
-            pageRows[p] = list;
+            if (content == PageContent.Audio)
+                for (int s = 0; s < sliderNames.Length; s++) rows.Add(MakeSlider(s));
+            foreach (Option option in pages[p].options) rows.Add(MakeOption(option));
+            pageRows[p] = rows;
         }
-        if (textTemplate != null) textTemplate.gameObject.SetActive(false);
-        if (hitAreaTemplate != null) hitAreaTemplate.gameObject.SetActive(false);
+        textTemplate.gameObject.SetActive(false);
+        hitAreaTemplate.gameObject.SetActive(false);
         ShowPage(0);
 
-        startedAt = Time.unscaledTime;
         if (logoVideo != null)
         {
             logoVideo.isLooping = false;
             logoVideo.Play();
+            videoStartedAt = Time.unscaledTime;
         }
-        else menuTime = 0f;
+        else started = true;
     }
 
-    void OnDisable() => PatternsAudio.Save();
-
-    // Shown again (the pause menu): start over on the first page, growing in.
+    // Shown again (the pause menu): start over on the first page.
     void OnEnable()
     {
-        if (pageRows == null) return;   // not built yet (Start does that)
+        if (pageRows == null) return;   // the first time, Start does this
         hiding = false;
         fade = 1f;
         flyIn = false;
-        menuTime = 0f;
-        fireAt = -1f;
-        ballAppear = ballVelocity = 0f;
+        started = true;
+        ball = ballSpeed = 0f;
         history.Clear();
         ShowPage(0);
     }
 
+    void OnDisable()
+    {
+        PatternsAudio.Save();
+    }
+
     // ---------- Making the parts ----------
 
-    // A masked area the size of the window's opening: texts flying out of the window are cut off there.
+    // An area as big as the window's opening that cuts off texts flying out of it.
     void MakeClip()
     {
-        if (canvas == null) return;
-        var go = new GameObject("Clip", typeof(RectTransform), typeof(RectMask2D));
+        GameObject go = new GameObject("Clip", typeof(RectTransform), typeof(RectMask2D));
         go.layer = canvas.gameObject.layer;
         clip = go.GetComponent<RectTransform>();
         clip.SetParent(canvas, false);
-        var local = canvas.InverseTransformPoint(transform.TransformPoint(clipCentre));
-        clip.localPosition = new Vector3(local.x, local.y, 0f);
+        Vector3 middle = canvas.InverseTransformPoint(transform.TransformPoint(clipCentre));
+        clip.localPosition = new Vector3(middle.x, middle.y, 0f);
         clip.sizeDelta = clipHalf * 2f * canvasScale;
     }
 
-    Vector3 ToClip(Vector2 p) => (p - clipCentre) * canvasScale;
-
-    Transform TextParent => clip != null ? clip : (textTemplate != null ? textTemplate.transform.parent : transform);
-
-    TMP_Text MakeText(string label, Transform parent)
+    // From menu units to a position on the canvas (inside the clip area).
+    Vector3 OnCanvas(float x, float y)
     {
-        var text = Instantiate(textTemplate, parent);
-        text.name = label;
+        return new Vector3(x - clipCentre.x, y - clipCentre.y, 0f) * canvasScale;
+    }
+
+    TMP_Text MakeText(string name, Transform parent)
+    {
+        TMP_Text text = Instantiate(textTemplate, parent);
+        text.name = name;
         text.raycastTarget = false;
         text.richText = true;
         return text;
     }
 
-    RectTransform MakeHitArea(string label)
+    MenuHitArea MakeHitArea(string name)
     {
-        var hit = Instantiate(hitAreaTemplate, clip != null ? clip : hitAreaTemplate.parent);
-        hit.name = label + " (click area)";
-        hit.SetAsFirstSibling();   // under the texts
-        var old = hit.GetComponent<GooMenuOption>();
-        if (old != null) DestroyImmediate(old);
-        return hit;
+        RectTransform area = Instantiate(hitAreaTemplate, clip);
+        area.name = name + " (click area)";
+        area.SetAsFirstSibling();   // under the texts
+        return area.gameObject.AddComponent<MenuHitArea>();
     }
 
-    void MakeOption(Option o, int row)
+    Row MakeOption(Option option)
     {
-        if (textTemplate != null)
-        {
-            o.text = MakeText(o.label, TextParent);
-            o.text.text = o.label;
-            o.text.ForceMeshUpdate();
-            o.textWidth = o.text.GetPreferredValues(o.label).x / canvasScale;
-        }
-        if (hitAreaTemplate != null)
-        {
-            o.hitArea = MakeHitArea(o.label);
-            var hit = o.hitArea.gameObject.AddComponent<GooMenuOption>();
-            hit.menu = this;
-            hit.index = row;
-        }
+        Row row = new Row();
+        row.option = option;
+        row.text = MakeText(option.label, clip);
+        row.text.text = option.label;
+        row.text.ForceMeshUpdate();
+        row.textWidth = row.text.GetPreferredValues(option.label).x / canvasScale;
+        row.halfWidth = Mathf.Max(minWidth, row.textWidth + padding * 2f) * 0.5f;
+        row.halfHeight = pillHeight * 0.5f;
+        row.corner = pillHeight * 0.5f;
+        row.area = MakeHitArea(option.label);
+        return row;
     }
 
     Row MakeTextCard(string content)
     {
-        var row = new Row { kind = RowKind.Card, hw = cardWidth * 0.5f, hh = 0.5f, corner = cardCorner };
-        if (textTemplate == null) return row;
-        row.text = MakeText("Card Text", TextParent);
-        var rt = row.text.rectTransform;
-        rt.pivot = new Vector2(0.5f, 0.5f);
+        Row row = new Row();
+        row.text = MakeText("Card Text", clip);
+        row.text.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         row.text.textWrappingMode = TextWrappingModes.Normal;
         row.text.alignment = TextAlignmentOptions.TopLeft;
         row.text.fontSize = cardFontSize;
         row.text.text = FormatText(content);
         float width = (cardWidth - cardPadding * 2f) * canvasScale;
         float height = row.text.GetPreferredValues(row.text.text, width, 0f).y;
-        rt.sizeDelta = new Vector2(width, height);
-        row.hh = (height / canvasScale + cardPadding * 2f) * 0.5f;
+        row.text.rectTransform.sizeDelta = new Vector2(width, height);
+        row.halfWidth = cardWidth * 0.5f;
+        row.halfHeight = (height / canvasScale + cardPadding * 2f) * 0.5f;
+        row.corner = cardCorner;
         return row;
     }
 
-    // "## Heading" lines become small spaced-out headings; the rest stays as it is.
+    // "## Heading" lines become small spaced-out capitals, empty lines a bit of space.
     string FormatText(string content)
     {
-        if (string.IsNullOrEmpty(content)) return "";
-        var sb = new StringBuilder();
-        foreach (var raw in content.Replace("\r", "").Split('\n'))
+        string result = "";
+        foreach (string rawLine in content.Replace("\r", "").Split('\n'))
         {
-            var line = raw.Trim();
+            string line = rawLine.Trim();
             if (line.StartsWith("## "))
-                sb.Append("<size=").Append(Mathf.RoundToInt(cardFontSize * 0.82f)).Append("><alpha=#B3><cspace=0.12em>")
-                  .Append(line.Substring(3).Trim().ToUpperInvariant()).Append("</cspace></size><alpha=#FF>\n");
-            else if (line.Length == 0) sb.Append("<size=").Append(Mathf.RoundToInt(cardFontSize * 0.5f)).Append("> </size>\n");
-            else sb.Append(line).Append('\n');
+                result += "<size=" + Mathf.RoundToInt(cardFontSize * 0.82f) + "><alpha=#B3><cspace=0.12em>" + line.Substring(3).ToUpper() + "</cspace></size><alpha=#FF>\n";
+            else if (line == "")
+                result += "<size=" + Mathf.RoundToInt(cardFontSize * 0.5f) + "> </size>\n";
+            else
+                result += line + "\n";
         }
-        return sb.ToString().TrimEnd('\n');
+        return result.TrimEnd('\n');
     }
 
-    Row MakeSlider(int index, int rowIndex)
+    Row MakeSlider(int slider)
     {
-        var row = new Row { kind = RowKind.Slider, slider = index, hw = cardWidth * 0.5f, hh = sliderHeight * 0.5f, corner = cardCorner };
-        if (textTemplate != null)
-        {
-            row.text = MakeText(SliderNames[index], TextParent);
-            row.text.fontSize = sliderFontSize;
-            row.text.alignment = TextAlignmentOptions.TopLeft;
-            row.text.rectTransform.pivot = new Vector2(0f, 1f);
-            row.text.rectTransform.sizeDelta = new Vector2((cardWidth - padding * 2f) * canvasScale, sliderFontSize * 1.4f);
-        }
-        if (hitAreaTemplate != null)
-        {
-            row.hitArea = MakeHitArea(SliderNames[index]);
-            var hit = row.hitArea.gameObject.AddComponent<GooMenuSlider>();
-            hit.menu = this;
-            hit.index = rowIndex;
-        }
+        Row row = new Row();
+        row.slider = slider;
+        row.text = MakeText(sliderNames[slider], clip);
+        row.text.fontSize = sliderFontSize;
+        row.text.alignment = TextAlignmentOptions.TopLeft;
+        row.text.rectTransform.pivot = new Vector2(0f, 1f);
+        row.text.rectTransform.sizeDelta = new Vector2((cardWidth - padding * 2f) * canvasScale, sliderFontSize * 1.4f);
+        row.halfWidth = cardWidth * 0.5f;
+        row.halfHeight = sliderHeight * 0.5f;
+        row.corner = cardCorner;
+        row.area = MakeHitArea(sliderNames[slider]);
         return row;
     }
 
-    void MakeCredits()
+    // The credits: a card with a window in it that the credits text rolls through.
+    Row MakeCredits()
     {
-        if (creditsText != null || textTemplate == null) return;
-        var go = new GameObject("Credits Viewport", typeof(RectTransform), typeof(RectMask2D));
+        GameObject go = new GameObject("Credits Viewport", typeof(RectTransform), typeof(RectMask2D));
+        go.layer = clip.gameObject.layer;
         creditsViewport = go.GetComponent<RectTransform>();
-        creditsViewport.SetParent(TextParent, false);
-        go.layer = creditsViewport.parent.gameObject.layer;
+        creditsViewport.SetParent(clip, false);
 
         creditsText = MakeText("Credits Text", creditsViewport);
-        creditsContent = creditsText.rectTransform;
-        creditsContent.anchorMin = creditsContent.anchorMax = new Vector2(0.5f, 1f);
-        creditsContent.pivot = new Vector2(0.5f, 1f);
-        creditsContent.localRotation = Quaternion.identity;
-        float width = (cardWidth - cardPadding * 2f) * canvasScale;
+        RectTransform rect = creditsText.rectTransform;
+        rect.anchorMin = new Vector2(0.5f, 1f);
+        rect.anchorMax = new Vector2(0.5f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
         creditsText.textWrappingMode = TextWrappingModes.Normal;
         creditsText.alignment = TextAlignmentOptions.Top;
         creditsText.fontSize = 70f;
-        creditsText.text = BuildCredits(creditsFile != null ? creditsFile.text : "## Credits\nCredits file missing");
-        creditsContent.sizeDelta = new Vector2(width, creditsText.GetPreferredValues(creditsText.text, width, 0f).y);
+        creditsText.text = FormatCredits(creditsFile.text);
+        float width = (cardWidth - cardPadding * 2f) * canvasScale;
+        rect.sizeDelta = new Vector2(width, creditsText.GetPreferredValues(creditsText.text, width, 0f).y);
+
+        Row row = new Row();
+        row.text = creditsText;
+        row.halfWidth = cardWidth * 0.5f;
+        row.halfHeight = creditsHeight * 0.5f;
+        row.corner = cardCorner;
+        return row;
     }
 
-    // The blue VR hands for the Controls page, copies of the hand models that only play their grab animation.
+    // The credits file to text: "## Section" headings, "- Role: Names" credits and small plain lines.
+    // Everything between <!-- and --> is a note for whoever fills it in, and is skipped.
+    string FormatCredits(string file)
+    {
+        string result = "";
+        bool inNote = false;
+        bool firstSection = true;
+        foreach (string rawLine in file.Split('\n'))
+        {
+            string line = rawLine.Trim();
+            if (line.StartsWith("<!--")) inNote = true;
+            if (inNote)
+            {
+                if (line.EndsWith("-->")) inNote = false;
+                continue;
+            }
+            if (line == "" || line.StartsWith("# ")) continue;
+
+            if (line.StartsWith("## "))
+            {
+                if (!firstSection) result += "<size=50> </size>\n";
+                firstSection = false;
+                result += "<size=60><alpha=#99><cspace=0.12em>" + line.Substring(3).ToUpper() + "</cspace></size><alpha=#FF>\n<size=16> </size>\n";
+            }
+            else if (line.StartsWith("- "))
+            {
+                string credit = line.Substring(2);
+                int colon = credit.IndexOf(": ");   // the first one, so titles can have colons in them
+                if (colon > 0)
+                {
+                    result += "<size=58><alpha=#CC>" + credit.Substring(0, colon) + "</size><alpha=#FF>\n";
+                    credit = credit.Substring(colon + 2);
+                }
+                result += "<size=86>" + credit + "</size>\n<size=26> </size>\n";
+            }
+            else result += "<size=56><alpha=#B3>" + line + "</size><alpha=#FF>\n";
+        }
+        return result;
+    }
+
+    // Copies of the two blue VR hands for the Controls page: they only play their grab animation.
     void MakeHands()
     {
-        if (hands != null || leftHandModel == null || rightHandModel == null) return;
-        var models = new[] { leftHandModel, rightHandModel };
+        if (hands != null) return;   // the pause menu and the main menu each have one Controls page, but just in case
+        GameObject[] models = { leftHandModel, rightHandModel };
+        Vector3[] rotations = { leftHandRotation, rightHandRotation };
         hands = new Transform[2];
         handAnimators = new Animator[2];
         handScales = new Vector3[2];
-        handCentres = new Vector3[2];
-        int uiLayer = LayerMask.NameToLayer("UI");
+        handMiddles = new Vector3[2];
+
         for (int i = 0; i < 2; i++)
         {
-            var hand = Instantiate(models[i], transform);
+            GameObject hand = Instantiate(models[i], transform);
             hand.name = (i == 0 ? "Left" : "Right") + " Hand (controls)";
-            foreach (var script in hand.GetComponentsInChildren<MonoBehaviour>(true)) Destroy(script);   // no controller input
-            foreach (var t in hand.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = uiLayer;
-            foreach (var r in hand.GetComponentsInChildren<Renderer>(true))
+            foreach (MonoBehaviour script in hand.GetComponentsInChildren<MonoBehaviour>(true)) Destroy(script);   // no controller input
+            foreach (Transform part in hand.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = LayerMask.NameToLayer("UI");
+
+            // Measure the hand while it's not turned or scaled: its middle (its pivot is at the wrist) and its longest side.
+            hand.transform.localRotation = Quaternion.identity;
+            hand.transform.localScale = Vector3.one;
+            Bounds bounds = new Bounds();
+            bool first = true;
+            foreach (Renderer r in hand.GetComponentsInChildren<Renderer>(true))
             {
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 r.sortingOrder = 1;
-            }
-            // Measure the model unturned and unscaled: its middle (the pivot is off at the wrist) and its longest side.
-            hand.transform.localRotation = Quaternion.identity;
-            hand.transform.localScale = Vector3.one;
-            var bounds = new Bounds();
-            bool first = true;
-            foreach (var r in hand.GetComponentsInChildren<Renderer>(true))
-            {
-                var b = r.bounds;
-                var c = hand.transform.InverseTransformPoint(b.center);
-                var s = transform.InverseTransformVector(b.size);
-                var local = new Bounds(c, new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)));
-                if (first) { bounds = local; first = false; } else bounds.Encapsulate(local);
+                Vector3 middle = hand.transform.InverseTransformPoint(r.bounds.center);
+                Vector3 size = transform.InverseTransformVector(r.bounds.size);
+                Bounds part = new Bounds(middle, new Vector3(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z)));
+                if (first) bounds = part;
+                else bounds.Encapsulate(part);
+                first = false;
             }
             float longest = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
-            handScales[i] = Vector3.one * (handSize / Mathf.Max(0.0001f, longest));
-            handCentres[i] = bounds.center;
-            hand.transform.localRotation = Quaternion.Euler(i == 0 ? leftHandRotation : rightHandRotation);
+            handScales[i] = Vector3.one * handSize / longest;
+            handMiddles[i] = bounds.center;
+
+            hand.transform.localRotation = Quaternion.Euler(rotations[i]);
             hands[i] = hand.transform;
             handAnimators[i] = hand.GetComponentInChildren<Animator>();
-            if (handAnimators[i] != null) handAnimators[i].updateMode = AnimatorUpdateMode.UnscaledTime;
+            handAnimators[i].updateMode = AnimatorUpdateMode.UnscaledTime;   // keeps moving in the pause menu
             hand.SetActive(false);
         }
-        caption = MakeText("Controls Caption", TextParent);
+
+        caption = MakeText("Controls Caption", clip);
         caption.fontSize = 84f;
         caption.alignment = TextAlignmentOptions.Center;
         caption.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -475,528 +461,409 @@ public class GooMenu : MonoBehaviour
         caption.gameObject.SetActive(false);
     }
 
-    // Turns the Markdown credits into rich text: "## Section", "- Role: Names", plain lines. Comments are skipped.
-    static string BuildCredits(string markdown)
-    {
-        markdown = Regex.Replace(markdown, "<!--.*?-->", "", RegexOptions.Singleline);
-        var sb = new StringBuilder();
-        bool firstSection = true;
-        foreach (var raw in markdown.Split('\n'))
-        {
-            var line = raw.Trim();
-            if (line.Length == 0 || line.StartsWith("# ")) continue;
-            if (line.StartsWith("## "))
-            {
-                if (!firstSection) sb.Append("<size=50> </size>\n");
-                firstSection = false;
-                sb.Append("<size=60><alpha=#99><cspace=0.12em>")
-                  .Append(Escape(line.Substring(3).Trim().ToUpperInvariant()))
-                  .Append("</cspace></size><alpha=#FF>\n<size=16> </size>\n");
-            }
-            else if (line.StartsWith("- "))
-            {
-                var item = line.Substring(2).Trim();
-                int colon = item.IndexOf(": ", System.StringComparison.Ordinal);   // the first one, so titles can have colons
-                if (colon > 0)
-                    sb.Append("<size=58><alpha=#CC>").Append(Escape(item.Substring(0, colon).Trim())).Append("</size><alpha=#FF>\n")
-                      .Append("<size=86>").Append(Escape(item.Substring(colon + 2).Trim())).Append("</size>\n<size=26> </size>\n");
-                else
-                    sb.Append("<size=86>").Append(Escape(item)).Append("</size>\n<size=26> </size>\n");
-            }
-            else sb.Append("<size=56><alpha=#B3>").Append(Escape(line)).Append("</size><alpha=#FF>\n");
-        }
-        return sb.ToString();
-    }
-
-    static string Escape(string s) => s.Replace("<", "<noparse><</noparse>");
-
-    // ---------- Pages and input ----------
+    // ---------- Pages ----------
 
     void ShowPage(int index)
     {
         page = index;
         selected = -1;
+        doSelectedAt = -1f;
+        leaving = false;
+        timer = 0f;
+        creditsTime = 0f;
+        handsTime = 0f;
+
         for (int p = 0; p < pages.Length; p++)
         {
-            bool on = p == page;
-            foreach (var row in pageRows[p])
+            foreach (Row row in pageRows[p])
             {
-                row.appear = row.appearVelocity = 0f;
+                row.size = row.sizeSpeed = 0f;
+                row.swing = row.swingSpeed = 0f;
                 row.fly = flyIn ? -flyDistance : 0f;
-                row.hovered = false;
-                row.dragger = null;
-                if (row.credits && creditsViewport != null) creditsViewport.gameObject.SetActive(on);
-                if (row.text != null) row.text.gameObject.SetActive(on);
-                if (row.hitArea != null) row.hitArea.gameObject.SetActive(false);   // switched on once grown in
-                if (row.option == null) continue;
-                var o = row.option;
-                o.hovered = false;
-                o.shift = o.shiftVelocity = 0f;
-                if (o.text != null) o.text.gameObject.SetActive(on);
-                if (o.hitArea != null) o.hitArea.gameObject.SetActive(false);
+                row.text.color = cream;
+                row.text.gameObject.SetActive(p == page);
+                if (row.area != null) row.area.gameObject.SetActive(false);   // switched on once it has grown in
             }
         }
-        bool controls = pages[page].content == PageContent.Controls;
-        if (hands != null) foreach (var h in hands) h.gameObject.SetActive(controls);
-        if (caption != null) caption.gameObject.SetActive(controls);
-        handsTime = 0f;
-        creditsTime = 0f;
-        clock = 0f;
-        state = State.In;
-        ApplyTexts();
+
+        PageContent content = pages[page].content;
+        if (creditsViewport != null) creditsViewport.gameObject.SetActive(content == PageContent.Credits);
+        if (hands != null)
+        {
+            hands[0].gameObject.SetActive(content == PageContent.Controls);
+            hands[1].gameObject.SetActive(content == PageContent.Controls);
+            caption.gameObject.SetActive(content == PageContent.Controls);
+        }
     }
 
-    /// <summary>Called by the clickable areas (index = row on the current page).</summary>
-    public void SetHovered(int index, bool on)
+    // An option was clicked: it turns cream with teal text, and a moment later it does its thing.
+    void Select(int row)
     {
-        var row = RowAt(index);
-        if (row == null) return;
-        bool hover = on && !hiding && state == State.In;
-        if (row.option != null) row.option.hovered = hover;
-        else row.hovered = hover;
+        if (!started || hiding || leaving || doSelectedAt >= 0f) return;
+        selected = row;
+        pageRows[page][row].text.color = teal;
+        doSelectedAt = Time.unscaledTime + selectDelay;
     }
 
-    Row RowAt(int index)
+    void DoSelected()
     {
-        if (pageRows == null || page >= pageRows.Length) return null;
-        var list = pageRows[page];
-        return index >= 0 && index < list.Count ? list[index] : null;
+        doSelectedAt = -1f;
+        Option option = pageRows[page][selected].option;
+        option.onSelected.Invoke();
+        if (option.goesBack && history.Count > 0) GoTo(history.Pop(), false);
+        else if (option.opensPage != "") OpenPage(option.opensPage);
     }
 
-    /// <summary>A slider's area was pressed: its knob follows the pointer until it lets go.</summary>
-    public void SliderPressed(int index, PointerEventData data)
-    {
-        var row = RowAt(index);
-        if (row == null || row.kind != RowKind.Slider || hiding || state != State.In) return;
-        row.dragger = data;
-    }
-
-    public void SliderReleased(int index, PointerEventData data)
-    {
-        if (pageRows == null) return;
-        foreach (var list in pageRows)
-            foreach (var row in list)
-                if (row.kind == RowKind.Slider && row.dragger != null && (data == null || row.dragger == data))
-                {
-                    row.dragger = null;
-                    PatternsAudio.Save();
-                }
-    }
-
-    static float GetVolume(int slider) => slider == 0 ? PatternsAudio.Master : PatternsAudio.Get((AudioChannel)(slider - 1));
-
-    static void SetVolume(int slider, float value)
-    {
-        value = Mathf.Round(value * 100f) / 100f;
-        if (Mathf.Approximately(value, GetVolume(slider))) return;
-        if (slider == 0) PatternsAudio.Master = value;
-        else PatternsAudio.Set((AudioChannel)(slider - 1), value);
-    }
-
-    /// <summary>Selects an option of the current page: it inverts and stays swung out; then it does its thing.</summary>
-    public void Select(int index)
-    {
-        var row = RowAt(index);
-        if (row == null || row.option == null || menuTime < 0f || hiding || state != State.In) return;
-        selected = index;
-        ApplyTexts();
-        fireAt = Time.unscaledTime + selectDelay;
-    }
-
-    void FireSelected()
-    {
-        var row = RowAt(selected);
-        if (row == null || row.option == null || hiding || state != State.In) return;
-        var o = row.option;
-        o.onSelected.Invoke();
-        if (o.goesBack && history.Count > 0) GoTo(history.Pop(), false);
-        else if (!string.IsNullOrEmpty(o.opensPage)) OpenPage(o.opensPage);
-    }
-
-    /// <summary>Flies the current page away to the left, then flies the page with this name in from the left.</summary>
+    // The rows fly away to the left, then the page with this name flies in.
     public void OpenPage(string pageName)
     {
         for (int p = 0; p < pages.Length; p++)
-            if (pages[p].name == pageName) { GoTo(p, true); return; }
-        Debug.LogWarning("GooMenu: no page called " + pageName, this);
+            if (pages[p].name == pageName) GoTo(p, true);
     }
 
     void GoTo(int target, bool remember)
     {
-        if (target == page || state == State.Out || hiding) return;
+        if (target == page || leaving || hiding) return;
         if (remember) history.Push(page);
         nextPage = target;
-        state = State.Out;
-        clock = 0f;
-        DisableInput(pageRows[page]);
-    }
-
-    void DisableInput(List<Row> list)
-    {
-        foreach (var row in list)
-        {
-            row.hovered = false;
-            row.dragger = null;
-            if (row.hitArea != null) row.hitArea.gameObject.SetActive(false);
-            if (row.option == null) continue;
-            row.option.hovered = false;
-            if (row.option.hitArea != null) row.option.hitArea.gameObject.SetActive(false);
-        }
-    }
-
-    /// <summary>Shrinks the rows away and fades the logo out (used when the experience starts).</summary>
-    public void Hide()
-    {
-        hiding = true;
-        if (pageRows != null)   // not built yet when hidden in the same frame it was shown
-            foreach (var list in pageRows) DisableInput(list);
+        leaving = true;
+        timer = 0f;
         PatternsAudio.Save();
     }
 
-    void ApplyTexts()
+    // Shrinks the rows away and fades out the logo (when the experience starts or the game is resumed).
+    public void Hide()
     {
-        if (pageRows == null) return;
-        var list = pageRows[page];
-        for (int i = 0; i < list.Count; i++)
-        {
-            var row = list[i];
-            if (row.option != null && row.option.text != null) row.option.text.color = i == selected ? teal : cream;
-            if (row.text != null) row.text.color = cream;
-        }
-        if (creditsText != null) creditsText.color = cream;
-        if (caption != null) caption.color = cream;
+        hiding = true;
+        PatternsAudio.Save();
     }
 
     // ---------- Every frame ----------
 
     void Update()
     {
-        if (pageRows == null) return;
-        float dt = Time.unscaledDeltaTime;   // real time, so it also works in the pause menu
+        float dt = Time.unscaledDeltaTime;   // real time, so it also moves in the pause menu (where time is stopped)
 
-        // Wait for the logo's letters to come together, then grow the menu in.
-        if (menuTime < 0f)
+        if (!started && LogoIsReady())
         {
-            bool videoThere = logoVideo != null && logoVideo.isPlaying && logoVideo.time >= menuAppearsAt;
-            bool videoMissing = logoVideo == null || (!logoVideo.isPlaying && Time.unscaledTime - startedAt > menuAppearsAt + 2f);
-            if (videoThere || videoMissing) { menuTime = 0f; clock = 0f; }
+            started = true;
+            timer = 0f;
         }
-        else
-        {
-            menuTime += dt;
-            clock += dt;
-        }
+        if (started) timer += dt;
         if (hiding) fade = Mathf.MoveTowards(fade, 0f, dt * 2.5f);
-        if (fireAt >= 0f && Time.unscaledTime >= fireAt)
-        {
-            fireAt = -1f;
-            FireSelected();
-        }
+        if (doSelectedAt >= 0f && Time.unscaledTime >= doSelectedAt && !hiding) DoSelected();
 
-        // The page has flown away: the next one comes in.
-        if (state == State.Out && clock > (pageRows[page].Count - 1) * flyStagger + flyTime)
+        List<Row> rows = pageRows[page];
+        if (leaving && timer > (rows.Count - 1) * flyStagger + flyTime)
         {
             flyIn = true;
             ShowPage(nextPage);
         }
 
-        var list = pageRows[page];
-        int n = list.Count;
-        float radius = pillHeight * 0.5f;
-        float gap = rowSpacing - pillHeight;
-        boxCount = bridgeCount = inkCount = 0;
-
-        float cursor = top + radius;   // top of the next row
-        for (int i = 0; i < n; i++)
-        {
-            var row = list[i];
-            // Grow in one after the other (and out, bottom first, when hiding), with a little wobble.
-            bool grow;
-            if (hiding) grow = fade > 0.1f + i * 0.6f / Mathf.Max(1, n - 1);
-            else if (state == State.Out) grow = clock < i * flyStagger + flyTime * 0.5f;
-            else grow = menuTime >= 0f && clock >= i * (flyIn ? flyStagger : appearStagger);
-            Spring(ref row.appear, ref row.appearVelocity, grow ? 1f : 0f, 9f, 0.45f, dt);
-            float a = Mathf.Max(0f, row.appear);
-
-            // Flying: away to the left, slow then fast; in from the left with a little goopy overshoot.
-            float u = Mathf.Clamp01((clock - i * flyStagger) / flyTime);
-            if (state == State.Out) row.fly = -flyDistance * u * u * u;
-            else if (flyIn && menuTime >= 0f) row.fly = -flyDistance * (1f - EaseOutBack(u));
-            else row.fly = 0f;
-
-            if (row.kind == RowKind.Pill)
-            {
-                var o = row.option;
-                bool swungOut = (o.hovered || i == selected) && !hiding && state == State.In;
-                Spring(ref o.shift, ref o.shiftVelocity, swungOut ? swing : 0f, swingSpeed, swingDamping, dt);
-                float width = Mathf.Max(minWidth, o.textWidth + padding * 2f);
-                row.hw = width * 0.5f;
-            }
-            row.restX = left + row.hw;
-            row.cy = cursor - row.hh;
-            cursor = row.cy - row.hh - gap;
-            float x = row.restX + row.fly + (row.option != null ? row.option.shift : 0f);
-            row.shape = new Vector4(x, row.cy, row.hw * a, row.hh * a);
-            AddBox(row.shape, row.corner * a, row.option != null && i == selected);
-
-            switch (row.kind)
-            {
-                case RowKind.Pill: LayoutOption(row, a); break;
-                case RowKind.Slider: LayoutSlider(row, a, dt); break;
-                default:
-                    if (row.credits) LayoutCredits(row, a, dt);
-                    else LayoutTextCard(row, a);
-                    break;
-            }
-            if (row.option == null && row.kind == RowKind.Card && pages[page].content == PageContent.Controls) LayoutHands(row, a, dt);
-        }
-
-        // The ball the top row hangs from: stays put through page changes; cream when the top option is selected.
-        bool ballThere = menuTime >= 0f && !(hiding && fade < 0.2f);
-        Spring(ref ballAppear, ref ballVelocity, ballThere ? 1f : 0f, 9f, 0.45f, dt);
-        var ball = new Vector2(left + ballOffset.x, top + ballOffset.y);
-        bool topSelected = selected == 0 && n > 0 && list[0].option != null;
-        balls[0] = new Vector4(ball.x, ball.y, ballRadius * Mathf.Max(0f, ballAppear), topSelected ? 1f : 0f);
-        for (int i = 1; i < MaxBalls; i++) balls[i] = Vector4.zero;
-
-        // Bridges. Each end is attached to a fixed spot of its row (or the ball), so moving rows stretch them.
-        if (n > 0)
-        {
-            var first = list[0];
-            float c = Mathf.Min(first.corner, first.hh);
-            var end = new Vector2(first.shape.x - first.shape.z + c + bridgeInset, first.shape.y + first.shape.w - c);
-            var restEnd = new Vector2(first.restX - first.hw + c + bridgeInset, first.cy + first.hh - c);
-            AddBridge(ball, end, Vector2.Distance(ball, restEnd), Mathf.Min(1f, first.appear), topSelected);
-        }
-        for (int i = 1; i < n; i++)
-        {
-            var lower = list[i]; var upper = list[i - 1];
-            float cl = Mathf.Min(lower.corner, lower.hh), cu = Mathf.Min(upper.corner, upper.hh);
-            for (int side = -1; side <= 1; side += 2)
-            {
-                // This end of the lower row, and the spot straight above it on the row above.
-                float along = side * (lower.hw - bridgeInset - cl * 0.6f);
-                var a = new Vector2(lower.shape.x + along, lower.shape.y + lower.shape.w - cl);
-                var restA = new Vector2(lower.restX + along, lower.cy + lower.hh - cl);
-                float onUpper = Mathf.Clamp(lower.restX + along - upper.restX, -upper.hw + cu, upper.hw - cu);
-                var b = new Vector2(upper.shape.x + onUpper, upper.shape.y - upper.shape.w + cu);
-                var restB = new Vector2(upper.restX + onUpper, upper.cy - upper.hh + cu);
-                AddBridge(a, b, Vector2.Distance(restA, restB), Mathf.Min(lower.appear, upper.appear), false);
-            }
-        }
-
-        // Underline under the end of the selected option's text.
-        var sel = RowAt(selected);
-        if (sel != null && sel.option != null)
-        {
-            var p = sel.shape;
-            float textLeft = p.x - sel.hw + padding;
-            float textRight = textLeft + sel.option.textWidth;
-            float grow = Mathf.Clamp01(sel.option.shift / Mathf.Max(0.01f, swing)) * Mathf.Clamp01(sel.appear);
-            float y = p.y - pillHeight * 0.27f;
-            AddInk(new Vector2(Mathf.Lerp(textRight, textRight - sel.option.textWidth * 0.42f, grow), y), new Vector2(textRight, y),
-                   pillHeight * 0.05f * grow, false, 1f);
-        }
-
+        boxCount = 0;
+        bridgeCount = 0;
+        inkCount = 0;
+        PlaceRows(dt);
+        PlaceBallAndBridges(dt);
+        DrawUnderline();
         SendToShader();
     }
 
-    void LayoutOption(Row row, float a)
+    bool LogoIsReady()
     {
-        var o = row.option;
-        var s = row.shape;
-        if (o.text != null)
+        if (logoVideo.isPlaying) return logoVideo.time >= menuAppearsAt;
+        return Time.unscaledTime - videoStartedAt > menuAppearsAt + 2f;   // the video doesn't play: don't wait for it forever
+    }
+
+    void PlaceRows(float dt)
+    {
+        List<Row> rows = pageRows[page];
+        int count = rows.Count;
+        PageContent content = pages[page].content;
+        float rowTop = top + pillHeight * 0.5f;
+
+        for (int i = 0; i < count; i++)
         {
-            o.text.rectTransform.localPosition = ToClip(new Vector2(s.x - row.hw + padding, row.cy));
-            o.text.alpha = Mathf.Clamp01(a * 1.5f - 0.5f) * fade;
+            Row row = rows[i];
+
+            // Grow in one after the other, shrink away when the page leaves or the menu hides (bottom row first).
+            bool there;
+            if (hiding) there = fade > 0.1f + i * 0.6f / Mathf.Max(1, count - 1);
+            else if (leaving) there = timer < i * flyStagger + flyTime * 0.5f;
+            else there = started && timer >= i * (flyIn ? flyStagger : appearStagger);
+            Spring(ref row.size, ref row.sizeSpeed, there ? 1f : 0f, 9f, 0.45f, dt);
+            float size = Mathf.Max(0f, row.size);
+
+            // Fly away to the left (slow, then fast), or in from the left with a little goopy overshoot.
+            float t = Mathf.Clamp01((timer - i * flyStagger) / flyTime);
+            if (leaving) row.fly = -flyDistance * t * t * t;
+            else if (flyIn && started) row.fly = -flyDistance * (1f - EaseOutBack(t));
+            else row.fly = 0f;
+
+            // Options swing out to the right while you point at them, and stay out once picked.
+            if (row.option != null)
+            {
+                bool swingOut = (row.area.hovered || i == selected) && !hiding && !leaving;
+                Spring(ref row.swing, ref row.swingSpeed, swingOut ? swing : 0f, swingSpeed, swingDamping, dt);
+            }
+
+            // Stack the rows under each other, with a thin line between them.
+            row.x = left + row.halfWidth;
+            row.y = rowTop - row.halfHeight;
+            rowTop = row.y - row.halfHeight - (rowSpacing - pillHeight);
+            row.shape = new Vector4(row.x + row.fly + row.swing, row.y, row.halfWidth * size, row.halfHeight * size);
+            bool cream = row.option != null && i == selected;
+            AddBox(row.shape, row.corner * size, cream);
+
+            if (row.option != null) PlaceOption(row, i, size);
+            else if (row.slider >= 0) PlaceSlider(row, size, dt);
+            else if (content == PageContent.Credits) PlaceCredits(row, size, dt);
+            else PlaceTextCard(row, size);
+            if (content == PageContent.Controls && i == 0) PlaceHands(row, size, dt);
         }
-        if (o.hitArea != null)
+    }
+
+    void PlaceOption(Row row, int index, float size)
+    {
+        row.text.rectTransform.localPosition = OnCanvas(row.shape.x - row.halfWidth + padding, row.y);
+        row.text.alpha = Mathf.Clamp01(size * 1.5f - 0.5f) * fade;
+
+        row.area.transform.localPosition = OnCanvas(row.shape.x, row.y);
+        row.area.GetComponent<RectTransform>().sizeDelta = new Vector2(row.halfWidth * 2f + swing, pillHeight) * canvasScale;   // a bit wider, so it stays hovered while it swings
+        SetClickable(row.area, size);
+        if (row.area.clicked)
         {
-            o.hitArea.localPosition = ToClip(new Vector2(s.x, row.cy));
-            o.hitArea.sizeDelta = new Vector2(row.hw * 2f + swing, pillHeight) * canvasScale;   // a bit wider, so the swing doesn't lose the hover
-            SetClickable(o.hitArea, a);
+            row.area.clicked = false;
+            Select(index);
         }
     }
 
-    void SetClickable(RectTransform hit, float a)
+    // You can only point at a row once it has grown in, and not while the page is leaving.
+    void SetClickable(MenuHitArea area, float size)
     {
-        bool clickable = state == State.In && !hiding && a > 0.6f;
-        if (hit.gameObject.activeSelf != clickable) hit.gameObject.SetActive(clickable);
+        bool clickable = !leaving && !hiding && size > 0.6f;
+        if (area.gameObject.activeSelf != clickable) area.gameObject.SetActive(clickable);
     }
 
-    void LayoutTextCard(Row row, float a)
+    void PlaceTextCard(Row row, float size)
     {
-        if (row.text == null) return;
-        row.text.rectTransform.localPosition = ToClip(new Vector2(row.shape.x, row.shape.y));
-        row.text.alpha = Mathf.Clamp01(a * 2f - 1f) * fade;
+        row.text.rectTransform.localPosition = OnCanvas(row.shape.x, row.shape.y);
+        row.text.alpha = Mathf.Clamp01(size * 2f - 1f) * fade;
     }
 
-    // A volume slider: its name and percentage, a track, the filled part and a knob. Dragged with the pointer.
-    void LayoutSlider(Row row, float a, float dt)
+    // A volume slider: its name and percentage, a track, the filled part and a knob. Point at it and hold the trigger to drag.
+    void PlaceSlider(Row row, float size, float dt)
     {
-        var s = row.shape;
-        float trackLeft = s.x - row.hw + padding, trackRight = s.x + row.hw - padding;
-        float trackY = row.cy - row.hh + 0.12f;
+        float trackLeft = row.shape.x - row.halfWidth + padding;
+        float trackRight = row.shape.x + row.halfWidth - padding;
+        float trackY = row.y - row.halfHeight + 0.12f;
 
-        if (row.dragger != null && TryPointerOnMenu(row.dragger, out var point))
-            SetVolume(row.slider, Mathf.InverseLerp(trackLeft, trackRight, point.x));
+        // Held: the knob goes where the pointer's ray hits the menu.
+        if (row.area.GetRay(out Vector3 from, out Vector3 direction))
+        {
+            Plane menuPlane = new Plane(transform.forward, transform.position);
+            if (menuPlane.Raycast(new Ray(from, direction), out float distance))
+            {
+                Vector3 point = transform.InverseTransformPoint(from + direction * distance);
+                SetVolume(row.slider, Mathf.InverseLerp(trackLeft, trackRight, point.x));
+            }
+        }
         float value = GetVolume(row.slider);
 
-        if (row.text != null)
-        {
-            row.text.text = SliderNames[row.slider] + ": " + Mathf.RoundToInt(value * 100f) + "%";
-            row.text.rectTransform.localPosition = ToClip(new Vector2(s.x - row.hw + padding, row.cy + row.hh - 0.07f));
-            row.text.alpha = Mathf.Clamp01(a * 2f - 1f) * fade;
-        }
-        if (row.hitArea != null)
-        {
-            row.hitArea.localPosition = ToClip(new Vector2(s.x, row.cy));
-            row.hitArea.sizeDelta = new Vector2(row.hw * 2f, row.hh * 2f) * canvasScale;
-            SetClickable(row.hitArea, a);
-        }
+        row.text.text = sliderNames[row.slider] + ": " + Mathf.RoundToInt(value * 100f) + "%";
+        row.text.rectTransform.localPosition = OnCanvas(trackLeft, row.y + row.halfHeight - 0.07f);
+        row.text.alpha = Mathf.Clamp01(size * 2f - 1f) * fade;
 
-        bool active = row.hovered || row.dragger != null;
-        Spring(ref row.knob, ref row.knobVelocity, active ? 1f : 0f, 14f, 0.5f, dt);
-        float shown = Mathf.Clamp01(a * 2f - 1f);
+        row.area.transform.localPosition = OnCanvas(row.shape.x, row.y);
+        row.area.GetComponent<RectTransform>().sizeDelta = new Vector2(row.halfWidth * 2f, row.halfHeight * 2f) * canvasScale;
+        SetClickable(row.area, size);
+
+        bool pointedAt = row.area.hovered || row.area.holder != null;
+        Spring(ref row.knob, ref row.knobSpeed, pointedAt ? 1f : 0f, 14f, 0.5f, dt);
+        float shown = Mathf.Clamp01(size * 2f - 1f);
         float knobX = Mathf.Lerp(trackLeft, trackRight, value);
-        AddInk(new Vector2(trackLeft, trackY), new Vector2(trackRight, trackY), trackRadius, true, 0.3f * shown);
-        AddInk(new Vector2(trackLeft, trackY), new Vector2(knobX, trackY), trackRadius, true, shown);
+        AddInk(new Vector2(trackLeft, trackY), new Vector2(trackRight, trackY), trackRadius, true, 0.3f * shown);   // the track
+        AddInk(new Vector2(trackLeft, trackY), new Vector2(knobX, trackY), trackRadius, true, shown);               // the filled part
         AddInk(new Vector2(knobX, trackY), new Vector2(knobX, trackY), knobRadius * (1f + 0.3f * row.knob) * shown, true, shown);
     }
 
-    // Places the credits text inside the card and rolls it up slowly, starting over once it has all gone by.
-    void LayoutCredits(Row row, float a, float dt)
+    float GetVolume(int slider)
     {
-        if (creditsViewport == null) return;
-        var s = row.shape;
-        creditsViewport.localPosition = ToClip(new Vector2(s.x, s.y));
-        creditsViewport.sizeDelta = new Vector2(Mathf.Max(0f, s.z - cardPadding), Mathf.Max(0f, s.w - cardPadding * 0.6f)) * 2f * canvasScale;
-        creditsText.alpha = Mathf.Clamp01(a * 2f - 1f) * fade;
+        if (slider == 0) return PatternsAudio.GetMaster();
+        return PatternsAudio.Get((AudioChannel)(slider - 1));
+    }
+
+    void SetVolume(int slider, float value)
+    {
+        value = Mathf.Round(value * 100f) / 100f;   // whole percentages
+        if (value == GetVolume(slider)) return;
+        if (slider == 0) PatternsAudio.SetMaster(value);
+        else PatternsAudio.Set((AudioChannel)(slider - 1), value);
+    }
+
+    // The credits text rolls up slowly inside its card, and starts over once it has all gone by.
+    void PlaceCredits(Row row, float size, float dt)
+    {
+        creditsViewport.localPosition = OnCanvas(row.shape.x, row.shape.y);
+        creditsViewport.sizeDelta = new Vector2(Mathf.Max(0f, row.shape.z - cardPadding), Mathf.Max(0f, row.shape.w - cardPadding * 0.6f)) * 2f * canvasScale;
+        creditsText.alpha = Mathf.Clamp01(size * 2f - 1f) * fade;
 
         creditsTime += dt;
         float viewHeight = (creditsHeight - cardPadding * 1.2f) * canvasScale;
-        float textHeight = creditsContent.sizeDelta.y;
+        float textHeight = creditsText.rectTransform.sizeDelta.y;
         float rolled = Mathf.Max(0f, creditsTime - creditsWait) * creditsSpeed * canvasScale;
-        // The first time it starts at the top; after that the credits come in again from the bottom.
-        float offset = rolled < textHeight ? rolled : ((rolled - textHeight) % (textHeight + viewHeight)) - viewHeight;
+        float offset = rolled;
+        // After the first time, the credits come in again from the bottom.
+        if (rolled > textHeight) offset = (rolled - textHeight) % (textHeight + viewHeight) - viewHeight;
         if (textHeight <= viewHeight) offset = 0f;
-        creditsContent.anchoredPosition = new Vector2(0f, offset);
+        creditsText.rectTransform.anchoredPosition = new Vector2(0f, offset);
     }
 
-    // The two blue hands next to the controls card: they squeeze (grab), hold, and let go (drop), over and over.
-    void LayoutHands(Row card, float a, float dt)
+    // The two hands next to the controls text: they squeeze (grab), hold, and let go (drop), over and over.
+    void PlaceHands(Row card, float size, float dt)
     {
-        if (hands == null) return;
         handsTime += dt;
-        float t = (handsTime % gripCycle) / gripCycle;
-        // Open, squeeze, hold, let go.
-        float grip = t < 0.25f ? 0f : t < 0.35f ? Smooth((t - 0.25f) / 0.1f) : t < 0.75f ? 1f : t < 0.85f ? 1f - Smooth((t - 0.75f) / 0.1f) : 0f;
+        float t = (handsTime % gripCycle) / gripCycle;   // 0 to 1 through one grab
+        float grip;
+        if (t < 0.25f) grip = 0f;                                              // open
+        else if (t < 0.35f) grip = Mathf.SmoothStep(0f, 1f, (t - 0.25f) / 0.1f);   // squeezing
+        else if (t < 0.75f) grip = 1f;                                         // holding
+        else if (t < 0.85f) grip = Mathf.SmoothStep(1f, 0f, (t - 0.75f) / 0.1f);   // letting go
+        else grip = 0f;
         bool grabbing = t >= 0.25f && t < 0.75f;
 
         for (int i = 0; i < 2; i++)
         {
-            var hand = hands[i];
             float x = handsCentre.x + (i == 0 ? -0.5f : 0.5f) * handsApart + card.fly;
-            var scale = handScales[i] * Mathf.Max(0.001f, a);
-            hand.localScale = scale;
-            // Placed by its middle, not its pivot.
-            hand.localPosition = new Vector3(x, handsCentre.y, -0.3f) - hand.localRotation * Vector3.Scale(handCentres[i], scale);
-            if (handAnimators[i] != null)
+            Vector3 scale = handScales[i] * Mathf.Max(0.001f, size);
+            hands[i].localScale = scale;
+            // Put the hand down by its middle, not by its wrist.
+            hands[i].localPosition = new Vector3(x, handsCentre.y, -0.3f) - hands[i].localRotation * Vector3.Scale(handMiddles[i], scale);
+            handAnimators[i].SetFloat("Grip", grip);
+            handAnimators[i].SetFloat("Trigger", 0f);
+        }
+
+        // The caption under the hands: cream on teal, and the other way round while grabbing (like a picked option).
+        float y = handsCentre.y - handSize * 0.58f;
+        caption.text = grabbing ? grabCaption : dropCaption;
+        caption.color = grabbing ? teal : cream;
+        caption.alpha = Mathf.Clamp01(size * 2f - 1f) * fade;
+        caption.rectTransform.localPosition = OnCanvas(handsCentre.x + card.fly, y);
+        caption.ForceMeshUpdate();
+        float halfWidth = caption.GetPreferredValues(caption.text).x / canvasScale * 0.5f + padding;
+        AddBox(new Vector4(handsCentre.x + card.fly, y, halfWidth * size, pillHeight * 0.5f * size), pillHeight * 0.5f * size, grabbing);
+    }
+
+    // The ball the top row hangs from, and the goo strings between the rows.
+    // Each end of a string is stuck to its row, so when a row moves its strings stretch (and snap if pulled too far).
+    void PlaceBallAndBridges(float dt)
+    {
+        List<Row> rows = pageRows[page];
+        bool ballThere = started && !(hiding && fade < 0.2f);
+        Spring(ref ball, ref ballSpeed, ballThere ? 1f : 0f, 9f, 0.45f, dt);
+        Vector2 ballCentre = new Vector2(left + ballOffset.x, top + ballOffset.y);
+        bool topPicked = selected == 0;   // then the ball is cream too
+        balls[0] = new Vector4(ballCentre.x, ballCentre.y, ballRadius * Mathf.Max(0f, ball), topPicked ? 1f : 0f);
+        if (rows.Count == 0) return;
+
+        // The ball to the top-left of the first row.
+        Row first = rows[0];
+        float corner = Mathf.Min(first.corner, first.halfHeight);
+        Vector2 end = new Vector2(first.shape.x - first.shape.z + corner + bridgeInset, first.shape.y + first.shape.w - corner);
+        Vector2 restEnd = new Vector2(first.x - first.halfWidth + corner + bridgeInset, first.y + first.halfHeight - corner);
+        AddBridge(ballCentre, end, Vector2.Distance(ballCentre, restEnd), Mathf.Min(1f, first.size), topPicked);
+
+        // Two strings from every row to the row above it: one near each end.
+        for (int i = 1; i < rows.Count; i++)
+        {
+            Row lower = rows[i];
+            Row upper = rows[i - 1];
+            float lowerCorner = Mathf.Min(lower.corner, lower.halfHeight);
+            float upperCorner = Mathf.Min(upper.corner, upper.halfHeight);
+            for (int side = -1; side <= 1; side += 2)
             {
-                handAnimators[i].SetFloat("Grip", grip);
-                handAnimators[i].SetFloat("Trigger", 0f);
+                float along = side * (lower.halfWidth - bridgeInset - lowerCorner * 0.6f);
+                Vector2 bottomEnd = new Vector2(lower.shape.x + along, lower.shape.y + lower.shape.w - lowerCorner);
+                Vector2 bottomRest = new Vector2(lower.x + along, lower.y + lower.halfHeight - lowerCorner);
+                // Straight above it on the upper row (but not past its ends).
+                float onUpper = Mathf.Clamp(lower.x + along - upper.x, -upper.halfWidth + upperCorner, upper.halfWidth - upperCorner);
+                Vector2 topEnd = new Vector2(upper.shape.x + onUpper, upper.shape.y - upper.shape.w + upperCorner);
+                Vector2 topRest = new Vector2(upper.x + onUpper, upper.y - upper.halfHeight + upperCorner);
+                AddBridge(bottomEnd, topEnd, Vector2.Distance(bottomRest, topRest), Mathf.Min(lower.size, upper.size), false);
             }
         }
-
-        if (caption != null)
-        {
-            caption.text = grabbing ? grabCaption : dropCaption;
-            float y = handsCentre.y - handSize * 0.58f;
-            caption.rectTransform.localPosition = ToClip(new Vector2(handsCentre.x + card.fly, y));
-            caption.color = grabbing ? teal : cream;
-            caption.alpha = Mathf.Clamp01(a * 2f - 1f) * fade;
-            // A pill behind it: teal while letting go, cream while grabbing (like a selected option).
-            caption.ForceMeshUpdate();
-            float halfWidth = caption.GetPreferredValues(caption.text).x / canvasScale * 0.5f + padding;
-            var box = new Vector4(handsCentre.x + card.fly, y, halfWidth * a, pillHeight * 0.5f * a);
-            AddBox(box, pillHeight * 0.5f * a, grabbing);
-        }
     }
 
-    static float Smooth(float u) { u = Mathf.Clamp01(u); return u * u * (3f - 2f * u); }
-
-    // Where a pointer's ray meets the menu's plane, in local units.
-    bool TryPointerOnMenu(PointerEventData data, out Vector2 point)
+    // A line under the end of the picked option's text, growing as it swings out.
+    void DrawUnderline()
     {
-        point = Vector2.zero;
-        if (!MenuWindow.TryGetRay(data, out var origin, out var direction)) return false;
-        var plane = new Plane(transform.forward, transform.position);
-        if (!plane.Raycast(new Ray(origin, direction), out float distance)) return false;
-        point = transform.InverseTransformPoint(origin + direction * distance);
-        return true;
+        if (selected < 0) return;
+        Row row = pageRows[page][selected];
+        float textLeft = row.shape.x - row.halfWidth + padding;
+        float textRight = textLeft + row.textWidth;
+        float grow = Mathf.Clamp01(row.swing / swing) * Mathf.Clamp01(row.size);
+        float y = row.shape.y - pillHeight * 0.27f;
+        float lineStart = Mathf.Lerp(textRight, textRight - row.textWidth * 0.42f, grow);
+        AddInk(new Vector2(lineStart, y), new Vector2(textRight, y), pillHeight * 0.05f * grow, false, 1f);
     }
 
-    // ---------- Shapes for the shader ----------
+    // ---------- The shapes for the shader ----------
 
-    void AddBox(Vector4 shape, float corner, bool front)
+    void AddBox(Vector4 shape, float corner, bool cream)
     {
-        if (boxCount >= MaxBoxes) return;
+        if (boxCount == boxes.Length) return;
         boxes[boxCount] = shape;
-        boxInfo[boxCount] = new Vector4(corner, front ? 1f : 0f, 0f, 0f);
+        boxInfo[boxCount] = new Vector4(corner, cream ? 1f : 0f, 0f, 0f);
         boxCount++;
     }
 
-    void AddInk(Vector2 a, Vector2 b, float radius, bool light, float opacity)
+    // A line drawn on top (the slider and the underline): light = cream, otherwise teal.
+    void AddInk(Vector2 from, Vector2 to, float radius, bool light, float opacity)
     {
-        if (inkCount >= MaxInks) return;
-        inks[inkCount] = new Vector4(a.x, a.y, b.x, b.y);
+        if (inkCount == inks.Length) return;
+        inks[inkCount] = new Vector4(from.x, from.y, to.x, to.y);
         inkInfo[inkCount] = new Vector4(radius, light ? 1f : 0f, opacity, 0f);
         inkCount++;
     }
 
-    // A goo strand between two points; it thins out when stretched and snaps when pulled much longer than it was.
-    void AddBridge(Vector2 a, Vector2 b, float rest, float shown, bool front)
+    // A goo string: it gets thinner when stretched, and snaps when it's much longer than it was.
+    void AddBridge(Vector2 from, Vector2 to, float restLength, float shown, bool cream)
     {
-        if (bridgeCount >= MaxBridges) return;
-        float length = Vector2.Distance(a, b);
-        rest = Mathf.Max(0.05f, rest);
-        float thin = Mathf.Clamp(Mathf.Sqrt(rest / Mathf.Max(rest, length)), 0.45f, 1f);
-        float snap = 1f - Mathf.Clamp01((length / rest - 2.6f) / 0.8f);
-        bridges[bridgeCount] = new Vector4(a.x, a.y, b.x, b.y);
-        bridgeInfo[bridgeCount] = new Vector4(bridgeRadius * thin * snap * Mathf.Clamp01(shown), front ? 1f : 0f, 0f, 0f);
+        if (bridgeCount == bridges.Length) return;
+        float length = Vector2.Distance(from, to);
+        restLength = Mathf.Max(0.05f, restLength);
+        float thin = Mathf.Clamp(Mathf.Sqrt(restLength / Mathf.Max(restLength, length)), 0.45f, 1f);
+        float snap = 1f - Mathf.Clamp01((length / restLength - 2.6f) / 0.8f);
+        bridges[bridgeCount] = new Vector4(from.x, from.y, to.x, to.y);
+        bridgeInfo[bridgeCount] = new Vector4(bridgeRadius * thin * snap * Mathf.Clamp01(shown), cream ? 1f : 0f, 0f, 0f);
         bridgeCount++;
     }
 
     void SendToShader()
     {
-        for (int i = boxCount; i < MaxBoxes; i++) { boxes[i] = Vector4.zero; boxInfo[i] = Vector4.zero; }
-        for (int i = bridgeCount; i < MaxBridges; i++) { bridges[i] = Vector4.zero; bridgeInfo[i] = Vector4.zero; }
-        for (int i = inkCount; i < MaxInks; i++) { inks[i] = Vector4.zero; inkInfo[i] = Vector4.zero; }
-        if (goo != null)
-        {
-            var t = goo.transform;
-            goo.GetPropertyBlock(block);
-            block.SetVector("_Rect", new Vector4(t.localPosition.x, t.localPosition.y, t.localScale.x, t.localScale.y));
-            block.SetVectorArray("_Boxes", boxes);
-            block.SetVectorArray("_BoxInfo", boxInfo);
-            block.SetFloat("_BoxCount", boxCount);
-            block.SetVectorArray("_Balls", balls);
-            block.SetFloat("_BallCount", 1f);
-            block.SetVectorArray("_Bridges", bridges);
-            block.SetVectorArray("_BridgeInfo", bridgeInfo);
-            block.SetFloat("_BridgeCount", bridgeCount);
-            block.SetVectorArray("_Inks", inks);
-            block.SetVectorArray("_InkInfo", inkInfo);
-            block.SetFloat("_InkCount", inkCount);
-            block.SetVector("_Clip", new Vector4(clipCentre.x, clipCentre.y, clipHalf.x, clipHalf.y));
-            block.SetColor("_BackColor", teal);
-            block.SetColor("_FrontColor", cream);
-            block.SetColor("_InkColor", teal);
-            block.SetFloat("_Goo", gooeyness);
-            block.SetFloat("_PillGoo", pillGooeyness);
-            block.SetFloat("_Alpha", fade);
-            goo.SetPropertyBlock(block);
-        }
+        goo.GetPropertyBlock(gooBlock);
+        Transform quad = goo.transform;
+        gooBlock.SetVector("_Rect", new Vector4(quad.localPosition.x, quad.localPosition.y, quad.localScale.x, quad.localScale.y));
+        gooBlock.SetVectorArray("_Boxes", boxes);
+        gooBlock.SetVectorArray("_BoxInfo", boxInfo);
+        gooBlock.SetFloat("_BoxCount", boxCount);
+        gooBlock.SetVectorArray("_Balls", balls);
+        gooBlock.SetFloat("_BallCount", 1f);
+        gooBlock.SetVectorArray("_Bridges", bridges);
+        gooBlock.SetVectorArray("_BridgeInfo", bridgeInfo);
+        gooBlock.SetFloat("_BridgeCount", bridgeCount);
+        gooBlock.SetVectorArray("_Inks", inks);
+        gooBlock.SetVectorArray("_InkInfo", inkInfo);
+        gooBlock.SetFloat("_InkCount", inkCount);
+        gooBlock.SetVector("_Clip", new Vector4(clipCentre.x, clipCentre.y, clipHalf.x, clipHalf.y));
+        gooBlock.SetColor("_BackColor", teal);
+        gooBlock.SetColor("_FrontColor", cream);
+        gooBlock.SetColor("_InkColor", teal);
+        gooBlock.SetFloat("_Goo", gooeyness);
+        gooBlock.SetFloat("_PillGoo", pillGooeyness);
+        gooBlock.SetFloat("_Alpha", fade);
+        goo.SetPropertyBlock(gooBlock);
+
         if (logo != null)
         {
             logo.GetPropertyBlock(logoBlock);
@@ -1005,24 +872,20 @@ public class GooMenu : MonoBehaviour
         }
     }
 
-    static float EaseOutBack(float u)
+    // ---------- Motion ----------
+
+    // Goes past 1 a little and comes back (for flying in).
+    static float EaseOutBack(float t)
     {
-        const float c = 1.4f;
-        float v = u - 1f;
-        return 1f + (c + 1f) * v * v * v + c * v * v;
+        float v = t - 1f;
+        return 1f + 2.4f * v * v * v + 1.4f * v * v;
     }
 
-    // A damped spring: 'frequency' is how fast it moves, 'damping' below 1 lets it overshoot a little.
-    // Stepped in small pieces so a long frame (a hitch) can't make it fly off.
-    static void Spring(ref float value, ref float velocity, float target, float frequency, float damping, float dt)
+    // Moves a value towards a target like a spring: 'speed' is how fast, a 'damping' below 1 overshoots a bit.
+    static void Spring(ref float value, ref float velocity, float target, float speed, float damping, float dt)
     {
-        dt = Mathf.Min(dt, 0.1f);
-        int steps = Mathf.Max(1, Mathf.CeilToInt(dt / 0.005f));
-        float step = dt / steps, w = frequency;
-        for (int i = 0; i < steps; i++)
-        {
-            velocity += (w * w * (target - value) - 2f * damping * w * velocity) * step;
-            value += velocity * step;
-        }
+        dt = Mathf.Min(dt, 1f / 30f);   // a long frame (a hitch) can't make it fly off
+        velocity += (speed * speed * (target - value) - 2f * damping * speed * velocity) * dt;
+        value += velocity * dt;
     }
 }

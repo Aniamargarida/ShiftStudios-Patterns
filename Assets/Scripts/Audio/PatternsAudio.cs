@@ -1,96 +1,74 @@
-using System;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
-/// <summary>The kinds of sound the player can turn up or down separately (Options > Audio, and the pause menu).</summary>
+// The kinds of sound the player can turn up or down separately (the Audio page in the main and pause menu).
 public enum AudioChannel { Music, Voice, Ambient, Effects }
 
-/// <summary>
-/// The player's volume settings: a master volume plus one per <see cref="AudioChannel"/>, saved between sessions.
-/// They drive the mixer in Resources/PatternsMixer (groups Music, Voice, Ambient, Effects under Master).
-/// Every AudioSource should play through one of those groups: set its Output in the Inspector, or add an
-/// <see cref="AudioCategory"/> to it. Scripts can keep fading their sources' own volume; the mixer applies the
-/// player's setting on top. The master volume also sets AudioListener.volume, so sources without a group still follow it.
-/// </summary>
+// The player's volume settings: a master volume and one for each AudioChannel, saved between sessions.
+// They turn the groups of the mixer in Resources/PatternsMixer up and down (Music, Voice, Ambient and Effects,
+// under Master). So every AudioSource should play through one of those groups: set its Output in the Inspector,
+// or put an AudioCategory on it. The master volume also sets the AudioListener volume, so sources without a group follow it too.
 public static class PatternsAudio
 {
-    const string Prefix = "Patterns.Volume.";
-    const string MixerResource = "PatternsMixer";
-    public const float DefaultVolume = 1f;
-
-    /// <summary>Fired when any volume changes.</summary>
-    public static event Action Changed;
-
     static AudioMixer mixer;
-    static bool loaded;
 
-    /// <summary>The game's mixer (Resources/PatternsMixer).</summary>
-    public static AudioMixer Mixer
+    // Runs by itself when the game starts.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Begin()
     {
-        get
-        {
-            if (!loaded)
-            {
-                loaded = true;
-                mixer = Resources.Load<AudioMixer>(MixerResource);
-                if (mixer == null) Debug.LogWarning("[PatternsAudio] Resources/" + MixerResource + " is missing; only the master volume works.");
-            }
-            return mixer;
-        }
+        mixer = Resources.Load<AudioMixer>("PatternsMixer");
+        Apply();
+        SceneManager.sceneLoaded += (scene, mode) => Apply();   // the mixer sometimes ignores values set too early in a scene
     }
 
-    /// <summary>The mixer group for one kind of sound (null if the mixer is missing).</summary>
     public static AudioMixerGroup Group(AudioChannel channel)
     {
-        var m = Mixer;
-        if (m == null) return null;
-        var groups = m.FindMatchingGroups("Master/" + channel);
-        return groups.Length > 0 ? groups[0] : null;
+        if (mixer == null) mixer = Resources.Load<AudioMixer>("PatternsMixer");
+        return mixer.FindMatchingGroups("Master/" + channel)[0];
     }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void ApplyOnStart()
+    // Volumes go from 0 to 1.
+    public static float GetMaster()
     {
-        ApplyAll();
-        // Setting mixer values too early in a scene's life is sometimes ignored, so apply again on every scene load.
-        SceneManager.sceneLoaded += (scene, mode) => ApplyAll();
+        return PlayerPrefs.GetFloat("Patterns.Volume.Master", 1f);
     }
 
-    /// <summary>Volume of everything, 0..1.</summary>
-    public static float Master
+    public static void SetMaster(float volume)
     {
-        get => PlayerPrefs.GetFloat(Prefix + "Master", DefaultVolume);
-        set
-        {
-            PlayerPrefs.SetFloat(Prefix + "Master", Mathf.Clamp01(value));
-            ApplyAll();
-            Changed?.Invoke();
-        }
+        PlayerPrefs.SetFloat("Patterns.Volume.Master", Mathf.Clamp01(volume));
+        Apply();
     }
 
-    /// <summary>Volume of one kind of sound, 0..1 (on top of the master volume).</summary>
-    public static float Get(AudioChannel channel) => PlayerPrefs.GetFloat(Prefix + channel, DefaultVolume);
-
-    public static void Set(AudioChannel channel, float value)
+    public static float Get(AudioChannel channel)
     {
-        PlayerPrefs.SetFloat(Prefix + channel, Mathf.Clamp01(value));
-        ApplyAll();
-        Changed?.Invoke();
+        return PlayerPrefs.GetFloat("Patterns.Volume." + channel, 1f);
     }
 
-    /// <summary>Writes the settings to disk (done when a menu closes; PlayerPrefs also saves on quit).</summary>
-    public static void Save() => PlayerPrefs.Save();
-
-    static void ApplyAll()
+    public static void Set(AudioChannel channel, float volume)
     {
-        AudioListener.volume = Master;
-        var m = Mixer;
-        if (m == null) return;
-        foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
-            m.SetFloat(channel + "Volume", ToDecibels(Get(channel)));
+        PlayerPrefs.SetFloat("Patterns.Volume." + channel, Mathf.Clamp01(volume));
+        Apply();
     }
 
-    // Slider value (0..1) to mixer decibels: 1 = 0 dB, 0.5 = -6 dB, 0 = silent.
-    static float ToDecibels(float volume) => volume <= 0.0001f ? -80f : Mathf.Max(-80f, 20f * Mathf.Log10(volume));
+    // Writes the settings to disk (when a menu closes; Unity also does it when the game quits).
+    public static void Save()
+    {
+        PlayerPrefs.Save();
+    }
+
+    static void Apply()
+    {
+        AudioListener.volume = GetMaster();
+        if (mixer == null) return;
+        foreach (AudioChannel channel in System.Enum.GetValues(typeof(AudioChannel)))
+            mixer.SetFloat(channel + "Volume", ToDecibels(Get(channel)));
+    }
+
+    // The mixer works in decibels: 1 = 0 dB, 0.5 = -6 dB, 0 = silent (-80 dB).
+    static float ToDecibels(float volume)
+    {
+        if (volume <= 0.0001f) return -80f;
+        return Mathf.Max(-80f, 20f * Mathf.Log10(volume));
+    }
 }
