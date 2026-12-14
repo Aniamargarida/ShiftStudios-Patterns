@@ -742,6 +742,168 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1234694430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1234694433}
+  - component: {fileID: 1234694432}
+  - component: {fileID: 1234694431}
+  m_Layer: 0
+  m_Name: Inner Voice
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1234694431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234694430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c635f14488614060b49fde18797cd7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightVoice
+  voice: {fileID: 1234694432}
+  flow: {fileID: 1882432123}
+  headphones: {fileID: 1305381051}
+  cdPlayer: {fileID: 424304450}
+  thoughts:
+  - {fileID: 8300000, guid: a6f07f7a1b4f847e9b2435322f1cb2e4, type: 3}
+  - {fileID: 8300000, guid: dcb37025648d0448b90866b291e66db7, type: 3}
+  - {fileID: 8300000, guid: 22d28aeda546741f0916d67b0fb6198e, type: 3}
+  - {fileID: 8300000, guid: 198a0f0d02d32448da898ce30ec92a6b, type: 3}
+  pauses:
+  - 3
+  - 4
+  - 3
+  - 2
+  waitBeforeHint: 15
+  lookAtNotes: {fileID: 8300000, guid: bf8a9bc4cd9cf4523ab06f205a3ed22a, type: 3}
+  musicWillHelp: {fileID: 8300000, guid: 698055711a95343559eb8d4009796ae2, type: 3}
+  tooQuiet: {fileID: 8300000, guid: 8b4782c35ce5d4932ac8a98a48ce6bd0, type: 3}
+  tooLoud: {fileID: 8300000, guid: 5ae56e716c77b4863a10ed7851e507df, type: 3}
+  perfect: {fileID: 8300000, guid: 68d4c37fdb399451cb9bd7b45475b29e, type: 3}
+--- !u!82 &1234694432
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234694430}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -2453930602103662306, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1234694433
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234694430}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1882432126}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1305381050
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1548,10 +1710,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SleepSceneFlow
   blink: {fileID: 1882432124}
-  tryingToSleepDuration: 45
+  tryingToSleepDuration: 54
   onTryingToSleep:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1234694431}
+        m_TargetAssemblyTypeName: NightVoice, Assembly-CSharp
+        m_MethodName: StartThoughts
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   notebook: {fileID: 670572674}
   notebookGlow: {fileID: 670572673}
   lockNotebookUntilGlow: 1
@@ -1567,7 +1741,19 @@ MonoBehaviour:
   lockHeadphonesUntilReady: 0
   onMusicStarted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1234694431}
+        m_TargetAssemblyTypeName: NightVoice, Assembly-CSharp
+        m_MethodName: StopThoughts
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   lockPlayerWhenAsleep: 1
   onFellAsleep:
     m_PersistentCalls:
@@ -1633,7 +1819,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1234694433}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1897298482
@@ -1916,6 +2103,50 @@ PrefabInstance:
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 2312809403950622217, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: valueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: valueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1234694431}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1234694431}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: valueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: valueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: VolumeChanged
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: KnobLetGo
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: valueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: NightVoice, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285297250626997633, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: NightVoice, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
