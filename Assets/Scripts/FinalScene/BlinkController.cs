@@ -51,19 +51,13 @@ public class BlinkController : MonoBehaviour
     public UnityEvent onEyesClosedForever = new UnityEvent();
 
     public State CurrentState { get; private set; } = State.Awake;
-    /// <summary>How many slow blinks have started.</summary>
-    public int SlowBlinksDone { get; private set; }
-    /// <summary>0 = wide awake, 1 = at the last slow blink. Eases towards each new step.</summary>
-    public float Drowsiness { get; private set; }
-    /// <summary>0 = eyes open, 1 = shut. What the eyelids show right now.</summary>
-    public float Closure { get; private set; }
     /// <summary>Holds falling asleep before the next slow blink (the current blink still finishes).</summary>
     public bool Paused { get; set; }
 
-    float blink;              // 0..1 on top of the droop: 0 = resting, 1 = shut
+    int slowBlinksDone;       // how many slow blinks have started
+    float drowsiness;         // 0 = wide awake, 1 = at the last slow blink; eases towards drowsinessTarget
     float drowsinessTarget;
-
-    void Reset() => eyelids = GetComponent<EyelidOverlay>();
+    float blink;              // 0..1 on top of the droop: 0 = resting, 1 = shut
 
     void Awake()
     {
@@ -82,20 +76,16 @@ public class BlinkController : MonoBehaviour
     void Update()
     {
         // Ease the droop/dim into each new step instead of jumping.
-        Drowsiness = Mathf.MoveTowards(Drowsiness, drowsinessTarget, Time.deltaTime * 0.5f);
+        drowsiness = Mathf.MoveTowards(drowsiness, drowsinessTarget, Time.deltaTime * 0.5f);
 
-        float droop = drowsyDroop * Drowsiness;
-        Closure = Mathf.Lerp(droop, 1f, blink);
-
-        if (eyelids != null)
-        {
-            eyelids.Closure = Closure;
-            eyelids.Dim = drowsyDim * Drowsiness;
-        }
+        float droop = drowsyDroop * drowsiness;
+        eyelids.Closure = Mathf.Lerp(droop, 1f, blink);
+        eyelids.Dim = drowsyDim * drowsiness;
     }
 
-    // ---------- Public controls (can be hooked to UnityEvents) ----------
+    // ---------- Public controls (can be hooked to UnityEvents; the Test ones are also in the component's right-click menu) ----------
 
+    [ContextMenu("Test: Begin Falling Asleep")]
     public void BeginFallingAsleep()
     {
         if (CurrentState != State.Awake) return;
@@ -105,10 +95,8 @@ public class BlinkController : MonoBehaviour
         onFallingAsleepStarted.Invoke();
     }
 
-    public void PauseFallingAsleep() => Paused = true;
-    public void ResumeFallingAsleep() => Paused = false;
-
     /// <summary>Skip the slow blinks and close the eyes for good right now.</summary>
+    [ContextMenu("Test: Fall Asleep Now")]
     public void FallAsleepNow()
     {
         if (CurrentState == State.Asleep) return;
@@ -117,14 +105,15 @@ public class BlinkController : MonoBehaviour
     }
 
     /// <summary>Back to wide awake (for testing).</summary>
+    [ContextMenu("Test: Wake Up")]
     public void WakeUp()
     {
         StopAllCoroutines();
         CurrentState = State.Awake;
-        SlowBlinksDone = 0;
+        slowBlinksDone = 0;
         Paused = false;
         blink = 0f;
-        Drowsiness = drowsinessTarget = 0f;
+        drowsiness = drowsinessTarget = 0f;
         StartCoroutine(AwakeLoop());
     }
 
@@ -132,15 +121,16 @@ public class BlinkController : MonoBehaviour
 
     IEnumerator AwakeLoop()
     {
+        Vector3 quickBlink = new Vector3(closeDuration, closedHold, openDuration);
         while (true)
         {
             yield return new WaitForSeconds(Random.Range(awakeOpenTime.x, awakeOpenTime.y));
-            yield return Blink(new Vector3(closeDuration, closedHold, openDuration));
+            yield return Blink(quickBlink);
 
             if (Random.value < doubleBlinkChance)
             {
                 yield return new WaitForSeconds(0.12f);
-                yield return Blink(new Vector3(closeDuration, closedHold, openDuration));
+                yield return Blink(quickBlink);
             }
         }
     }
@@ -151,11 +141,11 @@ public class BlinkController : MonoBehaviour
         if (blink > 0f) yield return MoveLids(0f, openDuration, easeIn: false);
         yield return WaitUnpaused(firstSlowBlinkDelay);
 
-        while (SlowBlinksDone < slowBlinks)
+        while (slowBlinksDone < slowBlinks)
         {
-            float t = slowBlinks > 1 ? (float)SlowBlinksDone / (slowBlinks - 1) : 1f;
-            SlowBlinksDone++;
-            drowsinessTarget = (float)SlowBlinksDone / slowBlinks;
+            float t = slowBlinks > 1 ? (float)slowBlinksDone / (slowBlinks - 1) : 1f;
+            slowBlinksDone++;
+            drowsinessTarget = (float)slowBlinksDone / slowBlinks;
 
             yield return Blink(Grow(firstSlowBlink, lastSlowBlink, t));
             yield return WaitUnpaused(Random.Range(slowOpenTime.x, slowOpenTime.y));
@@ -211,10 +201,4 @@ public class BlinkController : MonoBehaviour
         if (from <= 0f || to <= 0f) return Mathf.Lerp(from, to, t);
         return from * Mathf.Pow(to / from, t);
     }
-
-    // ---------- Testing in the editor (right-click the component header) ----------
-
-    [ContextMenu("Test: Begin Falling Asleep")] void TestBegin() => BeginFallingAsleep();
-    [ContextMenu("Test: Fall Asleep Now")] void TestNow() => FallAsleepNow();
-    [ContextMenu("Test: Wake Up")] void TestWake() => WakeUp();
 }

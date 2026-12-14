@@ -37,15 +37,12 @@ public class Headphones : MonoBehaviour
     void PutOn(SelectEnterEventArgs args)
     {
         worn = true;
+        spikes.SetShown(false);
     }
 
     void TakeOff(SelectExitEventArgs args)
     {
         worn = false;
-    }
-
-    void Update()
-    {
-        spikes.SetShown(!worn);
+        spikes.SetShown(true);
     }
 }

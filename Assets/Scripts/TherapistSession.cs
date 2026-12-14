@@ -33,12 +33,11 @@ public class TherapistSession : MonoBehaviour
         // Sit down on the couch.
         float floorHeight = player.position.y;
         Vector3 toSeat = seat.position - eyes.position;
-        float turn = Vector3.SignedAngle(Flat(eyes.forward), Flat(seat.forward), Vector3.up);
+        float turn = Vector3.SignedAngle(Vector3.ProjectOnPlane(eyes.forward, Vector3.up), Vector3.ProjectOnPlane(seat.forward, Vector3.up), Vector3.up);
         yield return Glide(toSeat, turn);
 
-        // (while the game is paused, Unity says the voice isn't playing, so also wait while paused)
         therapistVoice.Play();
-        yield return new WaitWhile(() => therapistVoice.isPlaying || PauseMenu.paused);
+        yield return new WaitWhile(() => PauseMenu.StillPlaying(therapistVoice));
 
         // "See you next week": the door opens and you stand up.
         float opened = 0f;
@@ -69,11 +68,5 @@ public class TherapistSession : MonoBehaviour
             done = now;
             yield return null;
         }
-    }
-
-    Vector3 Flat(Vector3 direction)
-    {
-        direction.y = 0f;
-        return direction;
     }
 }

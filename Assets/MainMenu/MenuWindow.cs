@@ -300,19 +300,29 @@ public class MenuWindow : MonoBehaviour
 
     // The hands, controllers and rays are on the same layer as the room, so for now they go on a layer of their own
     // (remembering the layer they were on).
+    // (the lists are kept and reused, because this runs a few times a second)
+    List<Renderer> rigRenderers = new List<Renderer>();
+    List<Canvas> rigCanvases = new List<Canvas>();
+    List<Transform> canvasParts = new List<Transform>();
+
     void MoveRigToOwnLayer()
     {
-        List<GameObject> parts = new List<GameObject>();
-        foreach (Renderer r in origin.GetComponentsInChildren<Renderer>(true)) parts.Add(r.gameObject);
-        foreach (Canvas c in origin.GetComponentsInChildren<Canvas>(true))
-            foreach (Transform t in c.GetComponentsInChildren<Transform>(true)) parts.Add(t.gameObject);
+        origin.GetComponentsInChildren(true, rigRenderers);
+        foreach (Renderer r in rigRenderers) MoveToRigLayer(r.gameObject);
 
-        foreach (GameObject part in parts)
+        origin.GetComponentsInChildren(true, rigCanvases);
+        foreach (Canvas c in rigCanvases)
         {
-            if (part.layer == RigLayer) continue;
-            rigLayers[part] = part.layer;
-            part.layer = RigLayer;
+            c.GetComponentsInChildren(true, canvasParts);
+            foreach (Transform t in canvasParts) MoveToRigLayer(t.gameObject);
         }
+    }
+
+    void MoveToRigLayer(GameObject part)
+    {
+        if (part.layer == RigLayer) return;
+        rigLayers[part] = part.layer;
+        part.layer = RigLayer;
     }
 
     // ---------- Into the room ----------

@@ -7,8 +7,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 
 // The pause menu: the pause button on the left hand, the menu button on the left controller (or Escape) stops the game
-// and shows the goo menu with Resume, Audio, Controls and Main menu. It opens just above and past the hand's pause
-// button and is a child of it while it's open, so it moves along with the hand (no hands: in front of the eyes).
+// and shows the goo menu with Resume, Audio, Controls and Main menu. It opens next to the hand's pause button and is
+// a child of it while it's open, so it moves along with the hand (no hands: in front of the eyes).
 // Scenes don't need anything for it: when the game starts, the prefab Resources/PatternsPauseMenu is made once
 // and kept through every scene load. It can't open while the main menu is up or a scene is loading.
 // While paused: time is stopped, all sound is paused, moving and turning are off, and the rays can point at the menu.
@@ -19,13 +19,19 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] float heightMetres = -0.05f;      // compared to the eyes
     [SerializeField] float metresPerUnit = 0.26f;      // size of one menu unit (an option is a quarter unit tall)
     [SerializeField] Vector2 menuCentre = new Vector2(0.3f, -0.5f);   // this point of the menu ends up in front of the player
-    [Header("Above the hand")]
-    [SerializeField] float aboveHandMetres = 0.12f;
-    [SerializeField] float pastHandMetres = 0.1f;          // further away from the player than the hand
-    [SerializeField] float handMetresPerUnit = 0.1f;       // smaller than in front of the eyes, because it's closer
+    [Header("Next to the hand")]   // where the menu sits compared to the hand's pause button (in the button's own space)
+    [SerializeField] Vector3 handPosition = new Vector3(3.668f, -3.291f, -4.344f);
+    [SerializeField] Vector3 handRotation = new Vector3(357f, 90f, 270f);
+    [SerializeField] float handScale = 3.125f;
     [SerializeField] string mainMenuScene = "MainMenuScene";
 
     public static bool paused;
+
+    // While paused, Unity says a sound isn't playing. Use this to wait for a voice line to finish.
+    public static bool StillPlaying(AudioSource sound)
+    {
+        return sound.isPlaying || paused;
+    }
 
     InputAction pauseButton;
     bool closing;
@@ -80,12 +86,11 @@ public class PauseMenu : MonoBehaviour
 
         if (handButton != null)
         {
-            // Just above the hand's pause button and a bit past it, facing the player, then a child of the button.
-            Vector3 hand = handButton.transform.position;
-            Vector3 away = Vector3.ProjectOnPlane(hand - eyes.position, Vector3.up).normalized;
-            Vector3 middle = hand + Vector3.up * aboveHandMetres * scale + away * pastHandMetres * scale;
-            Place(middle, middle - eyes.position, handMetresPerUnit * scale);
-            transform.SetParent(handButton.transform, true);
+            // A child of the hand's pause button, at the spot set above.
+            transform.SetParent(handButton.transform, false);
+            transform.localPosition = handPosition;
+            transform.localRotation = Quaternion.Euler(handRotation);
+            transform.localScale = Vector3.one * handScale;
         }
         else
         {

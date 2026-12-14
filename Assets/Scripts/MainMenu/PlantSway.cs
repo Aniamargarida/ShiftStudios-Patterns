@@ -20,6 +20,11 @@ public class PlantSway : MonoBehaviour
         public Vector3 pivot;
         [Tooltip("Leaf only: which stem (index in Stems) it hangs from; -1 for none.")]
         public int stem = -1;
+
+        // Remembered at the start (not saved in the scene).
+        [System.NonSerialized] public Vector3 startPosition;
+        [System.NonSerialized] public Quaternion startRotation;
+        [System.NonSerialized] public float seed;
     }
 
     [Header("Finding the parts")]
@@ -42,66 +47,58 @@ public class PlantSway : MonoBehaviour
     [SerializeField] List<Part> stems = new List<Part>();
     [SerializeField] List<Part> leaves = new List<Part>();
 
-    Vector3[] startPositions;
-    Quaternion[] startRotations;
-    float[] seeds;
+    Quaternion[] stemTurns;    // how far each stem leans this frame
+    Vector3[] stemPivots;      // where each stem's base is this frame
 
     void Start()
     {
-        int n = stems.Count + leaves.Count;
-        startPositions = new Vector3[n];
-        startRotations = new Quaternion[n];
-        seeds = new float[n];
-        for (int i = 0; i < n; i++)
-        {
-            var t = PartAt(i).transform;
-            if (t == null) continue;
-            startPositions[i] = t.position;
-            startRotations[i] = t.rotation;
-            seeds[i] = Random.value * 100f;
-        }
+        foreach (Part stem in stems) Remember(stem);
+        foreach (Part leaf in leaves) Remember(leaf);
+        stemTurns = new Quaternion[stems.Count];
+        stemPivots = new Vector3[stems.Count];
     }
 
-    Part PartAt(int i) => i < stems.Count ? stems[i] : leaves[i - stems.Count];
+    void Remember(Part part)
+    {
+        if (part.transform == null) return;
+        part.startPosition = part.transform.position;
+        part.startRotation = part.transform.rotation;
+        part.seed = Random.value * 100f;
+    }
 
     void Update()
     {
-        if (startPositions == null) return;
         float time = Time.time;
 
-        var stemTurns = new Quaternion[stems.Count];
-        var stemPivots = new Vector3[stems.Count];
         for (int i = 0; i < stems.Count; i++)
         {
-            var s = stems[i];
-            stemTurns[i] = Sway(time * stemSpeed, seeds[i], stemAngle);
-            stemPivots[i] = transform.TransformPoint(s.pivot);
-            if (s.transform == null) continue;
-            s.transform.SetPositionAndRotation(
-                stemPivots[i] + stemTurns[i] * (startPositions[i] - stemPivots[i]),
-                stemTurns[i] * startRotations[i]);
+            Part stem = stems[i];
+            stemTurns[i] = Sway(time * stemSpeed, stem.seed, stemAngle);
+            stemPivots[i] = transform.TransformPoint(stem.pivot);
+            if (stem.transform == null) continue;
+            stem.transform.SetPositionAndRotation(
+                stemPivots[i] + stemTurns[i] * (stem.startPosition - stemPivots[i]),
+                stemTurns[i] * stem.startRotation);
         }
 
-        for (int j = 0; j < leaves.Count; j++)
+        foreach (Part leaf in leaves)
         {
-            var leaf = leaves[j];
-            int i = stems.Count + j;
             if (leaf.transform == null) continue;
-            var attach = transform.TransformPoint(leaf.pivot);
-            var position = startPositions[i];
-            var rotation = startRotations[i];
+            Vector3 attach = transform.TransformPoint(leaf.pivot);
+            Vector3 position = leaf.startPosition;
+            Quaternion rotation = leaf.startRotation;
 
             // Carried along by its stem...
             if (leaf.stem >= 0 && leaf.stem < stems.Count)
             {
-                var turn = stemTurns[leaf.stem];
-                var p = stemPivots[leaf.stem];
+                Quaternion turn = stemTurns[leaf.stem];
+                Vector3 p = stemPivots[leaf.stem];
                 position = p + turn * (position - p);
                 rotation = turn * rotation;
                 attach = p + turn * (attach - p);
             }
             // ...plus its own small flutter around where it's attached.
-            var flutter = Sway(time * leafSpeed, seeds[i], leafAngle);
+            Quaternion flutter = Sway(time * leafSpeed, leaf.seed, leafAngle);
             leaf.transform.SetPositionAndRotation(attach + flutter * (position - attach), flutter * rotation);
         }
     }

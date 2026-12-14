@@ -44,6 +44,7 @@ public class GooMenu : MonoBehaviour
         public TMP_Text text;              // the option's label, the card's text or the slider's name
         public float textWidth;            // options: how wide the label is
         public MenuHitArea area;           // options and sliders: where you point at it
+        public int shownPercent = -1;      // sliders: the percentage in the text right now
         public float halfWidth, halfHeight, corner;
         public float x, y;                 // the middle, when it's not moving
         public float fly;                  // how far it has flown to the left
@@ -165,6 +166,7 @@ public class GooMenu : MonoBehaviour
     Vector3[] handScales;
     Vector3[] handMiddles;
     TMP_Text caption;
+    float grabCaptionWidth, dropCaptionWidth;   // measured once, the caption is only ever one of the two
     float handsTime;
 
     public bool IsHidden()
@@ -459,6 +461,8 @@ public class GooMenu : MonoBehaviour
         caption.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         caption.rectTransform.sizeDelta = new Vector2(2000f, 120f);
         caption.gameObject.SetActive(false);
+        grabCaptionWidth = caption.GetPreferredValues(grabCaption).x;
+        dropCaptionWidth = caption.GetPreferredValues(dropCaption).x;
     }
 
     // ---------- Pages ----------
@@ -612,8 +616,7 @@ public class GooMenu : MonoBehaviour
             row.y = rowTop - row.halfHeight;
             rowTop = row.y - row.halfHeight - (rowSpacing - pillHeight);
             row.shape = new Vector4(row.x + row.fly + row.swing, row.y, row.halfWidth * size, row.halfHeight * size);
-            bool cream = row.option != null && i == selected;
-            AddBox(row.shape, row.corner * size, cream);
+            AddBox(row.shape, row.corner * size, row.option != null && i == selected);   // the picked option is cream
 
             if (row.option != null) PlaceOption(row, i, size);
             else if (row.slider >= 0) PlaceSlider(row, size, dt);
@@ -629,7 +632,7 @@ public class GooMenu : MonoBehaviour
         row.text.alpha = Mathf.Clamp01(size * 1.5f - 0.5f) * fade;
 
         row.area.transform.localPosition = OnCanvas(row.shape.x, row.y);
-        row.area.GetComponent<RectTransform>().sizeDelta = new Vector2(row.halfWidth * 2f + swing, pillHeight) * canvasScale;   // a bit wider, so it stays hovered while it swings
+        ((RectTransform)row.area.transform).sizeDelta = new Vector2(row.halfWidth * 2f + swing, pillHeight) * canvasScale;   // a bit wider, so it stays hovered while it swings
         SetClickable(row.area, size);
         if (row.area.clicked)
         {
@@ -670,12 +673,17 @@ public class GooMenu : MonoBehaviour
         }
         float value = GetVolume(row.slider);
 
-        row.text.text = sliderNames[row.slider] + ": " + Mathf.RoundToInt(value * 100f) + "%";
+        int percent = Mathf.RoundToInt(value * 100f);
+        if (percent != row.shownPercent)   // only make a new text when the number changes
+        {
+            row.shownPercent = percent;
+            row.text.text = sliderNames[row.slider] + ": " + percent + "%";
+        }
         row.text.rectTransform.localPosition = OnCanvas(trackLeft, row.y + row.halfHeight - 0.07f);
         row.text.alpha = Mathf.Clamp01(size * 2f - 1f) * fade;
 
         row.area.transform.localPosition = OnCanvas(row.shape.x, row.y);
-        row.area.GetComponent<RectTransform>().sizeDelta = new Vector2(row.halfWidth * 2f, row.halfHeight * 2f) * canvasScale;
+        ((RectTransform)row.area.transform).sizeDelta = new Vector2(row.halfWidth * 2f, row.halfHeight * 2f) * canvasScale;
         SetClickable(row.area, size);
 
         bool pointedAt = row.area.hovered || row.area.holder != null;
@@ -749,8 +757,7 @@ public class GooMenu : MonoBehaviour
         caption.color = grabbing ? teal : cream;
         caption.alpha = Mathf.Clamp01(size * 2f - 1f) * fade;
         caption.rectTransform.localPosition = OnCanvas(handsCentre.x + card.fly, y);
-        caption.ForceMeshUpdate();
-        float halfWidth = caption.GetPreferredValues(caption.text).x / canvasScale * 0.5f + padding;
+        float halfWidth = (grabbing ? grabCaptionWidth : dropCaptionWidth) / canvasScale * 0.5f + padding;
         AddBox(new Vector4(handsCentre.x + card.fly, y, halfWidth * size, pillHeight * 0.5f * size), pillHeight * 0.5f * size, grabbing);
     }
 
@@ -841,7 +848,6 @@ public class GooMenu : MonoBehaviour
 
     void SendToShader()
     {
-        goo.GetPropertyBlock(gooBlock);
         Transform quad = goo.transform;
         gooBlock.SetVector("_Rect", new Vector4(quad.localPosition.x, quad.localPosition.y, quad.localScale.x, quad.localScale.y));
         gooBlock.SetVectorArray("_Boxes", boxes);

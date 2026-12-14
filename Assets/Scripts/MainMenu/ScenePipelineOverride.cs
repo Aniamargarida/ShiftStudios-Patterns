@@ -73,7 +73,4 @@ public class ScenePipelineOverride : MonoBehaviour
         current.Restore();
         current.suspended = true;
     }
-
-    /// <summary>Kept for the save guard; the editor tick switches the scene's asset back on.</summary>
-    public static void ResumeAfterSave() { }
 }

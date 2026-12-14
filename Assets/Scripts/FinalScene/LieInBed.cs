@@ -66,11 +66,7 @@ public class LieInBed : MonoBehaviour
     /// <summary>Moves the rig so the headset is on this transform, looking along its forward.</summary>
     public void Snap()
     {
-        var cam = origin.Camera.transform;
-        Vector3 looking = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
-        Vector3 wanted = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
-        if (looking.sqrMagnitude > 1e-4f && wanted.sqrMagnitude > 1e-4f)
-            origin.RotateAroundCameraUsingOriginUp(Vector3.SignedAngle(looking, wanted, Vector3.up));
+        origin.MatchOriginUpCameraForward(Vector3.up, transform.forward);
         origin.MoveCameraToWorldLocation(transform.position);
     }
 

@@ -27,7 +27,6 @@ public class NightVoice : MonoBehaviour
 
     bool thinking;
     float waited;
-    float volume = 0.5f;
 
     public void StartThoughts()
     {
@@ -76,16 +75,11 @@ public class NightVoice : MonoBehaviour
         }
     }
 
-    // The volume knob's Value Changed calls this.
-    public void VolumeChanged(float value)
-    {
-        volume = value;
-    }
-
     // The volume knob's Select Exited (letting go of it) calls this.
     public void KnobLetGo()
     {
         if (!headphones.worn || !cdPlayer.IsPlaying()) return;
+        float volume = cdPlayer.Volume();
         if (volume > 0.85f) Say(tooLoud);
         else if (volume < 0.15f) Say(tooQuiet);
         else Say(perfect);

@@ -46,7 +46,7 @@ public class EyelidOverlay : MonoBehaviour
         }
 
         material = new Material(eyelidShader) { hideFlags = HideFlags.HideAndDontSave };
-        quad = BuildQuad();
+        quad = Resources.GetBuiltinResource<Mesh>("Quad.fbx");   // the shader stretches it over the whole view
     }
 
     void LateUpdate()
@@ -76,21 +76,6 @@ public class EyelidOverlay : MonoBehaviour
     void OnDestroy()
     {
         if (material != null) Destroy(material);
-        if (quad != null) Destroy(quad);
     }
 
-    // The shader stretches it over the whole view, so only the UVs matter.
-    static Mesh BuildQuad()
-    {
-        var mesh = new Mesh { name = "Eyelid Quad", hideFlags = HideFlags.HideAndDontSave };
-        mesh.vertices = new[]
-        {
-            new Vector3(-0.5f, -0.5f, 0f), new Vector3(0.5f, -0.5f, 0f),
-            new Vector3(-0.5f, 0.5f, 0f), new Vector3(0.5f, 0.5f, 0f),
-        };
-        mesh.uv = new[] { new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f) };
-        mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
-        mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 10f);
-        return mesh;
-    }
 }

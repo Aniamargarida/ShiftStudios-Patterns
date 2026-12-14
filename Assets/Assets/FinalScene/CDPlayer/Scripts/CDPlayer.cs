@@ -47,6 +47,11 @@ public class CDPlayer : MonoBehaviour
         volume = value;
     }
 
+    public float Volume()
+    {
+        return volume;
+    }
+
     public void PressPower()
     {
         powered = !powered;
@@ -142,8 +147,7 @@ public class CDPlayer : MonoBehaviour
 
     void Update()
     {
-        music.volume = volume;
-        if (!headphones.worn) music.volume = 0f;
+        music.volume = headphones.worn ? volume : 0f;
 
         MoveLid();
         SpinCD();
@@ -196,8 +200,7 @@ public class CDPlayer : MonoBehaviour
 
     void SpinCD()
     {
-        float wantedSpin = 0f;
-        if (playing) wantedSpin = spinSpeed;
+        float wantedSpin = playing ? spinSpeed : 0f;
         spin = Mathf.MoveTowards(spin, wantedSpin, spinAcceleration * Time.deltaTime);
         discSlot.attachTransform.Rotate(Vector3.up, spin * Time.deltaTime, Space.World);
     }
