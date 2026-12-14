@@ -36,8 +36,9 @@ public class TherapistSession : MonoBehaviour
         float turn = Vector3.SignedAngle(Flat(eyes.forward), Flat(seat.forward), Vector3.up);
         yield return Glide(toSeat, turn);
 
+        // (while the game is paused, Unity says the voice isn't playing, so also wait while paused)
         therapistVoice.Play();
-        yield return new WaitWhile(() => therapistVoice.isPlaying);
+        yield return new WaitWhile(() => therapistVoice.isPlaying || PauseMenu.paused);
 
         // "See you next week": the door opens and you stand up.
         float opened = 0f;

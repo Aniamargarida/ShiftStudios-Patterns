@@ -1,71 +1,48 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Filtering;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// The pause button on the back of the left wrist. Press it (poke it, or point at it and grab) to pause; while paused it
-// shows the play icon and pressing it again resumes. Like the pause menu, the prefab Resources/PatternsHandButton is
-// made once when the game starts and kept through every scene load; in each scene it finds the left controller and follows it.
+// The pause button on the back of the left hand. It's part of the Left Hand Model prefab, so every scene has it.
+// Press it with the other hand (poke it, or point at it and grab) to pause; press it again to resume.
+// The icon (HandPauseIcon shader) melts from the pause sign into the play sign and wobbles a bit when it gets there.
 public class HandPauseButton : MonoBehaviour, IXRHoverFilter, IXRSelectFilter
 {
-    [SerializeField] SpriteRenderer icon;
-    [SerializeField] Sprite pauseIcon;
-    [SerializeField] Sprite resumeIcon;
     [SerializeField] XRSimpleInteractable button;
-    [SerializeField] Vector3 wristOffset = new Vector3(0f, 0.035f, -0.11f);   // metres, from the controller
-    [SerializeField] Vector3 wristAngle = new Vector3(70f, 0f, 0f);
-    [SerializeField] float sizeMetres = 0.05f;
+    [SerializeField] Renderer icon;
+    [SerializeField] float stiffness = 150f;   // how fast the goo moves to the other sign
+    [SerializeField] float damping = 9f;       // how fast the wobble stops
 
-    Transform hand;
-
-    // Runs by itself once, when the game starts.
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void MakeHandButton()
-    {
-        GameObject handButton = Instantiate(Resources.Load<GameObject>("PatternsHandButton"));
-        handButton.name = "PatternsHandButton";
-        DontDestroyOnLoad(handButton);
-    }
+    float morph;
+    float speed;
 
     void Awake()
     {
         button.selectEntered.AddListener(args => FindAnyObjectByType<PauseMenu>().PauseOrResume());
         button.hoverFilters.Add(this);
         button.selectFilters.Add(this);
-        SceneManager.sceneLoaded += OnSceneLoaded;
+
+        // Don't let the button bump into the player's own body.
+        CharacterController body = GetComponentInParent<CharacterController>();
+        if (body != null) Physics.IgnoreCollision(GetComponent<Collider>(), body);
     }
 
-    void OnDestroy()
+    void Update()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    // Every scene has its own rig (and interaction manager), so find them again.
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        hand = null;
-        button.enabled = false;
-    }
-
-    void LateUpdate()
-    {
-        if (hand == null) FindLeftHand();
-
-        bool show = hand != null && hand.gameObject.activeInHierarchy && !MainMenuFlow.menuShowing && !LoadScreen.IsLoading;
+        bool show = !MainMenuFlow.menuShowing && !LoadScreen.IsLoading;
         icon.enabled = show;
         button.enabled = show;
-        if (!show) return;
 
-        float scale = hand.lossyScale.x;
-        transform.position = hand.TransformPoint(wristOffset);
-        transform.rotation = hand.rotation * Quaternion.Euler(wristAngle);
-        transform.localScale = Vector3.one * sizeMetres * scale;
-        icon.sprite = PauseMenu.paused ? resumeIcon : pauseIcon;
+        // A spring towards 0 (pause sign) or 1 (play sign). Unscaled time, because the game is frozen while paused.
+        float target = PauseMenu.paused ? 1f : 0f;
+        float time = Time.unscaledDeltaTime;
+        speed += (target - morph) * stiffness * time;
+        speed -= speed * Mathf.Min(damping * time, 1f);
+        morph += speed * time;
+        icon.material.SetFloat("_Morph", morph);
     }
 
-    // The left hand can't press its own wrist button (otherwise grabbing something near it would pause the game).
+    // The left hand can't press its own button (otherwise grabbing something near it would pause the game).
     public bool canProcess => isActiveAndEnabled;
 
     public bool Process(IXRHoverInteractor interactor, IXRHoverInteractable interactable)
@@ -76,13 +53,5 @@ public class HandPauseButton : MonoBehaviour, IXRHoverFilter, IXRSelectFilter
     public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)
     {
         return interactor.handedness != InteractorHandedness.Left;
-    }
-
-    void FindLeftHand()
-    {
-        foreach (NearFarInteractor interactor in FindObjectsByType<NearFarInteractor>(FindObjectsSortMode.None))
-        {
-            if (interactor.handedness == InteractorHandedness.Left) hand = interactor.transform.parent;
-        }
     }
 }

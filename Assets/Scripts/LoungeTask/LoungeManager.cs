@@ -88,7 +88,7 @@ public class LoungeManager : MonoBehaviour
         forkGlow.StopGlow();
 
         // More thoughts while the room turns to jelly.
-        yield return new WaitUntil(() => !internalVoice.isPlaying);
+        yield return new WaitWhile(() => internalVoice.isPlaying || PauseMenu.paused);   // paused voices don't count as playing
         StartCoroutine(TurnOnJelly());
         yield return PlayClip(internalVoice, thoughtsAFork);
 
