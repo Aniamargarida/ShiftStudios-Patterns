@@ -13,7 +13,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Shoes
-    second: {fileID: 2100000, guid: 51dfaf34fdfc7a04eaed1dfd8f1457a1, type: 2}
+    second: {fileID: 2100000, guid: 257e7b7bc9c175b4d8eb78ae1b87cb11, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -28,7 +28,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: shirt
-    second: {fileID: 2100000, guid: 45a6d139351f0b34f9a51513a636817e, type: 2}
+    second: {fileID: 2100000, guid: 926a991d78ea09742a37da335b7baabd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
