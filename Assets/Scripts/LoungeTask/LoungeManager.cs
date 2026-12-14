@@ -142,6 +142,7 @@ public class LoungeManager : MonoBehaviour
         fork.enabled = false;
         body.isKinematic = true;
         fork.transform.SetParent(attach, true);
+        fork.transform.localPosition = Vector3.zero; // put the fork in the hand
 
         yield return duringThis;
         
