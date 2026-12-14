@@ -3,14 +3,14 @@ using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// The pause button floating just above the right hand. It's part of the Right Hand Model prefab, so every scene has it
+// The pause button on the back of the left hand. It's part of the Left Hand Model prefab, so every scene has it
 // and it moves with the hand. Press it with the other hand (poke it, or point at it and grab) to pause; again to resume.
 // The icon (HandPauseIcon shader) melts from the pause sign into the play sign and wobbles a bit when it gets there.
 public class HandPauseButton : MonoBehaviour, IXRHoverFilter, IXRSelectFilter
 {
     [SerializeField] XRSimpleInteractable button;
     [SerializeField] Renderer icon;
-    [SerializeField] InteractorHandedness ownHand = InteractorHandedness.Right;   // the hand it sits on can't press it
+    [SerializeField] InteractorHandedness ownHand = InteractorHandedness.Left;    // the hand it sits on can't press it
     [SerializeField] float stiffness = 150f;   // how fast the goo moves to the other sign
     [SerializeField] float damping = 9f;       // how fast the wobble stops
 
