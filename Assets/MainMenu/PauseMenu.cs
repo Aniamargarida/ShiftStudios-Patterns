@@ -56,7 +56,7 @@ public class PauseMenu : MonoBehaviour
         if (paused) Unfreeze();
     }
 
-    void PauseOrResume()
+    public void PauseOrResume()
     {
         if (paused) Resume();
         else Pause();
