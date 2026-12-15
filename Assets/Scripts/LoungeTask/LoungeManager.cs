@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 // The eating area, step by step: the coworker invites you, you sit on the glowing chair, you talk,
@@ -32,6 +33,7 @@ public class LoungeManager : MonoBehaviour
     public XRBaseInteractable fork;
     public GlowEffect forkGlow;
     public float forkDelaySecs = 5f;   // seconds into the thoughts before the fork glows
+    bool forkPickedUp;                 // you can pick it up as soon as you sit, before it glows
 
     [Header("Notebook")]
     public XRBaseInteractable notebook;
@@ -54,6 +56,7 @@ public class LoungeManager : MonoBehaviour
     {
         float coworkerNormalVolume = coworkerVoice.volume;
         fork.enabled = false;
+        fork.selectEntered.AddListener(ForkPickedUp);
         notebook.enabled = false;
         jelly.weight = 0f;
         SetBodyMovement(false);
@@ -69,6 +72,7 @@ public class LoungeManager : MonoBehaviour
         // Sit down behind a quick fade to black.
         yield return screenFader.FadeOut();
         seatAligner.AlignToSeat();
+        fork.enabled = true;   // from now on you can pick up the fork
         yield return screenFader.FadeIn();
 
         // Small talk, then the coworker gets quieter while your thoughts start.
@@ -80,12 +84,14 @@ public class LoungeManager : MonoBehaviour
         internalVoice.clip = thoughtsBFork;
         internalVoice.Play();
 
-        // The fork glows until you pick it up.
+        // The fork glows until you pick it up (unless you already did).
         yield return new WaitForSeconds(forkDelaySecs);
-        fork.enabled = true;
-        forkGlow.StartGlow();
-        yield return new WaitUntil(() => fork.isSelected);
-        forkGlow.StopGlow();
+        if (!forkPickedUp)
+        {
+            forkGlow.StartGlow();
+            yield return new WaitUntil(() => forkPickedUp);
+            forkGlow.StopGlow();
+        }
 
         // More thoughts while the room turns to jelly.
         yield return new WaitWhile(() => PauseMenu.StillPlaying(internalVoice));
@@ -106,6 +112,11 @@ public class LoungeManager : MonoBehaviour
         coworkerVoice.volume = coworkerNormalVolume;
         yield return PlayClip(coworkerVoice, coworkerBye);
         SetBodyMovement(true);
+    }
+
+    void ForkPickedUp(SelectEnterEventArgs args)
+    {
+        forkPickedUp = true;
     }
 
     IEnumerator CoworkerLastLines()

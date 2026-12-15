@@ -5,9 +5,10 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// The loading screen between scenes. Doors (<see cref="LoadNextScene"/>) and the pause menu call
-/// <see cref="Load(string)"/>: that opens the LoadingScreen scene, and this component (in that scene) then loads the
-/// real next scene in the background while the bar fills up. Once it's loaded, <see cref="LoadingIntro"/> plays a few
-/// sounds of the next place before it switches on and fades in.
+/// <see cref="Load(string)"/>: the blob room (<see cref="LoadingIntro"/>) fades in over the old scene, then the
+/// LoadingScreen scene opens, and this component (in that scene) loads the real next scene in the background while
+/// the bar fills up inside the blob room. Once it's loaded, the blob room plays a few sounds of the next place before
+/// the scene switches on and fades in.
 ///  - The panel is placed in front of the player's view when the scene opens, so it works in VR.
 ///  - It stays up for at least <see cref="minimumSeconds"/>, so it doesn't just flash.
 ///  - <see cref="LoadScene(int)"/> still works for loading by build index from a button.
@@ -39,14 +40,15 @@ public class LoadScreen : MonoBehaviour
     public static void Load(string sceneName)
     {
         if (IsLoading) return;
+        IsLoading = true;
+        // Switching scenes freezes the game for a moment, so the blob room covers the view first (LoadingIntro).
         if (!Application.CanStreamedLevelBeLoaded(LoadingSceneName) || sceneName == LoadingSceneName)
         {
-            SceneManager.LoadScene(sceneName);
+            LoadingIntro.Cover(sceneName);
             return;
         }
-        IsLoading = true;
         NextScene = sceneName;
-        SceneManager.LoadScene(LoadingSceneName);
+        LoadingIntro.Cover(LoadingSceneName);
     }
 
     // This component is destroyed with the loading scene before the load quite finishes, so the flags are reset
@@ -107,10 +109,11 @@ public class LoadScreen : MonoBehaviour
         yield return null;
 
         // Second part: a few sounds of the next place in the blob room (not for the therapist office, it has its own).
-        if (!string.IsNullOrEmpty(NextScene) && NextScene != "MainMenuScene")
+        LoadingIntro blobRoom = LoadingIntro.Current();
+        if (blobRoom != null && !string.IsNullOrEmpty(NextScene) && NextScene != "MainMenuScene")
         {
             if (LoadingScreen != null) LoadingScreen.SetActive(false);
-            yield return LoadingIntro.Make().PlaySounds(NextScene);
+            yield return blobRoom.PlaySounds(NextScene);
         }
         NextScene = null;
         operation.allowSceneActivation = true;

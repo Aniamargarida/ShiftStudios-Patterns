@@ -3,15 +3,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// The end of the game. When the eyes have closed for good (SleepSceneFlow's On Fell Asleep), the rain fades out,
-// the credits (the same Credits.md as the main menu) roll up in front of the closed eyes while the song on the
-// CD keeps playing, and when they're gone the game ends.
+// The end of the game. When the eyes have closed for good (SleepSceneFlow's On Fell Asleep), the rain fades out and
+// the loading screen's colour blobs fade in. The credits (the same Credits.md as the main menu, with the Shift Studios
+// and IADE logos in place of those names) roll up over them while the song on the CD keeps playing, and when they're
+// gone the game ends.
 public class EndCredits : MonoBehaviour
 {
     [SerializeField] SleepSceneFlow sleepFlow;
     [SerializeField] AudioSource rain;
     [SerializeField] TextAsset creditsFile;
     [SerializeField] TMP_FontAsset font;
+    [SerializeField] TMP_SpriteAsset logos;        // CreditsLogos: the sprites "ShiftStudiosLogo" and "IADELogo"
+    [SerializeField] float shiftLogoSize = 220f;   // text size; a name is 86
+    [SerializeField] float iadeLogoSize = 130f;
     [SerializeField] float rainFadeSeconds = 5f;
     [SerializeField] float waitBeforeCredits = 2f;
     [SerializeField] float distance = 0.4f;        // metres from the eyes (closer than the eyelids)
@@ -34,6 +38,7 @@ public class EndCredits : MonoBehaviour
     IEnumerator Credits()
     {
         StartCoroutine(FadeOutRain());
+        LoadingIntro.ShowBlobsOnly(rainFadeSeconds);
         yield return new WaitForSeconds(waitBeforeCredits);
 
         TextMeshPro text = MakeText();
@@ -70,13 +75,25 @@ public class EndCredits : MonoBehaviour
         go.transform.localScale = Vector3.one * scale;
         text.rectTransform.pivot = new Vector2(0.5f, 1f);
         text.rectTransform.sizeDelta = new Vector2(width / scale, 0f);
-        text.text = GooMenu.FormatCredits(creditsFile.text);
+        text.spriteAsset = logos;
+        text.text = GooMenu.FormatCredits(creditsFile.text)
+            .Replace("<size=86>Shift Studios</size>", Logo("ShiftStudiosLogo", shiftLogoSize))
+            .Replace("<size=86>IADE</size>", Logo("IADELogo", iadeLogoSize));
         text.rectTransform.sizeDelta = new Vector2(width / scale, text.preferredHeight);
 
-        // Drawn after the eyelids (which are drawn over everything), and over anything close to the head.
+        // Drawn after the eyelids and the blobs (which are drawn over everything), and over anything close to the head.
+        // The logos' material (CreditsLogo shader) does the same, one step later.
+        text.sortingOrder = 32002;   // after the blobs (32000), see LoadingIntro.DrawOnTop
         text.fontMaterial.renderQueue = 4001;
         text.fontMaterial.SetFloat("unity_GUIZTestMode", (float)CompareFunction.Always);
         return text;
+    }
+
+    // A logo from the sprite asset as big as text of this size. The spaces around it (that don't break the line) are
+    // there so the line itself gets that tall, and the logo doesn't overlap the lines around it.
+    string Logo(string sprite, float size)
+    {
+        return "<size=" + size + ">\u00A0<sprite name=\"" + sprite + "\">\u00A0</size>";
     }
 
     IEnumerator FadeOutRain()

@@ -44,18 +44,20 @@ HOW TO FILL THIS IN
 - Voice of the Therapist: Leonor Gonçalves
 - Voice of the Co-worker: Sara Lobato Guerrini
 
+<!-- Still to fill in: take the arrows away when the names are there.
 ## Testing
 - Playtesting: [Name], [Name]
+-->
 
 ## Featured Art
 <!-- Your friends' artwork. "Featured Artwork" also works if their pieces hang in the scenes. -->
-- Featured Art (in order of appearance): Daniel Schmitt, Tjorven Florin, Walid El Kadouri, Mar Dorta Garcia, Alexander Jonckheere,
+- Featured Art (in order of appearance): Daniel Schmitt, Tjorven Florin, Walid El Kadouri, Mar Dorta Garcia, Alexander Jonckheere
 
 - "Cups": Daniel Schmitt
 - "Painting 1": Walid El Kadouri
 - "Painting 2": Walid El Kadouri
 - "Painting 3": Walid El Kadouri
-- "Call now at 555: Get killed": Tjorven Florin
+- "Call now at 555": Tjorven Florin
 - "Girl in blue, red striped background": Mar Dorta Garcia
 - "Spaceships as seen from a child's mind": Mar Dorta Garcia
 - "Montana Cans": Alexander Jonckheere
@@ -75,11 +77,17 @@ HOW TO FILL THIS IN
 
 ## Third-Party Assets
 <!-- Each font, model, sound or music track you didn't make: what it is, who made it, and the licence. -->
+<!-- Still to fill in:
 - Circular Std (font): Lineto, [licence]
 - [Asset name]: [Creator], [licence]
+-->
 - Ambient sounds: Pixabay, freesound.org
 
 ## Special Thanks
+<!-- In the end credits, "Shift Studios" and "IADE" on their own are shown as the logos. -->
+- IADE
+<!-- Still to fill in:
 - [Name], [Name], [Name]
+-->
 
 Made with Unity.

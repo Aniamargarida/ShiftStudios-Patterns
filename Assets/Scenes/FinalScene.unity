@@ -288,6 +288,11 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: 6558622148059887818, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   animator: {fileID: 223219172}
+--- !u!137 &223219174 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 109434732392105323, guid: 65847589f926b734d9eaed6e25f0046b, type: 3}
+  m_PrefabInstance: {fileID: 223219169}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &338104368
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -400,6 +405,11 @@ MonoBehaviour:
       m_Flags: 0
     m_Reference: {fileID: -1758520528963094988, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   animator: {fileID: 338104371}
+--- !u!137 &338104373 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5686134208196863108, guid: 1fd3a7c43c8190f4d8c167ebde694364, type: 3}
+  m_PrefabInstance: {fileID: 338104368}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &424304450 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2103303597517860480, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
@@ -1788,7 +1798,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7917674758240283209, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 338104369}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1649076694}
   m_SourcePrefab: {fileID: 100100000, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
 --- !u!4 &1649076690 stripped
 Transform:
@@ -1805,6 +1818,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7917674758919744168, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
   m_PrefabInstance: {fileID: 1649076689}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1649076693 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+  m_PrefabInstance: {fileID: 1649076689}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1649076694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649076693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a06770dede5804965b9a69eb36a94173, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandColour
+  hands:
+  - {fileID: 223219174}
+  - {fileID: 338104373}
+  colour: {r: 1, g: 1.365, b: 1.467, a: 1}
 --- !u!1 &1664946218
 GameObject:
   m_ObjectHideFlags: 0
@@ -1885,6 +1919,9 @@ MonoBehaviour:
   rain: {fileID: 2087116767}
   creditsFile: {fileID: 4900000, guid: c5c22e200367348329d8894258805a95, type: 3}
   font: {fileID: 11400000, guid: ae61427c2ddf646d49356b16de2d44a9, type: 2}
+  logos: {fileID: 11400000, guid: 53742d035a28c47479a664269301f599, type: 2}
+  shiftLogoSize: 220
+  iadeLogoSize: 130
   rainFadeSeconds: 5
   waitBeforeCredits: 2
   distance: 0.4
@@ -2390,6 +2427,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -0.007
       objectReference: {fileID: 0}
+    - target: {fileID: 5323763084130018448, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 396ac54bb423c488f84ffc41cce0506d, type: 2}
+    - target: {fileID: 5505890987282932871, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e79c2004efee044dd87c1f5d70b2bf2b, type: 2}
     - target: {fileID: 5944206265090959067, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.115
@@ -2430,10 +2475,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6346014667963151170, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ce2aa2e0e944b4be3bfafb38f2c1778a, type: 2}
     - target: {fileID: 6428255931810036833, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
       propertyPath: m_Name
       value: CD Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7799068070006178729, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ce2aa2e0e944b4be3bfafb38f2c1778a, type: 2}
     - target: {fileID: 7871398076433861759, guid: d6260ebdf23fd4dc685b78eff196f656, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 
