@@ -14,12 +14,15 @@ public class LoadNextScene : MonoBehaviour
     //can only load once 
     bool loading;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) => TryLoad(other);
+    private void OnTriggerStay(Collider other) => TryLoad(other);
+
+    void TryLoad(Collider other)
     {
         if (!other.CompareTag(requiredTag)) return;
 
-        //if its already loading then return
-        if (loading) return;
+        // Already loading, or another scene change is still covering the view (then try again next time)
+        if (loading || LoadScreen.IsLoading) return;
         loading = true;
 
         LoadScreen.Load(string.IsNullOrEmpty(sceneName) ? NextInBuild() : sceneName);
