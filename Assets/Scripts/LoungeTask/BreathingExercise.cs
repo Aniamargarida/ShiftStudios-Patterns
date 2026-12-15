@@ -39,7 +39,7 @@ public class BreathingExercise : MonoBehaviour
         StartCoroutine(Run());
     }
 
-    IEnumerator Run()
+    public IEnumerator Run()
     {
         breatheButton.action.Enable();
         circle.gameObject.SetActive(false);

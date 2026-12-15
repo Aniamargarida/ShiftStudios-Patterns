@@ -32,6 +32,10 @@ public class LoungeManager : MonoBehaviour
     public XRBaseInteractable fork;
     public GlowEffect forkGlow;
     public float forkDelaySecs = 5f;
+    public Transform heldFork;
+    public AudioClip forkClink;
+    public float forkClinkDelay = 0.1f;
+    public float forkDropAfterSecs = 0f;
     
     [Header("Notebook")]
     public XRBaseInteractable notebook;
@@ -86,6 +90,7 @@ public class LoungeManager : MonoBehaviour
         StartCoroutine(Ramp(coworkerVoice.volume, loweredVolume, lowerFadeSeconds, v => coworkerVoice.volume = v));
         internalVoice.clip = thoughtsBFork;
         internalVoice.Play();
+        StartCoroutine(Ramp(0f, 1f, jellyRampSeconds, v => jelly.weight = v)); 
         
        //after internal thoughts end
        yield return new WaitForSeconds(forkDelaySecs);
@@ -94,7 +99,15 @@ public class LoungeManager : MonoBehaviour
 
         yield return new WaitUntil(() => fork.isSelected);
         forkGlow.StopGlow();
-        yield return HoldFork(ForkThoughts());
+        yield return new WaitForSeconds(0.3f);
+        if (fork.isSelected) PutForkInHand();
+
+        yield return new WaitUntil(() => !internalVoice.isPlaying);
+        Coroutine thoughts = StartCoroutine(Say(thoughtsAFork));
+        yield return new WaitForSeconds(forkDropAfterSecs);
+        if (heldFork.gameObject.activeSelf) StartCoroutine(DropFork());
+        Debug.Log("Fork dropped");
+        yield return thoughts;
         
         notebook.enabled = true;
         notebookGlow.StartGlow();
@@ -108,8 +121,9 @@ public class LoungeManager : MonoBehaviour
         notebook.gameObject.SetActive(false); //the notebook disappears once read
         Debug.Log("Notebook gone");
 
-        breathing.Begin();
         Debug.Log("Breathing started");
+        yield return breathing.Run();
+        Debug.Log("Breathing finished");
 
         coworkerVoice.volume = coworkerNormalVolume;
         yield return PlayClip(coworkerVoice, coworkerBye);
@@ -124,34 +138,40 @@ public class LoungeManager : MonoBehaviour
         yield return PlayClip(coworkerVoice, coworkerLine3);
     }
 
-    IEnumerator ForkThoughts()
+    void PutForkInHand()
     {
-        yield return new WaitUntil(() => !internalVoice.isPlaying);
-        StartCoroutine(Ramp(0f, 1f, jellyRampSeconds, v => jelly.weight = v));
-        yield return Say(thoughtsAFork);
+        Transform hand = fork.firstInteractorSelecting.transform;
+        heldFork.SetPositionAndRotation(fork.transform.position, fork.transform.rotation);
+        heldFork.SetParent(hand, true);
+
+        heldFork.gameObject.SetActive(true);
+        fork.gameObject.SetActive(false);
     }
 
-    IEnumerator HoldFork(IEnumerator duringThis)
+    IEnumerator DropFork()
     {
-        var hand = fork.firstInteractorSelecting;
-        Transform attach = hand.GetAttachTransform(fork);
-        Transform oldParent = fork.transform.parent;
-        Rigidbody body = fork.GetComponent<Rigidbody>();
-        bool wasKinematic = body.isKinematic;
-        
         fork.enabled = false;
-        body.isKinematic = true;
-        fork.transform.SetParent(attach, true);
-
-        yield return duringThis;
+        fork.transform.SetPositionAndRotation(heldFork.transform.position, heldFork.transform.rotation);
+        heldFork.gameObject.SetActive(false);
+        fork.gameObject.SetActive(true);
         
-        fork.transform.SetParent(oldParent, true);
-        body.isKinematic = wasKinematic;
+        Rigidbody body = fork.GetComponent<Rigidbody>();
+        body.isKinematic = false;
+        body.useGravity = true;
+        
+        body.linearVelocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+
+        yield return new WaitForSeconds(forkClinkDelay);
+        if (forkClink != null)
+        {
+            AudioSource.PlayClipAtPoint(forkClink, fork.transform.position);
+        }
+
+        yield return new WaitForSeconds(Mathf.Max(0f, 1.5f - forkClinkDelay));
         fork.enabled = true;
-        yield return null;
-        fork.interactionManager.SelectEnter(hand, fork);
     }
-    
+
 
     void SetBodyMovement(bool on)
     {
