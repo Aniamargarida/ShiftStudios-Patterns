@@ -5,12 +5,13 @@ using UnityEngine.Events;
 
 // The main menu from start to finish. While the menu is up the player can't walk, turn or teleport (and the
 // pause menu can't open). "Start experience" calls StartExperience: the menu hides, the player goes through
-// the tunnel into the room (MenuWindow) and then they can move around.
+// the tunnel into the room (MenuWindow) and the therapy session starts (On Experience Started).
+// Walking stays off: TherapistSession turns it back on when the session is over, so only one script turns it on.
 public class MainMenuFlow : MonoBehaviour
 {
     [SerializeField] GooMenu menu;
     [SerializeField] MenuWindow window;
-    [SerializeField] GameObject[] lockedWhileMenu;   // switched off while the menu is up (empty = the rig's "Locomotion")
+    [SerializeField] GameObject[] lockedWhileMenu;   // switched off when the menu starts (empty = the rig's "Locomotion")
     [SerializeField] float tunnelDelay = 0.6f;       // seconds between the menu hiding and the tunnel
     public UnityEvent onExperienceStarted = new UnityEvent();
 
@@ -51,7 +52,6 @@ public class MainMenuFlow : MonoBehaviour
         yield return new WaitForSeconds(tunnelDelay);
         yield return window.EnterRoom();
 
-        foreach (GameObject locked in lockedWhileMenu) locked.SetActive(true);
         menuShowing = false;
         onExperienceStarted.Invoke();
         foreach (Transform child in transform) child.gameObject.SetActive(false);   // the menu isn't needed any more

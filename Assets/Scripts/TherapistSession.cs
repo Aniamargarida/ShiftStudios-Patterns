@@ -8,10 +8,11 @@ public class TherapistSession : MonoBehaviour
 {
     [SerializeField] Transform player;         // the XR Origin
     [SerializeField] Transform seat;           // where your eyes go on the couch, facing the way you should look
-    [SerializeField] GameObject locomotion;    // the rig's "Locomotion": off while you sit
+    [SerializeField] GameObject locomotion;    // the rig's "Locomotion": the main menu turned it off, this turns it on at the end
     [SerializeField] float moveSeconds = 3f;
 
-    [SerializeField] AudioSource therapistVoice;
+    [SerializeField] AudioSource therapistVoice;   // sits on the therapist's head
+    [SerializeField] Animator therapist;           // Leonor's therapist: "Talking" on while the voice plays
 
     [SerializeField] Transform door;           // turns around its own pivot (the hinge)
     [SerializeField] float doorAngle = 80f;
@@ -28,7 +29,6 @@ public class TherapistSession : MonoBehaviour
     IEnumerator Session()
     {
         eyes = Camera.main.transform;
-        locomotion.SetActive(false);
 
         // Sit down on the couch.
         float floorHeight = player.position.y;
@@ -37,7 +37,9 @@ public class TherapistSession : MonoBehaviour
         yield return Glide(toSeat, turn);
 
         therapistVoice.Play();
+        therapist.SetBool("Talking", true);
         yield return new WaitWhile(() => PauseMenu.StillPlaying(therapistVoice));
+        therapist.SetBool("Talking", false);
 
         // "See you next week": the door opens and you stand up.
         float opened = 0f;
