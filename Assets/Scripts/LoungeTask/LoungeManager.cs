@@ -1,11 +1,11 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 // The eating area, step by step: the coworker invites you, you sit on the glowing chair, you talk,
-// you pick up the glowing fork (the room turns to jelly), you read the notebook, then you breathe.
+// the room turns to jelly, you pick up the glowing fork (it falls out of your hand), you read the notebook,
+// then you breathe.
 public class LoungeManager : MonoBehaviour
 {
     [Header("Movement")]
@@ -32,9 +32,11 @@ public class LoungeManager : MonoBehaviour
     [Header("Fork")]
     public XRBaseInteractable fork;
     public GlowEffect forkGlow;
-    public float forkDelaySecs = 5f;   // seconds into the thoughts before the fork glows
-    bool forkPickedUp;                 // you can pick it up any time, even before it glows
-
+    public float forkDelaySecs = 5f;   // seconds into the thoughts before the fork glows (if you haven't picked it up yet)
+    public Transform heldFork;         // the fork that sits in your hand once you've picked it up
+    public AudioClip forkClink;
+    public float forkClinkDelay = 0.1f;
+    public float forkDropAfterSecs = 0f;   // seconds into the next thoughts before the fork falls out of your hand
     [Header("Notebook")]
     public XRBaseInteractable notebook;
     public GlowEffect notebookGlow;
@@ -55,7 +57,6 @@ public class LoungeManager : MonoBehaviour
     IEnumerator Start()
     {
         float coworkerNormalVolume = coworkerVoice.volume;
-        fork.selectEntered.AddListener(ForkPickedUp);
         notebook.enabled = false;
         jelly.weight = 0f;
         SetBodyMovement(false);
@@ -81,20 +82,26 @@ public class LoungeManager : MonoBehaviour
         StartCoroutine(Fade.Volume(coworkerVoice, loweredVolume, lowerFadeSeconds));
         internalVoice.clip = thoughtsBFork;
         internalVoice.Play();
+        // The room slowly turns to jelly while your thoughts start.
+        StartCoroutine(Fade.Weight(jelly, 1f, jellyRampSeconds));
 
-        // The fork glows until you pick it up (unless you already did).
+        // The fork glows until you pick it up (you can also pick it up before it glows).
         yield return new WaitForSeconds(forkDelaySecs);
-        if (!forkPickedUp)
+        if (!fork.isSelected)
         {
             forkGlow.StartGlow();
-            yield return new WaitUntil(() => forkPickedUp);
+            yield return new WaitUntil(() => fork.isSelected);
             forkGlow.StopGlow();
         }
+        yield return new WaitForSeconds(0.3f);
+        if (fork.isSelected) PutForkInHand();
 
-        // More thoughts while the room turns to jelly.
+        // More thoughts; the fork falls out of your hand.
         yield return new WaitWhile(() => GameHold.StillPlaying(internalVoice));
-        StartCoroutine(Fade.Weight(jelly, 1f, jellyRampSeconds));
-        yield return PlayClip(internalVoice, thoughtsAFork);
+        Coroutine thoughts = StartCoroutine(PlayClip(internalVoice, thoughtsAFork));
+        yield return new WaitForSeconds(forkDropAfterSecs);
+        if (heldFork.gameObject.activeSelf) StartCoroutine(DropFork());
+        yield return thoughts;
 
         // The notebook glows; pick it up and read it until you close it.
         notebook.enabled = true;
@@ -105,16 +112,11 @@ public class LoungeManager : MonoBehaviour
         yield return new WaitUntil(() => !notebookCanvas.activeSelf);
         notebook.gameObject.SetActive(false);
 
-        // Breathing exercise, the coworker says bye, and you can walk again.
-        breathing.Begin();
+        // Breathing exercise, then the coworker says bye and you can walk again.
+        yield return breathing.Run();
         coworkerVoice.volume = coworkerNormalVolume;
         yield return PlayClip(coworkerVoice, coworkerBye);
         SetBodyMovement(true);
-    }
-
-    void ForkPickedUp(SelectEnterEventArgs args)
-    {
-        forkPickedUp = true;
     }
 
     IEnumerator CoworkerLastLines()
@@ -123,6 +125,37 @@ public class LoungeManager : MonoBehaviour
         yield return PlayClip(coworkerVoice, coworkerLine3);
     }
 
+    // Swaps the grabbed fork for the one that stays in your hand.
+    void PutForkInHand()
+    {
+        Transform hand = fork.firstInteractorSelecting.transform;
+        heldFork.SetPositionAndRotation(fork.transform.position, fork.transform.rotation);
+        heldFork.SetParent(hand, true);
+        heldFork.gameObject.SetActive(true);
+        fork.gameObject.SetActive(false);
+    }
+
+    // The fork falls out of your hand onto the table, with a clink.
+    IEnumerator DropFork()
+    {
+        fork.enabled = false;
+        fork.transform.SetPositionAndRotation(heldFork.position, heldFork.rotation);
+        heldFork.gameObject.SetActive(false);
+        fork.gameObject.SetActive(true);
+
+        Rigidbody body = fork.GetComponent<Rigidbody>();
+        body.isKinematic = false;
+        body.useGravity = true;
+        body.linearVelocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+
+        yield return new WaitForSeconds(forkClinkDelay);
+        if (forkClink != null) AudioSource.PlayClipAtPoint(forkClink, fork.transform.position);
+
+        // You can pick it up again once it has landed.
+        yield return new WaitForSeconds(Mathf.Max(0f, 1.5f - forkClinkDelay));
+        fork.enabled = true;
+    }
     IEnumerator PlayClip(AudioSource source, AudioClip clip)
     {
         source.clip = clip;
