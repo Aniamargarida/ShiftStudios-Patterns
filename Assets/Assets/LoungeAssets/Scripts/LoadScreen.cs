@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -7,14 +8,24 @@ using UnityEngine.SceneManagement;
 /// The loading screen between scenes. Doors (<see cref="LoadNextScene"/>) and the pause menu call
 /// <see cref="Load(string)"/>: the blob room (<see cref="LoadingIntro"/>) fades in over the old scene, then the
 /// LoadingScreen scene opens, and this component (in that scene) loads the real next scene in the background while
-/// the bar fills up inside the blob room. Once it's loaded, the blob room plays a few sounds of the next place before
-/// the scene switches on and fades in.
+/// the bar fills up and two tips about the scene you just played are shown under it.
+/// The next scene switches on while the bar is still showing (that's when the game freezes for a moment); after that
+/// the blob room plays a few sounds of the new place over it, and fades away.
 ///  - The panel is placed in front of the player's view when the scene opens, so it works in VR.
-///  - It stays up for at least <see cref="minimumSeconds"/>, so it doesn't just flash.
+///  - It stays up for at least <see cref="minimumSeconds"/> (or both tips), so it doesn't just flash.
 ///  - <see cref="LoadScene(int)"/> still works for loading by build index from a button.
 /// </summary>
 public class LoadScreen : MonoBehaviour
 {
+    // The two tips shown on the way to one scene (about the scene you just finished).
+    [System.Serializable]
+    public class Tips
+    {
+        public string nextScene;
+        [TextArea(3, 6)] public string whatYouExperienced;
+        [TextArea(3, 6)] public string didYouKnow;
+    }
+
     /// <summary>Name of the loading scene in the Build Profiles scene list.</summary>
     public const string LoadingSceneName = "LoadingScreen";
 
@@ -34,6 +45,13 @@ public class LoadScreen : MonoBehaviour
     [SerializeField, Min(0.3f)] float distance = 1.6f;
     [Tooltip("Seconds the loading screen stays up at least.")]
     [SerializeField, Min(0f)] float minimumSeconds = 1.5f;
+
+    [Header("Tips")]
+    [SerializeField] TMP_Text tipTitle;
+    [SerializeField] TMP_Text tipText;
+    [Tooltip("Seconds each tip stays up.")]
+    [SerializeField, Min(1f)] float tipSeconds = 7f;
+    [SerializeField] Tips[] tips;
 
     /// <summary>Goes to <paramref name="sceneName"/> through the loading screen (or straight there if the loading
     /// scene isn't in the build).</summary>
@@ -65,8 +83,15 @@ public class LoadScreen : MonoBehaviour
     static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == LoadingSceneName) return;
-        IsLoading = false;
         NextScene = null;
+        // With a blob room up, loading ends once it starts fading away (it calls Finished).
+        if (LoadingIntro.Current() == null) IsLoading = false;
+    }
+
+    /// <summary>The new scene is showing: doors and the pause menu work again.</summary>
+    public static void Finished()
+    {
+        IsLoading = false;
     }
 
     public void LoadScene(int sceneId)
@@ -95,28 +120,54 @@ public class LoadScreen : MonoBehaviour
     {
         if (operation == null) { IsLoading = false; yield break; }
         operation.allowSceneActivation = false;
-        float shownFor = 0f;
+
+        Tips tipsNow = FindTips(NextScene);
+        float showFor = tipsNow != null ? tipSeconds * 2f : minimumSeconds;
+        ShowTip(null, null);
+
+        // The scene loads in the background while the bar fills up and the tips show (one after the other).
         // Unity stops at 0.9 until the scene is allowed to switch on.
-        while (operation.progress < 0.9f || shownFor < minimumSeconds)
+        float shownFor = 0f;
+        while (operation.progress < 0.9f || shownFor < showFor)
         {
             shownFor += Time.unscaledDeltaTime;
+            if (tipsNow != null)
+            {
+                if (shownFor < tipSeconds) ShowTip("What you just experienced", tipsNow.whatYouExperienced);
+                else ShowTip("Did you know?", tipsNow.didYouKnow);
+            }
             float loaded = Mathf.Clamp01(operation.progress / 0.9f);
-            float timed = minimumSeconds > 0f ? Mathf.Clamp01(shownFor / minimumSeconds) : 1f;
+            float timed = showFor > 0f ? Mathf.Clamp01(shownFor / showFor) : 1f;
             SetProgress(Mathf.Min(loaded, timed));
             yield return null;
         }
         SetProgress(1f);
         yield return null;
 
-        // Second part: a few sounds of the next place in the blob room (not for the therapist office, it has its own).
+        // The blob room plays a few sounds of the new place once it has switched on
+        // (not for the therapist office, it has its own).
         LoadingIntro blobRoom = LoadingIntro.Current();
-        if (blobRoom != null && !string.IsNullOrEmpty(NextScene) && NextScene != "MainMenuScene")
-        {
-            if (LoadingScreen != null) LoadingScreen.SetActive(false);
-            yield return blobRoom.PlaySounds(NextScene);
-        }
+        if (blobRoom != null && NextScene != "MainMenuScene") blobRoom.PlaySoundsAfterSwitch(NextScene);
+
+        // Switch the scene on now, while the bar is still showing.
         NextScene = null;
         operation.allowSceneActivation = true;
+    }
+
+    Tips FindTips(string sceneName)
+    {
+        if (tips == null) return null;
+        foreach (Tips t in tips)
+        {
+            if (t.nextScene == sceneName) return t;
+        }
+        return null;
+    }
+
+    void ShowTip(string title, string text)
+    {
+        if (tipTitle != null) tipTitle.text = title ?? "";
+        if (tipText != null) tipText.text = text ?? "";
     }
 
     void SetProgress(float value)

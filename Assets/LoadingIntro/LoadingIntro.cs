@@ -6,9 +6,10 @@ using UnityEngine.SceneManagement;
 // The loading screen's blob room: grainy colour blobs drifting around you and a dark blue floor under your feet.
 // Switching scenes makes the game freeze for a moment, so the blobs are always in front of you when that happens:
 //  1. LoadScreen.Load calls Cover: the blobs fade in over the old scene, and only then the loading scene opens.
-//  2. In the loading scene the loading bar fills up inside the blob room, then you hear a few sounds of the place
-//     you're going to (PlaySounds).
-//  3. The new scene switches on behind the blobs. They wait until it runs smoothly, then fade away.
+//  2. In the loading scene the loading bar and the tips show inside the blob room while the next scene loads.
+//     The next scene switches on while the bar is still up.
+//  3. The blobs cover the new scene (held still: time and sound stopped) while you hear a few sounds of the place
+//     (PlaySounds). Then they wait until it runs smoothly, and fade away.
 // The looping sound (birds, chatter) keeps playing quietly in the new scene, until the next loading screen.
 public class LoadingIntro : MonoBehaviour
 {
@@ -44,6 +45,7 @@ public class LoadingIntro : MonoBehaviour
     float alpha;
     float backgroundVolume;   // the volume the loop keeps playing at in the new scene (0 = stop)
     XROrigin rig;             // the player in the scene that's showing now (found again after a scene change)
+    string soundsFor;         // the scene whose sounds play once it has switched on (null = none)
 
     // Fades the blobs in over the old scene, then opens sceneToOpen (normally the loading scene).
     public static void Cover(string sceneToOpen)
@@ -83,12 +85,15 @@ public class LoadingIntro : MonoBehaviour
     {
         ambience.outputAudioMixerGroup = PatternsAudio.Group(AudioChannel.Ambient);
         effects.outputAudioMixerGroup = PatternsAudio.Group(AudioChannel.Effects);
+        ambience.ignoreListenerPause = true;   // keeps playing while the new scene is held still
+        effects.ignoreListenerPause = true;
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (soundsFor != null) HoldScene(false);   // never leave the game stopped
         if (current == this) current = null;
     }
 
@@ -109,8 +114,14 @@ public class LoadingIntro : MonoBehaviour
         SceneManager.LoadScene(sceneToOpen);
     }
 
-    // The sounds for the scene that's coming. When this is done, LoadScreen switches the scene on.
-    public IEnumerator PlaySounds(string nextScene)
+    // LoadScreen calls this just before the next scene switches on.
+    public void PlaySoundsAfterSwitch(string nextScene)
+    {
+        soundsFor = nextScene;
+    }
+
+    // The sounds for the scene that just switched on (behind the blobs).
+    IEnumerator PlaySounds(string nextScene)
     {
         if (nextScene == "BedroomScene1")
         {
@@ -156,10 +167,29 @@ public class LoadingIntro : MonoBehaviour
         }
         else
         {
-            // The new scene: keep covering it until it runs smoothly, then fade away.
+            // The new scene: cover it while its sounds play, then until it runs smoothly, then fade away.
             DrawOnTop(true);
-            StartCoroutine(FadeAwayWhenSmooth());
+            StartCoroutine(RevealNewScene());
         }
+    }
+
+    IEnumerator RevealNewScene()
+    {
+        if (soundsFor != null)
+        {
+            HoldScene(true);   // nothing in the new scene starts before you can see it
+            yield return PlaySounds(soundsFor);
+            HoldScene(false);
+            soundsFor = null;
+        }
+        yield return FadeAwayWhenSmooth();
+    }
+
+    // Stops (or restarts) time and all sounds except the blob room's own.
+    void HoldScene(bool hold)
+    {
+        Time.timeScale = hold ? 0f : 1f;
+        AudioListener.pause = hold;
     }
 
     IEnumerator FadeAwayWhenSmooth()
@@ -176,6 +206,7 @@ public class LoadingIntro : MonoBehaviour
             else quickFrames = 0;
         }
 
+        LoadScreen.Finished();   // doors and the pause menu work again
         float startVolume = ambience.volume;
         for (float t = 0f; t < fadeSeconds; t += FrameTime())
         {
