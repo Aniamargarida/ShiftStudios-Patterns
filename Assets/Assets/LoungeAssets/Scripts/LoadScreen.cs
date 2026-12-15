@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// The loading screen between scenes. Doors (<see cref="LoadNextScene"/>) and the pause menu call
 /// <see cref="Load(string)"/>: that opens the LoadingScreen scene, and this component (in that scene) then loads the
-/// real next scene in the background while the bar fills up.
+/// real next scene in the background while the bar fills up. Once it's loaded, <see cref="LoadingIntro"/> plays a few
+/// sounds of the next place before it switches on and fades in.
 ///  - The panel is placed in front of the player's view when the scene opens, so it works in VR.
 ///  - It stays up for at least <see cref="minimumSeconds"/>, so it doesn't just flash.
 ///  - <see cref="LoadScene(int)"/> still works for loading by build index from a button.
@@ -104,6 +105,13 @@ public class LoadScreen : MonoBehaviour
         }
         SetProgress(1f);
         yield return null;
+
+        // Second part: a few sounds of the next place in the blob room (not for the therapist office, it has its own).
+        if (!string.IsNullOrEmpty(NextScene) && NextScene != "MainMenuScene")
+        {
+            if (LoadingScreen != null) LoadingScreen.SetActive(false);
+            yield return LoadingIntro.Make().PlaySounds(NextScene);
+        }
         NextScene = null;
         operation.allowSceneActivation = true;
     }
