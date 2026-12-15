@@ -10,7 +10,5 @@ public class PhoneInteraction : MonoBehaviour
         if (hasBeenPickedUp) return;
 
         hasBeenPickedUp = true;
-
-        Debug.Log("DIALOG START - Oh no, I'm late for work!");
     }
 }

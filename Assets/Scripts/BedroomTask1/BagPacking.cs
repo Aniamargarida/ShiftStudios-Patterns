@@ -42,7 +42,6 @@ public class BagPacking : MonoBehaviour
         // Doesn't count the same item twice
         if (!packedItems.Add(item)) return;
 
-        Debug.Log("Item packed: " + item.name);
 
         // Hides the object after it has been released
         StartCoroutine(HideWhenReleased(item, grab));
@@ -59,8 +58,6 @@ public class BagPacking : MonoBehaviour
         {
             taskCompleted = true;
             taskManager.CompleteBag();
-
-            Debug.Log("DIALOG START - Bag packed");
         }
     }
     
@@ -92,8 +89,6 @@ public class BagPacking : MonoBehaviour
             // Make the item visible again
             item.SetActive(true);
         }
-
-        Debug.Log("Bag reset - All items restored");
     }
 }
 

@@ -36,7 +36,7 @@ public class CoffeeMoment : MonoBehaviour
         cupFull = activeCup.IsFull();
         brewPressed = cupFull || brewing;
         cupPickedUp = false;
-        Step("Put the cup under the spout");
+        // Next step: Put the cup under the spout
     }
 
     public void CupRemoved(SelectExitEventArgs args)
@@ -50,7 +50,7 @@ public class CoffeeMoment : MonoBehaviour
     {
         if (cupPlaced && activeCup.IsFull())
         {
-            Wrong("The cup is already full!");
+            // Wrong action: The cup is already full!
             return;
         }
         if (brewing) return;
@@ -64,7 +64,7 @@ public class CoffeeMoment : MonoBehaviour
         if (cupPlaced)
         {
             brewPressed = true;
-            Step("Press the brew button");
+            // Next step: Press the brew button
         }
     }
 
@@ -73,7 +73,6 @@ public class CoffeeMoment : MonoBehaviour
         if (!finished)
         {
             finished = true;
-            Debug.Log("[TASK COMPLETE] You made a coffee and drank it.");
         }
     }
 
@@ -84,7 +83,7 @@ public class CoffeeMoment : MonoBehaviour
             cupFull = false;
             cupPickedUp = false;
             brewPressed = false;
-            Wrong("You spilled all your coffee! Put the cup back and brew another.");
+            // Wrong action: You spilled all your coffee! Put the cup back and brew another.
         }
     }
 
@@ -111,7 +110,7 @@ public class CoffeeMoment : MonoBehaviour
         if (cupPlaced && brewPressed && !cupFull && activeCup.IsFull())
         {
             cupFull = true;
-            Step("Wait for the cup to fill");
+            // Next step: Wait for the cup to fill
         }
 
         if (brewTimer >= pourTime)
@@ -120,7 +119,7 @@ public class CoffeeMoment : MonoBehaviour
             if (brewPressed && !cupFull)
             {
                 brewPressed = false;
-                Wrong("The cup isn't full. Put it back and brew again.");
+                // Wrong action: The cup isn't full. Put it back and brew again.
             }
         }
     }
@@ -138,7 +137,7 @@ public class CoffeeMoment : MonoBehaviour
         if (!warnedSpill)
         {
             warnedSpill = true;
-            Wrong("No cup! The coffee went all over the tray.");
+            // Wrong action: No cup! The coffee went all over the tray.
         }
         if (puddle == null) return;
         spilled += amount;
@@ -152,7 +151,7 @@ public class CoffeeMoment : MonoBehaviour
         if (cupFull && !cupPickedUp && activeCup != null && activeCup.InHand())
         {
             cupPickedUp = true;
-            Step("Pick up the full cup");
+            // Next step: Pick up the full cup
         }
     }
 
@@ -169,13 +168,5 @@ public class CoffeeMoment : MonoBehaviour
         if (trayRing != null) trayRing.material.color = c;
     }
 
-    void Step(string step)
-    {
-        if (!finished) Debug.Log("[Step] " + step);
-    }
 
-    void Wrong(string message)
-    {
-        if (!finished) Debug.Log("[Wrong action] " + message);
-    }
 }

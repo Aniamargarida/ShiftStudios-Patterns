@@ -16,7 +16,6 @@ public class Jelly : MonoBehaviour
             IsInJelly = true;
             moveProvider.moveSpeed = slowSpeed;
         }
-        Debug.Log("Something entered the jelly: " + other.name);
     }
 
     private void OnTriggerExit(Collider other)
@@ -27,5 +26,4 @@ public class Jelly : MonoBehaviour
             moveProvider.moveSpeed = normalSpeed;
         }
     }
-
 }

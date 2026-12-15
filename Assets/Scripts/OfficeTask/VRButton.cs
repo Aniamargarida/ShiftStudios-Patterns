@@ -42,8 +42,6 @@ public class VRButton : MonoBehaviour
         onPress.Invoke();
 
       
-        //local position, means the top position based on the parent, so I can move the parent
-        //top.transform.localPosition = new Vector3(0, 0.88f,0);
 
         //make it so that when you press it its the oposite of isactive default value
         isActive = !isActive;

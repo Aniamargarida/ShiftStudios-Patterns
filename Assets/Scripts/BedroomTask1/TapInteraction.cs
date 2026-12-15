@@ -18,8 +18,6 @@ public class TapInteraction : MonoBehaviour
             waterEffect.SetActive(false);
 
         taskManager.CompleteTap();
-
-        Debug.Log("DIALOG START - Tap turned off");
     }
 
     // Called when a new checklist appears
@@ -29,8 +27,6 @@ public class TapInteraction : MonoBehaviour
 
         if (waterEffect != null)
             waterEffect.SetActive(true);
-
-        Debug.Log("Tap reset - Water running again");
     }
 }
 

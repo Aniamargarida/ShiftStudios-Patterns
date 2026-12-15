@@ -30,8 +30,6 @@ public class PhoneNotification : MonoBehaviour
         {
             ringtone.Play();
         }
-
-        Debug.Log("PHONE NOTIFICATION - New checklist available");
     }
 
     private void OnPhoneGrabbed(SelectEnterEventArgs args)

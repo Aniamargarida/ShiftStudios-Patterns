@@ -76,7 +76,6 @@ public class TaskManager : MonoBehaviour
             if (phoneNotification != null)
                 phoneNotification.RingPhone();
 
-            Debug.Log("CHECKLIST COMPLETE - New tasks added!");
 
             // Resets task completion states
             tapDone = false;
@@ -153,7 +152,6 @@ public class TaskManager : MonoBehaviour
         if (bagPacking != null)
             bagPacking.ResetBag();
 
-        Debug.Log("NEW CHECKLIST SEEN - Household tasks reset");
         
         if (completedCycles >= 2 && notebookInteraction != null)
         {

@@ -103,7 +103,6 @@ public class FishFeedingInteraction : MonoBehaviour
         if (taskManager != null)
             taskManager.CompleteFish();
 
-        Debug.Log("DIALOG START - Fish fed");
 
         isPouring = false;
     }
@@ -133,9 +132,6 @@ public class FishFeedingInteraction : MonoBehaviour
             startingPosition,
             startingRotation
         );
-
-        Debug.Log("Fish food reset - Ready to feed again");
     }
-
 }
 

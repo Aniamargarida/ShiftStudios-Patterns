@@ -80,8 +80,6 @@ public class HandWashingZone : MonoBehaviour
             {
                 isBecomingDirty = false;
                 washingTimer = 0f;
-
-                Debug.Log("HANDS ARE DIRTY AGAIN!");
             }
 
             return;
@@ -112,8 +110,6 @@ public class HandWashingZone : MonoBehaviour
             {
                 washingCompleted = true;
                 SetHandColor(cleanColor);
-
-                Debug.Log("HANDS ARE CLEAN!");
             }
         }
     }
@@ -155,7 +151,6 @@ public class HandWashingZone : MonoBehaviour
         isBecomingDirty = true;
         contaminationTimer = 0f;
 
-        Debug.Log("INTRUSIVE THOUGHT TRIGGERED!");
 
         //dialogue system later
         onIntrusiveThought?.Invoke();

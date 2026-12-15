@@ -123,7 +123,6 @@ public class SleepSceneFlow : MonoBehaviour
     {
         CurrentPhase = phase;
         phaseTime = 0f;
-        Debug.Log($"[SleepSceneFlow] {phase}", this);
 
         switch (phase)
         {

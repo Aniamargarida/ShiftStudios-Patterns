@@ -72,7 +72,6 @@ public class GazeTrigger : MonoBehaviour
     {
         if (triggerOnlyOnce && hasTriggered) return;
         hasTriggered = true;
-        Debug.Log("Looking at " + name);
 
         // Audio
         foreach (var entry in audios)

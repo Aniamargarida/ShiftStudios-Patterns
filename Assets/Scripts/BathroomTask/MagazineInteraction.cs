@@ -49,8 +49,6 @@ public class MagazineInteraction : MonoBehaviour
 
         magazineCanvas.SetActive(true);
         isOpen = true;
-
-        Debug.Log("Magazine opened");
     }
 
     public void CloseMagazine()
@@ -60,7 +58,5 @@ public class MagazineInteraction : MonoBehaviour
 
         magazineCanvas.SetActive(false);
         isOpen = false;
-
-        Debug.Log("Magazine closed");
     }
 }

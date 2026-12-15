@@ -65,8 +65,6 @@ public class GazeUnlockZone : MonoBehaviour
             if (r != null) r.enabled = true;
 
         BuildGhosts();
-
-        Debug.Log("Player entered the zone, gaze unlocked");
     }
 
     // Called by the puzzle after the last try: the items stop glowing

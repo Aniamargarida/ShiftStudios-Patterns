@@ -26,14 +26,10 @@ public class NotebookInteraction : MonoBehaviour
             Quaternion.LookRotation(-forward, Vector3.up);
 
         notebookCanvas.SetActive(true);
-
-        Debug.Log("Notebook opened");
     }
 
     public void CloseNotebook()
     {
         notebookCanvas.SetActive(false);
-
-        Debug.Log("Notebook closed");
     }
 }

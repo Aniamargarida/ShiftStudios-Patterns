@@ -19,8 +19,6 @@ public class StoveManager : MonoBehaviour
         {
             greenIndicator.SetActive(false);
             taskManager.CompleteStove();
-
-            Debug.Log("DIALOG START - Stove turned off");
         }
     }
     public void ResetStove()
@@ -32,8 +30,6 @@ public class StoveManager : MonoBehaviour
 
         if (greenIndicator != null)
             greenIndicator.SetActive(true);
-
-        Debug.Log("Stove reset - Both knobs are on again");
     }
 }
 
