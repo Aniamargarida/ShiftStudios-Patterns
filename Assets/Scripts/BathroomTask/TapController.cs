@@ -1,17 +1,27 @@
 
-
 using UnityEngine;
 
 public class TapController : MonoBehaviour
 {
+    [Header("Water Effect")]
     [SerializeField] private ParticleSystem waterEffect;
+
+    [Header("Water Sound")]
+    [SerializeField] private AudioSource waterAudio;
 
     public bool IsWaterRunning { get; private set; }
 
     void Start()
     {
         IsWaterRunning = false;
-        waterEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        waterEffect.Stop(
+            true,
+            ParticleSystemStopBehavior.StopEmittingAndClear
+        );
+
+        if (waterAudio != null)
+            waterAudio.Stop();
     }
 
     public void ToggleWater()
@@ -21,12 +31,19 @@ public class TapController : MonoBehaviour
         if (IsWaterRunning)
         {
             waterEffect.Play();
+
+            if (waterAudio != null)
+                waterAudio.Play();
         }
         else
         {
             waterEffect.Stop();
+
+            if (waterAudio != null)
+                waterAudio.Stop();
         }
     }
 }
+
 
 

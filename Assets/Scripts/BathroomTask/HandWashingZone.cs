@@ -6,7 +6,7 @@ public class HandWashingZone : MonoBehaviour
 {
     [Header("Washing Settings")]
     [SerializeField] private TapController tapController;
-    [SerializeField] private float washingDuration = 7f;
+    [SerializeField] private float washingDuration = 4f;
 
     [Header("Contamination Settings")]
     [SerializeField] private float contaminationDuration = 1.5f;
@@ -25,6 +25,10 @@ public class HandWashingZone : MonoBehaviour
 
     [Header("Dialogue (For Later)")]
     [SerializeField] private UnityEvent onIntrusiveThought;
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip handsCleanAudio;
+    [SerializeField] private AudioClip handsDirtyAudio;
 
     private bool leftHandInside;
     private bool rightHandInside;
@@ -42,7 +46,7 @@ public class HandWashingZone : MonoBehaviour
 
     private const string ColorProperty = "_BaseColor";
 
-    void Start()
+    private void Start()
     {
         leftHandInstance = new Material(dirtyMaterial);
         rightHandInstance = new Material(dirtyMaterial);
@@ -56,7 +60,7 @@ public class HandWashingZone : MonoBehaviour
         SetHandColor(dirtyColor);
     }
 
-    void Update()
+    private void Update()
     {
         if (sinkAnnoyance != null)
             sinkAnnoyance.SetShown(!washingCompleted || isBecomingDirty);
@@ -80,6 +84,9 @@ public class HandWashingZone : MonoBehaviour
             {
                 isBecomingDirty = false;
                 washingTimer = 0f;
+
+                // Audio 2: Hands are completely dirty.
+                PlaySound(handsDirtyAudio);
             }
 
             return;
@@ -88,7 +95,7 @@ public class HandWashingZone : MonoBehaviour
         if (washingCompleted)
             return;
 
-        // Gradually clean hands while washing.
+        // Hands gradually become clean.
         if (tapController != null &&
             tapController.IsWaterRunning &&
             leftHandInside &&
@@ -110,6 +117,9 @@ public class HandWashingZone : MonoBehaviour
             {
                 washingCompleted = true;
                 SetHandColor(cleanColor);
+
+                // Audio 1: Hands are completely clean.
+                PlaySound(handsCleanAudio);
             }
         }
     }
@@ -164,7 +174,13 @@ public class HandWashingZone : MonoBehaviour
             rightHandInstance.SetColor(ColorProperty, color);
     }
 
-    void OnDestroy()
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
+    }
+
+    private void OnDestroy()
     {
         if (leftHandInstance != null)
             Destroy(leftHandInstance);
@@ -173,3 +189,4 @@ public class HandWashingZone : MonoBehaviour
             Destroy(rightHandInstance);
     }
 }
+

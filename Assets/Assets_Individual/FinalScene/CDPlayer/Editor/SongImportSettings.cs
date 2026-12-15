@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public class SongImportSettings : AssetPostprocessor
 {
-    public const string SongFolder = "Assets/Assets/FinalScene/Audio/";
+    public const string SongFolder = "Assets/Assets_Individual/FinalScene/Audio/";
 
     void OnPreprocessAudio()
     {

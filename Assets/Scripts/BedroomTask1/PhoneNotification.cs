@@ -6,6 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class PhoneNotification : MonoBehaviour
 {
     [SerializeField] private AudioSource ringtone;
+    [SerializeField] private GlowEffect phoneGlow;
 
     private XRGrabInteractable phoneGrab;
 
@@ -27,16 +28,19 @@ public class PhoneNotification : MonoBehaviour
     public void RingPhone()
     {
         if (ringtone != null && !ringtone.isPlaying)
-        {
             ringtone.Play();
-        }
+
+        if (phoneGlow != null)
+            phoneGlow.StartGlow();
     }
 
     private void OnPhoneGrabbed(SelectEnterEventArgs args)
     {
         if (ringtone != null)
             ringtone.Stop();
+
+        if (phoneGlow != null)
+            phoneGlow.StopGlow();
     }
 }
-
 
