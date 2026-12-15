@@ -78,7 +78,7 @@ public class LoungeManager : MonoBehaviour
         yield return PlayClip(internalVoice, playerReply);
         StartCoroutine(CoworkerLastLines());
         yield return new WaitForSeconds(lowerAfterSeconds);
-        StartCoroutine(LowerCoworker());
+        StartCoroutine(Fade.Volume(coworkerVoice, loweredVolume, lowerFadeSeconds));
         internalVoice.clip = thoughtsBFork;
         internalVoice.Play();
 
@@ -93,7 +93,7 @@ public class LoungeManager : MonoBehaviour
 
         // More thoughts while the room turns to jelly.
         yield return new WaitWhile(() => PauseMenu.StillPlaying(internalVoice));
-        StartCoroutine(TurnOnJelly());
+        StartCoroutine(Fade.Weight(jelly, 1f, jellyRampSeconds));
         yield return PlayClip(internalVoice, thoughtsAFork);
 
         // The notebook glows; pick it up and read it until you close it.
@@ -123,26 +123,7 @@ public class LoungeManager : MonoBehaviour
         yield return PlayClip(coworkerVoice, coworkerLine3);
     }
 
-    IEnumerator LowerCoworker()
-    {
-        float startVolume = coworkerVoice.volume;
-        for (float t = 0f; t < lowerFadeSeconds; t += Time.deltaTime)
-        {
-            coworkerVoice.volume = Mathf.Lerp(startVolume, loweredVolume, t / lowerFadeSeconds);
-            yield return null;
-        }
-        coworkerVoice.volume = loweredVolume;
-    }
 
-    IEnumerator TurnOnJelly()
-    {
-        for (float t = 0f; t < jellyRampSeconds; t += Time.deltaTime)
-        {
-            jelly.weight = t / jellyRampSeconds;
-            yield return null;
-        }
-        jelly.weight = 1f;
-    }
 
     IEnumerator PlayClip(AudioSource source, AudioClip clip)
     {

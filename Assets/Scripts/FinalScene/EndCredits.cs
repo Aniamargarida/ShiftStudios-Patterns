@@ -98,12 +98,7 @@ public class EndCredits : MonoBehaviour
 
     IEnumerator FadeOutRain()
     {
-        float startVolume = rain.volume;
-        for (float t = 0f; t < rainFadeSeconds; t += Time.deltaTime)
-        {
-            rain.volume = startVolume * (1f - t / rainFadeSeconds);
-            yield return null;
-        }
+        yield return Fade.Volume(rain, 0f, rainFadeSeconds);
         rain.Stop();
     }
 

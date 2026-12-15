@@ -95,9 +95,8 @@ public class PauseMenu : MonoBehaviour
         else
         {
             // In front of the eyes, level.
-            Vector3 forward = Vector3.ProjectOnPlane(eyes.forward, Vector3.up);
-            if (forward == Vector3.zero) forward = Vector3.ProjectOnPlane(eyes.up, Vector3.up);   // looking straight down
-            Vector3 middle = eyes.position + forward.normalized * distanceMetres * scale + Vector3.up * heightMetres * scale;
+            Vector3 forward = PlayerView.LevelForward(eyes);
+            Vector3 middle = eyes.position + forward * distanceMetres * scale + Vector3.up * heightMetres * scale;
             Place(middle, forward, metresPerUnit * scale);
         }
 

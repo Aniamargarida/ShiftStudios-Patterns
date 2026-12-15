@@ -35,9 +35,7 @@ public class MagazineInteraction : MonoBehaviour
         }
 
         // Get the player's forward direction
-        Vector3 forward = playerCamera.forward;
-        forward.y = 0f;
-        forward.Normalize();
+        Vector3 forward = PlayerView.LevelForward(playerCamera);
 
         // Position magazine in front of the player
         magazineCanvas.transform.position =

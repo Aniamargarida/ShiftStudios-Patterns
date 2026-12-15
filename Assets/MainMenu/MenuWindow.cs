@@ -165,8 +165,7 @@ public class MenuWindow : MonoBehaviour
     void PlaceInFront()
     {
         Transform eyes = head.transform;
-        Vector3 forward = Vector3.ProjectOnPlane(eyes.forward, Vector3.up).normalized;
-        if (forward == Vector3.zero) forward = origin.transform.forward;
+        Vector3 forward = PlayerView.LevelForward(eyes);
         centre = eyes.position + forward * distanceMetres * Metre() + Vector3.up * heightMetres * Metre();
         rotation = Quaternion.LookRotation(centre - eyes.position, Vector3.up);
         scale = widthMetres * Metre() / (openingHalfSize.x * 2f);

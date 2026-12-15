@@ -106,39 +106,15 @@ public class GazeTrigger : MonoBehaviour
         entry.source.Play();
 
         yield return new WaitUntil(() => released);
-        yield return FadeAudio(entry.source, 0f, audioFadeOutTime);
+        yield return Fade.Volume(entry.source, 0f, audioFadeOutTime);
     }
 
-    IEnumerator FadeAudio(AudioSource source, float target, float duration)
-    {
-        float start = source.volume;
-        float t = 0f;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            source.volume = Mathf.Lerp(start, target, t / duration);
-            yield return null;
-        }
-        source.volume = target;
-    }
 
     IEnumerator FadeInHoldOut()
     {
-        yield return FadeVolume(1f, fadeInTime);
+        yield return Fade.Weight(postProcessVolume, 1f, fadeInTime);
         yield return new WaitUntil(() => released);
-        yield return FadeVolume(0f, fadeOutTime);
+        yield return Fade.Weight(postProcessVolume, 0f, fadeOutTime);
     }
 
-    IEnumerator FadeVolume(float target, float duration)
-    {
-        float start = postProcessVolume.weight;
-        float t = 0f;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            postProcessVolume.weight = Mathf.Lerp(start, target, t / duration);
-            yield return null;
-        }
-        postProcessVolume.weight = target;
-    }
 }

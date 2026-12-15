@@ -191,10 +191,7 @@ public class LoadScreen : MonoBehaviour
         var cam = Camera.main;
         var panel = LoadingScreen != null ? LoadingScreen.transform : transform;
         if (cam == null) return;
-        var forward = cam.transform.forward;
-        forward.y = 0f;
-        if (forward.sqrMagnitude < 1e-4f) forward = Vector3.forward;
-        forward.Normalize();
+        Vector3 forward = PlayerView.LevelForward(cam.transform);
         panel.position = cam.transform.position + forward * distance;
         panel.rotation = Quaternion.LookRotation(forward, Vector3.up);
     }
