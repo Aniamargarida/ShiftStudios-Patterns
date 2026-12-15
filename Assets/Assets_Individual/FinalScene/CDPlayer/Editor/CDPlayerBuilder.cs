@@ -16,8 +16,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 /// </summary>
 public static class CDPlayerBuilder
 {
-    const string ModelPath = "Assets/Assets/FinalScene/CD Player.fbx";
-    const string Root = "Assets/CDPlayer";
+    const string ModelPath = "Assets/Assets_Individual/FinalScene/CD Player.fbx";
+    const string Root = "Assets/Assets_Individual/FinalScene/CDPlayer";
     const string PrefabPath = Root + "/CDPlayer.prefab";
     const float CDDiameter = 0.12f;      // A real CD is 12 cm across; the whole model is scaled to match.
     const float SlotRadius = 0.05f;      // How close (m) the CD has to be to the tray before it snaps in.
@@ -194,8 +194,8 @@ public static class CDPlayerBuilder
         var basePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(basePath);
         var songs = new[]
         {
-            AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Assets/FinalScene/Audio/The Smiths - Asleep (Official Video).mp3"),
-            AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Assets/FinalScene/Audio/The Medication Is Wearing Off.mp3"),
+            AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Assets_Individual/FinalScene/Audio/The Smiths - Asleep (Official Video).mp3"),
+            AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Assets_Individual/FinalScene/Audio/The Medication Is Wearing Off.mp3"),
         };
         MixtapeVariant(basePrefab, "Mixtape 1", mixtape1Mat, songs);
         MixtapeVariant(basePrefab, "Mixtape 2", mixtape2Mat, new AudioClip[0]);
@@ -229,7 +229,7 @@ public static class CDPlayerBuilder
         return mat;
     }
 
-    const string HeadphonesModelPath = "Assets/Assets/FinalScene/Headphones.fbx";
+    const string HeadphonesModelPath = "Assets/Assets_Individual/FinalScene/Headphones.fbx";
     const string HeadphonesPrefabPath = Root + "/Headphones.prefab";
     const float HeadphonesHeight = 0.21f;   // real over-ear headphones are about 20 cm tall
 
