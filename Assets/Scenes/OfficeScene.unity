@@ -34154,6 +34154,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1316992768552313793, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1902038948575473951, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_RequestedTrackingOriginMode
       value: 1
@@ -34242,6 +34246,10 @@ PrefabInstance:
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 3687527090493148644, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
+    - target: {fileID: 8310940423573126494, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2856558020254877479, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
     m_RemovedGameObjects: []

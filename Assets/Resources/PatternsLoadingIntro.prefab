@@ -337,7 +337,7 @@ MonoBehaviour:
   ambience: {fileID: 6669779804176598186}
   effects: {fileID: 7260528669026879128}
   fadeSeconds: 2.5
-  birds: {fileID: 8300000, guid: 3173f7bf5ad774499ae1c1ecdd9a2009, type: 3}
+  birds: {fileID: 8300000, guid: 01d7ef775fe9e4f2aaf95a8c5a962b85, type: 3}
   alarmClock: {fileID: 8300000, guid: 72b3157a9e71d4ee0a9e3f3aeec16822, type: 3}
   chatter: {fileID: 8300000, guid: 1fc50094fe009495d80c6f9c4140c862, type: 3}
   officeDoor: {fileID: 8300000, guid: e79e4ded5398942138935d8a0f5b9837, type: 3}

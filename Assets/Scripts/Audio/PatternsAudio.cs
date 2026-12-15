@@ -42,7 +42,8 @@ public static class PatternsAudio
 
     public static float Get(AudioChannel channel)
     {
-        return PlayerPrefs.GetFloat("Patterns.Volume." + channel, 1f);
+        float start = channel == AudioChannel.Music ? 0.5f : 1f;   // the music starts at half, the rest at full
+        return PlayerPrefs.GetFloat("Patterns.Volume." + channel, start);
     }
 
     public static void Set(AudioChannel channel, float volume)

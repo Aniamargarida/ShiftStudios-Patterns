@@ -19,7 +19,7 @@ public class LoadingIntro : MonoBehaviour
     [SerializeField] AudioClip birds;
     [SerializeField] AudioClip alarmClock;        // only the last 6 seconds of the alarm
 
-    [Header("Office")]
+    [Header("Office and eating area")]
     [SerializeField] AudioClip chatter;
     [SerializeField] AudioClip officeDoor;
     [SerializeField] float chatterBeforeDoor = 2f;
@@ -67,7 +67,7 @@ public class LoadingIntro : MonoBehaviour
             Loop(birds, 1f);
             yield return PlayAndWait(alarmClock);
         }
-        else if (nextScene == "OfficeScene")
+        else if (nextScene == "OfficeScene" || nextScene == "EatingArea")
         {
             Loop(chatter, 1f);
             yield return new WaitForSecondsRealtime(chatterBeforeDoor);

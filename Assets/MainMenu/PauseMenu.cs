@@ -20,7 +20,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] float metresPerUnit = 0.26f;      // size of one menu unit (an option is a quarter unit tall)
     [SerializeField] Vector2 menuCentre = new Vector2(0.3f, -0.5f);   // this point of the menu ends up in front of the player
     [Header("Next to the hand")]   // where the menu sits compared to the hand's pause button (in the button's own space)
-    [SerializeField] Vector3 handPosition = new Vector3(3.668f, -3.291f, -4.344f);
+    [SerializeField] Vector3 handPosition = new Vector3(3.668f, -3.291f, -6.125f);   // 15% of the menu higher than first placed, so the hand doesn't cover the Back button
     [SerializeField] Vector3 handRotation = new Vector3(357f, 90f, 270f);
     [SerializeField] float handScale = 3.125f;
     [SerializeField] string mainMenuScene = "MainMenuScene";

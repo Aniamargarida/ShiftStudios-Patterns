@@ -372,7 +372,7 @@ public class GooMenu : MonoBehaviour
 
     // The credits file to text: "## Section" headings, "- Role: Names" credits and small plain lines.
     // Everything between <!-- and --> is a note for whoever fills it in, and is skipped.
-    string FormatCredits(string file)
+    public static string FormatCredits(string file)
     {
         string result = "";
         bool inNote = false;

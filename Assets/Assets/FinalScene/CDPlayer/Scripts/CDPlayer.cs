@@ -210,6 +210,7 @@ public class CDPlayer : MonoBehaviour
     void CheckSong()
     {
         if (!playing) return;
+        if (PauseMenu.paused) return;   // while paused Unity says the song isn't playing, but it isn't over
 
         if (music.isPlaying)
         {
