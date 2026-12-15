@@ -92,7 +92,7 @@ public class LoungeManager : MonoBehaviour
         }
 
         // More thoughts while the room turns to jelly.
-        yield return new WaitWhile(() => PauseMenu.StillPlaying(internalVoice));
+        yield return new WaitWhile(() => GameHold.StillPlaying(internalVoice));
         StartCoroutine(Fade.Weight(jelly, 1f, jellyRampSeconds));
         yield return PlayClip(internalVoice, thoughtsAFork);
 
@@ -122,8 +122,6 @@ public class LoungeManager : MonoBehaviour
         yield return PlayClip(coworkerVoice, coworkerLine2);
         yield return PlayClip(coworkerVoice, coworkerLine3);
     }
-
-
 
     IEnumerator PlayClip(AudioSource source, AudioClip clip)
     {

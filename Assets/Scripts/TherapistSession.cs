@@ -38,7 +38,7 @@ public class TherapistSession : MonoBehaviour
 
         therapistVoice.Play();
         therapist.SetBool("Talking", true);
-        yield return new WaitWhile(() => PauseMenu.StillPlaying(therapistVoice));
+        yield return new WaitWhile(() => GameHold.StillPlaying(therapistVoice));
         therapist.SetBool("Talking", false);
 
         // "See you next week": the door opens and you can walk out.

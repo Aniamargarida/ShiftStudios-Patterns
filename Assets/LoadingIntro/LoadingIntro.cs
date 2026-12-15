@@ -45,13 +45,17 @@ public class LoadingIntro : MonoBehaviour
     float alpha;
     float backgroundVolume;   // the volume the loop keeps playing at in the new scene (0 = stop)
     XROrigin rig;             // the player in the scene that's showing now (found again after a scene change)
-    string soundsFor;         // the scene whose sounds play once it has switched on (null = none)
+    bool covering;            // from Cover until it starts fading away in the new scene
+    Material blobsMaterial, floorMaterial;
+    static readonly int TimeId = Shader.PropertyToID("_T");
+    static readonly int AlphaId = Shader.PropertyToID("_Alpha");
 
     // Fades the blobs in over the old scene, then opens sceneToOpen (normally the loading scene).
     public static void Cover(string sceneToOpen)
     {
         LoadingIntro old = current;
         current = Instantiate(Resources.Load<LoadingIntro>("PatternsLoadingIntro"));
+        current.covering = true;
         DontDestroyOnLoad(current.gameObject);   // it stays through all the scene changes
         current.StartCoroutine(current.CoverAndOpen(old, sceneToOpen));
     }
@@ -75,14 +79,13 @@ public class LoadingIntro : MonoBehaviour
         alpha = 1f;
     }
 
-    // The blob room that's showing now (LoadScreen asks it to play the sounds).
-    public static LoadingIntro Current()
-    {
-        return current;
-    }
+    // True while a scene change is covering the view (doors and the pause menu wait for it).
+    public static bool Covering => current != null && current.covering;
 
     void Awake()
     {
+        blobsMaterial = blobs.material;
+        floorMaterial = floor.material;
         ambience.outputAudioMixerGroup = PatternsAudio.Group(AudioChannel.Ambient);
         effects.outputAudioMixerGroup = PatternsAudio.Group(AudioChannel.Effects);
         ambience.ignoreListenerPause = true;   // keeps playing while the new scene is held still
@@ -93,7 +96,7 @@ public class LoadingIntro : MonoBehaviour
     void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        if (soundsFor != null) HoldScene(false);   // never leave the game stopped
+        GameHold.Set(this, false);   // never leave the game stopped
         if (current == this) current = null;
     }
 
@@ -112,12 +115,6 @@ public class LoadingIntro : MonoBehaviour
 
         yield return null;   // one more frame, so the headset really shows the blobs before the game freezes
         SceneManager.LoadScene(sceneToOpen);
-    }
-
-    // LoadScreen calls this just before the next scene switches on.
-    public void PlaySoundsAfterSwitch(string nextScene)
-    {
-        soundsFor = nextScene;
     }
 
     // The sounds for the scene that just switched on (behind the blobs).
@@ -151,14 +148,11 @@ public class LoadingIntro : MonoBehaviour
             Loop(rain, 1f);
             yield return new WaitForSecondsRealtime(rainSeconds);
         }
-        else
-        {
-            yield return new WaitForSecondsRealtime(1f);   // no sounds for this scene
-        }
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        rig = FindAnyObjectByType<XROrigin>();
         if (scene.name == LoadScreen.LoadingSceneName)
         {
             // The loading scene: the blob room replaces its room, and the loading bar shows inside it.
@@ -169,27 +163,16 @@ public class LoadingIntro : MonoBehaviour
         {
             // The new scene: cover it while its sounds play, then until it runs smoothly, then fade away.
             DrawOnTop(true);
-            StartCoroutine(RevealNewScene());
+            StartCoroutine(RevealNewScene(scene.name));
         }
     }
 
-    IEnumerator RevealNewScene()
+    IEnumerator RevealNewScene(string sceneName)
     {
-        if (soundsFor != null)
-        {
-            HoldScene(true);   // nothing in the new scene starts before you can see it
-            yield return PlaySounds(soundsFor);
-            HoldScene(false);
-            soundsFor = null;
-        }
+        GameHold.Set(this, true);   // nothing in the new scene starts before you can see it (the blob room keeps its sound)
+        yield return PlaySounds(sceneName);
+        GameHold.Set(this, false);
         yield return FadeAwayWhenSmooth();
-    }
-
-    // Stops (or restarts) time and all sounds except the blob room's own.
-    void HoldScene(bool hold)
-    {
-        Time.timeScale = hold ? 0f : 1f;
-        AudioListener.pause = hold;
     }
 
     IEnumerator FadeAwayWhenSmooth()
@@ -206,7 +189,7 @@ public class LoadingIntro : MonoBehaviour
             else quickFrames = 0;
         }
 
-        LoadScreen.Finished();   // doors and the pause menu work again
+        covering = false;   // doors and the pause menu work again
         float startVolume = ambience.volume;
         for (float t = 0f; t < fadeSeconds; t += FrameTime())
         {
@@ -233,7 +216,6 @@ public class LoadingIntro : MonoBehaviour
 
         // Around the player's head, with the floor at the rig's feet.
         Camera eyes = Camera.main;
-        if (rig == null) rig = FindAnyObjectByType<XROrigin>();
         if (eyes != null)
         {
             blobs.transform.position = eyes.transform.position;
@@ -241,18 +223,18 @@ public class LoadingIntro : MonoBehaviour
             floor.transform.position = new Vector3(eyes.transform.position.x, feet + 0.01f, eyes.transform.position.z);
         }
 
-        blobs.material.SetFloat("_T", Time.unscaledTime);
-        blobs.material.SetFloat("_Alpha", alpha);
-        floor.material.SetFloat("_T", Time.unscaledTime);
-        floor.material.SetFloat("_Alpha", alpha);
+        blobsMaterial.SetFloat(TimeId, Time.unscaledTime);
+        blobsMaterial.SetFloat(AlphaId, alpha);
+        floorMaterial.SetFloat(TimeId, Time.unscaledTime);
+        floorMaterial.SetFloat(AlphaId, alpha);
     }
 
     // On top of everything (covering a scene), or behind the transparent things (so the loading bar shows).
     // The sorting order counts before the render queue: the hands' pointing rays use 30005, so the blobs go higher.
     void DrawOnTop(bool onTop)
     {
-        blobs.material.renderQueue = onTop ? 4000 : 2998;
-        floor.material.renderQueue = onTop ? 4001 : 2999;
+        blobsMaterial.renderQueue = onTop ? 4000 : 2998;
+        floorMaterial.renderQueue = onTop ? 4001 : 2999;
         blobs.sortingOrder = onTop ? 32000 : 0;
         floor.sortingOrder = onTop ? 32001 : 0;
     }
@@ -260,7 +242,6 @@ public class LoadingIntro : MonoBehaviour
     // The loading scene's room (everything except the player and the loading bar) goes away.
     void HideLoadingRoom()
     {
-        rig = FindAnyObjectByType<XROrigin>();
         foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
         {
             if (r.transform.IsChildOf(transform)) continue;

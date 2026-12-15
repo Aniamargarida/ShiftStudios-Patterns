@@ -1,14 +1,9 @@
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
 
+// Hooked to the phone's grab event in the bedroom. Picking up the phone needs no extra action (yet).
 public class PhoneInteraction : MonoBehaviour
 {
-    private bool hasBeenPickedUp = false;
-
     public void OnPhoneGrabbed()
     {
-        if (hasBeenPickedUp) return;
-
-        hasBeenPickedUp = true;
     }
 }

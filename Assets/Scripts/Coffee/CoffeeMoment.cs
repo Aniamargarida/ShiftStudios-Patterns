@@ -3,8 +3,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 // The coffee maker and its little sequence (from VR_Development_3-interactions, M1, without the plug):
 // cup under the spout, press brew, wait for the cup to fill, pick it up, drink. Handles the wrong actions
-// (brewing without a cup, brewing into a full cup, taking the cup away too early, spilling it all) and
-// logs every step to the Console.
+// (brewing without a cup, brewing into a full cup, taking the cup away too early, spilling it all).
 public class CoffeeMoment : MonoBehaviour
 {
     [Header("Machine")]
@@ -19,10 +18,10 @@ public class CoffeeMoment : MonoBehaviour
     [Header("Sounds")]
     [SerializeField] AudioSource pourSound;
 
-    bool cupPlaced, brewPressed, cupFull, cupPickedUp, finished;
+    bool cupPlaced, brewPressed, cupFull, finished;
 
     Cup activeCup;
-    bool brewing, warnedSpill;
+    bool brewing;
     float brewTimer, spilled;
 
     public void CupPlaced(SelectEnterEventArgs args)
@@ -35,8 +34,6 @@ public class CoffeeMoment : MonoBehaviour
 
         cupFull = activeCup.IsFull();
         brewPressed = cupFull || brewing;
-        cupPickedUp = false;
-        // Next step: Put the cup under the spout
     }
 
     public void CupRemoved(SelectExitEventArgs args)
@@ -48,42 +45,29 @@ public class CoffeeMoment : MonoBehaviour
 
     public void PressBrew()
     {
-        if (cupPlaced && activeCup.IsFull())
-        {
-            // Wrong action: The cup is already full!
-            return;
-        }
-        if (brewing) return;
+        // The cup is already full, or it's already brewing.
+        if ((cupPlaced && activeCup.IsFull()) || brewing) return;
 
         brewing = true;
         brewTimer = 0f;
-        warnedSpill = false;
         stream.SetActive(true);
         if (pourSound != null) pourSound.Play();
         SetBrewLight(true);
-        if (cupPlaced)
-        {
-            brewPressed = true;
-            // Next step: Press the brew button
-        }
+        if (cupPlaced) brewPressed = true;
     }
 
     public void Drink()
     {
-        if (!finished)
-        {
-            finished = true;
-        }
+        finished = true;
     }
 
     public void CupEmptied(Cup cup)
     {
         if (cup == activeCup && cupFull && !finished)
         {
+            // Spilled it all: put the cup back and brew another.
             cupFull = false;
-            cupPickedUp = false;
             brewPressed = false;
-            // Wrong action: You spilled all your coffee! Put the cup back and brew another.
         }
     }
 
@@ -97,7 +81,6 @@ public class CoffeeMoment : MonoBehaviour
     void Update()
     {
         if (brewing) Brew();
-        CheckPickUp();
     }
 
     void Brew()
@@ -107,20 +90,13 @@ public class CoffeeMoment : MonoBehaviour
         if (cupPlaced) activeCup.AddCoffee(amount);
         else Spill(amount);
 
-        if (cupPlaced && brewPressed && !cupFull && activeCup.IsFull())
-        {
-            cupFull = true;
-            // Next step: Wait for the cup to fill
-        }
+        if (cupPlaced && brewPressed && !cupFull && activeCup.IsFull()) cupFull = true;
 
         if (brewTimer >= pourTime)
         {
             StopBrewing();
-            if (brewPressed && !cupFull)
-            {
-                brewPressed = false;
-                // Wrong action: The cup isn't full. Put it back and brew again.
-            }
+            // The cup isn't full: put it back and brew again.
+            if (brewPressed && !cupFull) brewPressed = false;
         }
     }
 
@@ -134,25 +110,11 @@ public class CoffeeMoment : MonoBehaviour
 
     void Spill(float amount)
     {
-        if (!warnedSpill)
-        {
-            warnedSpill = true;
-            // Wrong action: No cup! The coffee went all over the tray.
-        }
         if (puddle == null) return;
         spilled += amount;
         float size = Mathf.Min(spilled, 1f) * puddleMaxSize;
         puddle.gameObject.SetActive(true);
         puddle.localScale = new Vector3(size, puddle.localScale.y, size);
-    }
-
-    void CheckPickUp()
-    {
-        if (cupFull && !cupPickedUp && activeCup != null && activeCup.InHand())
-        {
-            cupPickedUp = true;
-            // Next step: Pick up the full cup
-        }
     }
 
     void SetBrewLight(bool on)
@@ -167,6 +129,4 @@ public class CoffeeMoment : MonoBehaviour
     {
         if (trayRing != null) trayRing.material.color = c;
     }
-
-
 }

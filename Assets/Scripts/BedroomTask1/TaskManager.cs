@@ -25,7 +25,6 @@ public class TaskManager : MonoBehaviour
     private bool stoveDone = false;
     private bool fishDone = false;
     private bool bagDone = false;
-    
 
     private int completedCycles = 0;
 
@@ -76,7 +75,6 @@ public class TaskManager : MonoBehaviour
             if (phoneNotification != null)
                 phoneNotification.RingPhone();
 
-
             // Resets task completion states
             tapDone = false;
             stoveDone = false;
@@ -86,7 +84,6 @@ public class TaskManager : MonoBehaviour
             waitingForPhone = true;
             newChecklistReady = true;
         }
-
 
         UpdateChecklist();
     }
@@ -152,12 +149,10 @@ public class TaskManager : MonoBehaviour
         if (bagPacking != null)
             bagPacking.ResetBag();
 
-        
         if (completedCycles >= 2 && notebookInteraction != null)
         {
             glowEffect.StartGlow();
         }
     }
 }
-
 

@@ -103,7 +103,6 @@ public class FishFeedingInteraction : MonoBehaviour
         if (taskManager != null)
             taskManager.CompleteFish();
 
-
         isPouring = false;
     }
     

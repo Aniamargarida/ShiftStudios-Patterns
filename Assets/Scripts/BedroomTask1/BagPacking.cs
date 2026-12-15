@@ -42,7 +42,6 @@ public class BagPacking : MonoBehaviour
         // Doesn't count the same item twice
         if (!packedItems.Add(item)) return;
 
-
         // Hides the object after it has been released
         StartCoroutine(HideWhenReleased(item, grab));
     }

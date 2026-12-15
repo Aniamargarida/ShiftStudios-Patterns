@@ -151,7 +151,6 @@ public class HandWashingZone : MonoBehaviour
         isBecomingDirty = true;
         contaminationTimer = 0f;
 
-
         //dialogue system later
         onIntrusiveThought?.Invoke();
     }

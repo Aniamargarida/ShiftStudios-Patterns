@@ -27,12 +27,6 @@ public class PauseMenu : MonoBehaviour
 
     public static bool paused;
 
-    // While paused, Unity says a sound isn't playing. Use this to wait for a voice line to finish.
-    public static bool StillPlaying(AudioSource sound)
-    {
-        return sound.isPlaying || paused;
-    }
-
     InputAction pauseButton;
     bool closing;
     List<LocomotionProvider> stoppedMovement = new List<LocomotionProvider>();
@@ -108,7 +102,6 @@ public class PauseMenu : MonoBehaviour
     // Puts menuCentre at middle, level and facing along lookDirection.
     void Place(Vector3 middle, Vector3 lookDirection, float size)
     {
-        lookDirection.y = 0f;
         transform.rotation = Quaternion.LookRotation(lookDirection, Vector3.up);
         transform.localScale = Vector3.one * size;
         transform.position = middle - transform.TransformVector(menuCentre);
@@ -156,8 +149,7 @@ public class PauseMenu : MonoBehaviour
 
     void Freeze()
     {
-        Time.timeScale = 0f;
-        AudioListener.pause = true;
+        GameHold.Set(this, true);
 
         stoppedMovement.Clear();
         foreach (LocomotionProvider movement in FindObjectsByType<LocomotionProvider>(FindObjectsSortMode.None))
@@ -179,8 +171,7 @@ public class PauseMenu : MonoBehaviour
 
     void Unfreeze()
     {
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
+        GameHold.Set(this, false);
         foreach (LocomotionProvider movement in stoppedMovement) if (movement != null) movement.enabled = true;
         foreach (NearFarInteractor ray in raysTurnedOn) if (ray != null) ray.enableUIInteraction = false;
         stoppedMovement.Clear();

@@ -52,7 +52,7 @@ public class BreathingExercise : MonoBehaviour
 
             if (i == 0) promptText.text = ""; //tutorial text is only for the first breath
             float target = 1f - (i + 1f) / breaths;
-            yield return Ramp(jelly.weight, target, jellyFadeSeconds, v => jelly.weight = v);
+            yield return Fade.Weight(jelly, target, jellyFadeSeconds);
         }
         voice.clip = closingDialogue;
         voice.Play();

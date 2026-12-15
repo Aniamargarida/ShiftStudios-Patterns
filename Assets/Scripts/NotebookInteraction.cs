@@ -14,9 +14,7 @@ public class NotebookInteraction : MonoBehaviour
     public void OpenNotebook()
     {
         // Position the notes in front of the player
-        Vector3 forward = playerCamera.forward;
-        forward.y = 0;
-        forward.Normalize();
+        Vector3 forward = PlayerView.LevelForward(playerCamera);
 
         notebookCanvas.transform.position =
             playerCamera.position + forward * distanceFromPlayer;

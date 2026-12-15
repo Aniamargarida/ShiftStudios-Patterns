@@ -33,7 +33,7 @@ public class LoadScreen : MonoBehaviour
     public static string NextScene { get; private set; }
 
     /// <summary>True from the moment a load starts until the next scene is shown.</summary>
-    public static bool IsLoading { get; private set; }
+    public static bool IsLoading => LoadingIntro.Covering;
 
     public GameObject LoadingScreen;
     [Tooltip("The bar that fills up. Filled images use Fill Amount; any other image is stretched from the left.")]
@@ -58,7 +58,6 @@ public class LoadScreen : MonoBehaviour
     public static void Load(string sceneName)
     {
         if (IsLoading) return;
-        IsLoading = true;
         // Switching scenes freezes the game for a moment, so the blob room covers the view first (LoadingIntro).
         if (!Application.CanStreamedLevelBeLoaded(LoadingSceneName) || sceneName == LoadingSceneName)
         {
@@ -74,7 +73,6 @@ public class LoadScreen : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnSceneLoaded()
     {
-        IsLoading = false;
         NextScene = null;
         SceneManager.sceneLoaded -= OnSceneLoaded;
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -84,14 +82,6 @@ public class LoadScreen : MonoBehaviour
     {
         if (scene.name == LoadingSceneName) return;
         NextScene = null;
-        // With a blob room up, loading ends once it starts fading away (it calls Finished).
-        if (LoadingIntro.Current() == null) IsLoading = false;
-    }
-
-    /// <summary>The new scene is showing: doors and the pause menu work again.</summary>
-    public static void Finished()
-    {
-        IsLoading = false;
     }
 
     public void LoadScene(int sceneId)
@@ -105,25 +95,21 @@ public class LoadScreen : MonoBehaviour
         SetProgress(0f);
         if (placeInFrontOfPlayer) PlaceInFrontOfPlayer();
 
+        // Opened on its own (in the editor) there's nothing to load.
         if (!string.IsNullOrEmpty(NextScene))
-        {
-            IsLoading = true;
             StartCoroutine(LoadSceneAsync(SceneManager.LoadSceneAsync(NextScene)));
-        }
-        else
-        {
-            IsLoading = false;   // opened on its own (in the editor): nothing to load
-        }
     }
 
     IEnumerator LoadSceneAsync(AsyncOperation operation)
     {
-        if (operation == null) { IsLoading = false; yield break; }
+        if (operation == null) yield break;
         operation.allowSceneActivation = false;
 
         Tips tipsNow = FindTips(NextScene);
-        float showFor = tipsNow != null ? tipSeconds * 2f : minimumSeconds;
-        ShowTip(null, null);
+        float showFor = tipsNow != null ? Mathf.Max(minimumSeconds, tipSeconds * 2f) : minimumSeconds;
+        if (tipsNow != null) ShowTip("What you just experienced", tipsNow.whatYouExperienced);
+        else ShowTip("", "");
+        bool secondTipShown = false;
 
         // The scene loads in the background while the bar fills up and the tips show (one after the other).
         // Unity stops at 0.9 until the scene is allowed to switch on.
@@ -131,10 +117,10 @@ public class LoadScreen : MonoBehaviour
         while (operation.progress < 0.9f || shownFor < showFor)
         {
             shownFor += Time.unscaledDeltaTime;
-            if (tipsNow != null)
+            if (tipsNow != null && !secondTipShown && shownFor >= tipSeconds)
             {
-                if (shownFor < tipSeconds) ShowTip("What you just experienced", tipsNow.whatYouExperienced);
-                else ShowTip("Did you know?", tipsNow.didYouKnow);
+                ShowTip("Did you know?", tipsNow.didYouKnow);
+                secondTipShown = true;
             }
             float loaded = Mathf.Clamp01(operation.progress / 0.9f);
             float timed = showFor > 0f ? Mathf.Clamp01(shownFor / showFor) : 1f;
@@ -144,12 +130,7 @@ public class LoadScreen : MonoBehaviour
         SetProgress(1f);
         yield return null;
 
-        // The blob room plays a few sounds of the new place once it has switched on
-        // (not for the therapist office, it has its own).
-        LoadingIntro blobRoom = LoadingIntro.Current();
-        if (blobRoom != null && NextScene != "MainMenuScene") blobRoom.PlaySoundsAfterSwitch(NextScene);
-
-        // Switch the scene on now, while the bar is still showing.
+        // Switch the scene on now, while the bar is still showing. The blob room then plays a few sounds of it.
         NextScene = null;
         operation.allowSceneActivation = true;
     }
@@ -166,8 +147,8 @@ public class LoadScreen : MonoBehaviour
 
     void ShowTip(string title, string text)
     {
-        if (tipTitle != null) tipTitle.text = title ?? "";
-        if (tipText != null) tipText.text = text ?? "";
+        if (tipTitle != null) tipTitle.text = title;
+        if (tipText != null) tipText.text = text;
     }
 
     void SetProgress(float value)

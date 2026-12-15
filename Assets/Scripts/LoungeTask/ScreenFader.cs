@@ -24,7 +24,7 @@ public class ScreenFader : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime / Mathf.Max(duration, 0, 01f);
+            t += Time.deltaTime / Mathf.Max(duration, 0.01f);
             SetAlpha(Mathf.Lerp(from, to, t));
             yield return null;
         }

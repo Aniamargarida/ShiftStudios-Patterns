@@ -109,12 +109,10 @@ public class GazeTrigger : MonoBehaviour
         yield return Fade.Volume(entry.source, 0f, audioFadeOutTime);
     }
 
-
     IEnumerator FadeInHoldOut()
     {
         yield return Fade.Weight(postProcessVolume, 1f, fadeInTime);
         yield return new WaitUntil(() => released);
         yield return Fade.Weight(postProcessVolume, 0f, fadeOutTime);
     }
-
 }
