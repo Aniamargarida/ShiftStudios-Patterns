@@ -33,7 +33,7 @@ public class LoungeManager : MonoBehaviour
     public XRBaseInteractable fork;
     public GlowEffect forkGlow;
     public float forkDelaySecs = 5f;   // seconds into the thoughts before the fork glows
-    bool forkPickedUp;                 // you can pick it up as soon as you sit, before it glows
+    bool forkPickedUp;                 // you can pick it up any time, even before it glows
 
     [Header("Notebook")]
     public XRBaseInteractable notebook;
@@ -55,7 +55,6 @@ public class LoungeManager : MonoBehaviour
     IEnumerator Start()
     {
         float coworkerNormalVolume = coworkerVoice.volume;
-        fork.enabled = false;
         fork.selectEntered.AddListener(ForkPickedUp);
         notebook.enabled = false;
         jelly.weight = 0f;
@@ -72,7 +71,6 @@ public class LoungeManager : MonoBehaviour
         // Sit down behind a quick fade to black.
         yield return screenFader.FadeOut();
         seatAligner.AlignToSeat();
-        fork.enabled = true;   // from now on you can pick up the fork
         yield return screenFader.FadeIn();
 
         // Small talk, then the coworker gets quieter while your thoughts start.
