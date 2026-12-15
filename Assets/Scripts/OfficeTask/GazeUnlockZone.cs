@@ -69,6 +69,13 @@ public class GazeUnlockZone : MonoBehaviour
         Debug.Log("Player entered the zone, gaze unlocked");
     }
 
+    // Called by the puzzle after the last try: the items stop glowing
+    public void StopPuzzleGlows()
+    {
+        foreach (var glow in puzzleGlows)
+            if (glow != null) glow.StopGlow();
+    }
+
     void Update()
     {
         if (!unlocked) return;

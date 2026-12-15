@@ -145,7 +145,7 @@ AudioSource:
   m_GameObject: {fileID: 229095}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7753887019270591742, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2dd49995c8ce3fd4cbf14b49f997492e, type: 3}
   m_PlayOnAwake: 1
@@ -3276,6 +3276,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Interaction Simulator
       objectReference: {fileID: 0}
+    - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.45624
@@ -5157,7 +5161,7 @@ AudioSource:
   m_GameObject: {fileID: 1327917302}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2453930602103662306, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -7127,6 +7131,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Origin Hands (XR Rig) Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4117780216001158672, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 3687527090493148644, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
+    - target: {fileID: 7250764872387063591, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 3687527090493148644, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -8104,7 +8116,7 @@ AudioSource:
   m_GameObject: {fileID: 2121935556}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2453930602103662306, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
