@@ -41,7 +41,7 @@ public class TherapistSession : MonoBehaviour
         yield return new WaitWhile(() => PauseMenu.StillPlaying(therapistVoice));
         therapist.SetBool("Talking", false);
 
-        // "See you next week": the door opens and you stand up.
+        // "See you next week": the door opens and you can walk out.
         float opened = 0f;
         while (opened < doorAngle)
         {
@@ -50,7 +50,8 @@ public class TherapistSession : MonoBehaviour
             opened += step;
             yield return null;
         }
-        yield return Glide(new Vector3(0f, floorHeight - player.position.y, 0f), 0f);
+        // Back at standing height right away (no stand-up animation).
+        player.position = new Vector3(player.position.x, floorHeight, player.position.z);
 
         exit.SetActive(true);
         locomotion.SetActive(true);

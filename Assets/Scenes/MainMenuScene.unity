@@ -6060,7 +6060,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.63
+      value: 7.6291084
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6112,16 +6112,8 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -3321919801592875672, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1046590561}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1537650634}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
---- !u!1 &1537650631 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
-  m_PrefabInstance: {fileID: 1537650630}
-  m_PrefabAsset: {fileID: 0}
 --- !u!95 &1537650632 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
@@ -6132,21 +6124,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -3321919801592875672, guid: dc6c095cce8057d48ade9d4d43a24780, type: 3}
   m_PrefabInstance: {fileID: 1537650630}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1537650634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1537650631}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb1dd4179f9bb410a910d2cd5112ce52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SittingLegs
-  animator: {fileID: 1537650632}
-  hipBend: 68
-  kneeBend: 62
 --- !u!1 &1554299947
 GameObject:
   m_ObjectHideFlags: 0
@@ -7114,7 +7091,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 87c10aee8a7a941329a94d85715b189a, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.6
+  m_Volume: 0.15
   m_Pitch: 1
   Loop: 1
   Mute: 0
