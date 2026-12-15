@@ -12,6 +12,10 @@ public class FishFeedingInteraction : MonoBehaviour
 
     [SerializeField] private float moveDuration = 0.5f;
     [SerializeField] private float pourDuration = 1.5f;
+    
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip pouringClip;
+    [SerializeField] private AudioClip dialogueClip;
 
     private XRGrabInteractable grabInteractable;
     private Rigidbody rb;
@@ -92,6 +96,9 @@ public class FishFeedingInteraction : MonoBehaviour
 
         if (foodParticles != null)
             foodParticles.Play();
+        
+        if (audioSource != null && pouringClip != null)
+            audioSource.PlayOneShot(pouringClip);
 
         yield return new WaitForSeconds(pourDuration);
 
@@ -103,9 +110,10 @@ public class FishFeedingInteraction : MonoBehaviour
         if (taskManager != null)
             taskManager.CompleteFish();
 
-        Debug.Log("DIALOG START - Fish fed");
+        if (audioSource != null && dialogueClip != null)
+            audioSource.PlayOneShot(dialogueClip);
 
-        isPouring = false;
+        Debug.Log("DIALOG START - Fish fed");
     }
     
     public void ResetFishFood()
@@ -133,6 +141,9 @@ public class FishFeedingInteraction : MonoBehaviour
             startingPosition,
             startingRotation
         );
+        
+        if (audioSource != null)
+            audioSource.Stop();
 
         Debug.Log("Fish food reset - Ready to feed again");
     }

@@ -7,6 +7,8 @@ public class BagPacking : MonoBehaviour
 {
     [SerializeField] private TaskManager taskManager;
     [SerializeField] private GameObject[] requiredItems;
+    [SerializeField] private AudioSource bagSound;
+    [SerializeField] private AudioSource completionDialogue;
 
     private HashSet<GameObject> packedItems = new HashSet<GameObject>();
     private bool taskCompleted = false;
@@ -52,13 +54,27 @@ public class BagPacking : MonoBehaviour
     {
         // Waits until the player releases the object
         yield return new WaitUntil(() => !grab.isSelected);
+        
+        yield return new WaitUntil(() => !grab.isSelected);
+
+// NEW: Play the packing sound
+        if (bagSound != null)
+            bagSound.PlayOneShot(bagSound.clip);
+
+// Hide the item
+        item.SetActive(false);
 
         item.SetActive(false);
 
         if (packedItems.Count == requiredItems.Length && !taskCompleted)
         {
             taskCompleted = true;
+
             taskManager.CompleteBag();
+
+            // Play dialogue when all objects are packed
+            if (completionDialogue != null)
+                completionDialogue.Play();
 
             Debug.Log("DIALOG START - Bag packed");
         }
