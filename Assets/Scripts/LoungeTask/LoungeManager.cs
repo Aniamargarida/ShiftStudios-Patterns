@@ -20,7 +20,7 @@ public class LoungeManager : MonoBehaviour
     public AudioClip coworkerLine2;
     public AudioClip coworkerLine3;
     public AudioClip thoughtsBFork;    // thoughts before the fork
-    public AudioClip thoughtsAFork;    // thoughts after picking up the fork
+    public AudioClip thoughtsAFork;    // thoughts after the fork (play right after thoughtsBFork, fork or not)
     public AudioClip coworkerBye;
 
     [Header("Chair/Seating")]
@@ -85,23 +85,21 @@ public class LoungeManager : MonoBehaviour
         // The room slowly turns to jelly while your thoughts start.
         StartCoroutine(Fade.Weight(jelly, 1f, jellyRampSeconds));
 
-        // The fork glows until you pick it up (you can also pick it up before it glows).
-        yield return new WaitForSeconds(forkDelaySecs);
-        if (!fork.isSelected)
+        // The fork runs on the side: the thoughts never wait for it, so the scene can't get stuck if grabbing fails.
+        thoughtsAStartTime = -1f;
+        Coroutine forkPart = StartCoroutine(ForkPart());
+
+        // More thoughts right after the first ones, whether you picked up the fork or not.
+        yield return new WaitWhile(() => GameHold.StillPlaying(internalVoice));
+        thoughtsAStartTime = Time.time;
+        yield return PlayClip(internalVoice, thoughtsAFork);
+
+        // Never picked up the fork: stop waiting for it.
+        if (!forkPickedUp)
         {
-            forkGlow.StartGlow();
-            yield return new WaitUntil(() => fork.isSelected);
+            StopCoroutine(forkPart);
             forkGlow.StopGlow();
         }
-        yield return new WaitForSeconds(0.3f);
-        if (fork.isSelected) PutForkInHand();
-
-        // More thoughts; the fork falls out of your hand.
-        yield return new WaitWhile(() => GameHold.StillPlaying(internalVoice));
-        Coroutine thoughts = StartCoroutine(PlayClip(internalVoice, thoughtsAFork));
-        yield return new WaitForSeconds(forkDropAfterSecs);
-        if (heldFork.gameObject.activeSelf) StartCoroutine(DropFork());
-        yield return thoughts;
 
         // The notebook glows; pick it up and read it until you close it.
         notebook.enabled = true;
@@ -123,6 +121,32 @@ public class LoungeManager : MonoBehaviour
     {
         yield return PlayClip(coworkerVoice, coworkerLine2);
         yield return PlayClip(coworkerVoice, coworkerLine3);
+    }
+
+    float thoughtsAStartTime = -1f;   // when the "after the fork" thoughts started (-1 = not yet)
+    bool forkPickedUp;
+
+    // The fork glows until you pick it up (you can also pick it up before it glows). Once picked up it sits in
+    // your hand, and falls out a little into the second thoughts (or a moment after grabbing, if that was later).
+    IEnumerator ForkPart()
+    {
+        yield return new WaitForSeconds(forkDelaySecs);
+        if (!fork.isSelected)
+        {
+            forkGlow.StartGlow();
+            yield return new WaitUntil(() => fork.isSelected);
+            forkGlow.StopGlow();
+        }
+        forkPickedUp = true;
+        yield return new WaitForSeconds(0.3f);
+        if (!fork.isSelected) yield break;   // let go again straight away: it just stays on the table
+
+        PutForkInHand();
+        float heldSince = Time.time;
+        yield return new WaitUntil(() => thoughtsAStartTime >= 0f
+                                         && Time.time >= thoughtsAStartTime + forkDropAfterSecs
+                                         && Time.time >= heldSince + 1f);
+        StartCoroutine(DropFork());
     }
 
     // Swaps the grabbed fork for the one that stays in your hand.
