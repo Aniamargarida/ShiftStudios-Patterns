@@ -18,10 +18,10 @@ public class EndCredits : MonoBehaviour
     [SerializeField] float iadeLogoSize = 130f;
     [SerializeField] float rainFadeSeconds = 5f;
     [SerializeField] float waitBeforeCredits = 2f;
-    [SerializeField] float distance = 0.4f;        // metres from the eyes (closer than the eyelids)
-    [SerializeField] float lineHeight = 0.022f;    // metres: height of a name line
-    [SerializeField] float width = 0.32f;          // metres
-    [SerializeField] float speed = 0.045f;         // metres per second the credits move up
+    [SerializeField] float distance = 1.6f;        // metres in front of the eyes (same as the loading screen tips)
+    [SerializeField] float lineHeight = 0.088f;    // metres: height of a name line
+    [SerializeField] float width = 1.28f;          // metres
+    [SerializeField] float speed = 0.18f;          // metres per second the credits move up
     [SerializeField] float waitAfterCredits = 3f;
 
     void Start()
@@ -41,7 +41,15 @@ public class EndCredits : MonoBehaviour
         LoadingIntro.ShowBlobsOnly(rainFadeSeconds);
         yield return new WaitForSeconds(waitBeforeCredits);
 
-        TextMeshPro text = MakeText();
+        // Like the loading screen tips: placed once in front of you, then it stays there in the room
+        // (it doesn't follow your head).
+        Transform eyes = Camera.main.transform;
+        Vector3 forward = PlayerView.LevelForward(eyes);
+        Transform screen = new GameObject("End Credits").transform;
+        screen.position = eyes.position + forward * distance;
+        screen.rotation = Quaternion.LookRotation(forward, Vector3.up);
+
+        TextMeshPro text = MakeText(screen);
         float textHeight = text.preferredHeight * text.transform.localScale.y;
         float viewHalf = distance * Mathf.Tan(Camera.main.fieldOfView * 0.5f * Mathf.Deg2Rad);
 
@@ -50,7 +58,7 @@ public class EndCredits : MonoBehaviour
         while (y < viewHalf + textHeight)
         {
             y += speed * Time.deltaTime;
-            text.transform.localPosition = new Vector3(0f, y, distance);
+            text.transform.localPosition = new Vector3(0f, y, 0f);
             yield return null;
         }
 
@@ -58,11 +66,11 @@ public class EndCredits : MonoBehaviour
         EndGame();
     }
 
-    // White text that's a child of the camera, so it stays in front of the eyes.
-    TextMeshPro MakeText()
+    // White text on the credits screen.
+    TextMeshPro MakeText(Transform screen)
     {
         GameObject go = new GameObject("End Credits Text");
-        go.transform.SetParent(Camera.main.transform, false);
+        go.transform.SetParent(screen, false);
         TextMeshPro text = go.AddComponent<TextMeshPro>();
         text.font = font;
         text.fontSize = 70f;

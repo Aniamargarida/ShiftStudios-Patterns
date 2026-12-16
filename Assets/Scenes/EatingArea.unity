@@ -1745,7 +1745,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 19f8b73373f30504d84f5245c5ab74c2, type: 2}
     - target: {fileID: 919132149155446097, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
@@ -1992,7 +1992,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 7172eac91070a02448eadb9a2be62b36, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f414ece71ffcd234fb6ca00bbb57b27b, type: 2}
     - target: {fileID: 919132149155446097, guid: 7172eac91070a02448eadb9a2be62b36, type: 3}
@@ -5718,7 +5718,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d72ab2c4aab52d048a84dc9b16e2315d, type: 2}
     - target: {fileID: 919132149155446097, guid: 1a408f2f9a13d1944b08444d7a1e64cf, type: 3}
@@ -7368,7 +7368,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: [{fileID: 1596134453}]
+  m_Colliders:
+  - {fileID: 1596134453}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -7913,7 +7914,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1902038948575473951, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_RequestedTrackingOriginMode
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2155509391044915357, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7921,7 +7922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2155509391044915357, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.72
+      value: 0.106
       objectReference: {fileID: 0}
     - target: {fileID: 2155509391044915357, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7959,26 +7960,66 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Origin Hands (XR Rig) Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 3802573414492440518, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.012100004
+      objectReference: {fileID: 0}
+    - target: {fileID: 3802573414492440518, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.036199883
+      objectReference: {fileID: 0}
+    - target: {fileID: 3802573414492440518, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0227
+      objectReference: {fileID: 0}
     - target: {fileID: 4117780216001158672, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 3687527090493148644, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
     - target: {fileID: 5991551533907376605, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.104
+      value: 0.0049000084
       objectReference: {fileID: 0}
     - target: {fileID: 5991551533907376605, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.036
+      value: 0.037200004
       objectReference: {fileID: 0}
     - target: {fileID: 5991551533907376605, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.024
+      value: 0.0232
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868781535745564979, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0259
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868781535745564979, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0298
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868781535745564979, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0013
       objectReference: {fileID: 0}
     - target: {fileID: 7250764872387063591, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 3687527090493148644, guid: 93a5e0e2c53444694a976909c1e47def, type: 2}
+    - target: {fileID: 8054622874035614904, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8063223557195894646, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0271
+      objectReference: {fileID: 0}
+    - target: {fileID: 8063223557195894646, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0288
+      objectReference: {fileID: 0}
+    - target: {fileID: 8063223557195894646, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0008
+      objectReference: {fileID: 0}
     - target: {fileID: 8310940423573126494, guid: 30babd81752524d4c91a7ac60ef691ee, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -8429,7 +8470,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 8440ef172cebef14f9e4af8f83bff44d, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 81130c533fdb5744d86911dad865a005, type: 2}
     - target: {fileID: 919132149155446097, guid: 8440ef172cebef14f9e4af8f83bff44d, type: 3}
